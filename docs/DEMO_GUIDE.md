@@ -16,3 +16,9 @@ Honest framing for judges: peers are fictional and declarative, the dev provider
 ## Consumer workspace
 
 Open `/app`. After onboarding, use **Assistant** to start a task, answer the request in **Requests** (untick fields to approve part of it), then review **Agents**, **Permissions** and **Activity**. Evidence: `tests/e2e/consumer.e2e.mjs`.
+
+## Travel scenario (fictional)
+
+In the assistant choose **Plan my trip**. Two destinations ask separately: the Harbor hotel desk (display name, dates, travelers, room preference) and the Airport transfer desk (pickup area, dates, travelers). Each is its own permission. Say "Ask the over-asking hotel fixture to hold a room for my trip." to see a destination that asks for a payment reference and a credential get nothing. No booking, payment or reservation is made: peers only state what they need.
+
+`tests/e2e/travel.e2e.mjs` checks, on the real engine and runtime: each destination receives only its own fields, the model provider never sees a vault value, the prohibited request is refused, a trip helper can hold only a subset of one grant for one destination, and expiry, revocation and session end stop both the agent and its helper. It uses the scripted development provider, which is deterministic and is not a language model.

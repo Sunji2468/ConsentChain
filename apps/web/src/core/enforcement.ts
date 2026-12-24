@@ -83,7 +83,7 @@ export class Enforcement {
     this.sessionId = new Observable<string>(opts.isolated ? randomSession() : newSession());
     this.vault = opts.vault ?? new VaultStore({ persistent: !opts.isolated });
     this.receipts = new ReceiptLog(opts.now);
-    for (const n of [this.nets.scheduling, this.nets.insurance, this.nets.transport, this.nets.transportOverreach]) {
+    for (const n of [this.nets.scheduling, this.nets.insurance, this.nets.transport, this.nets.transportOverreach, this.nets.hotel, this.nets.hotelOverreach, this.nets.airportTransfer]) {
       this.inboxes.set(idKey(n), new RecipientInbox(n));
     }
     this.engine = this.makeEngine();
@@ -257,7 +257,7 @@ export class Enforcement {
    * no write can occur, and the refusal is recorded when the action runs.
    */
   async confirmDisclosures(items: Array<{ action: string; arguments: { operation?: string; purpose?: string; fields?: string[] } }>): Promise<boolean> {
-    const dest: Record<string, NetworkIdentity> = { disclose_to_scheduling: this.nets.scheduling, disclose_to_insurance: this.nets.insurance, disclose_to_transport: this.nets.transport, disclose_to_transport_overreach: this.nets.transportOverreach };
+    const dest: Record<string, NetworkIdentity> = { disclose_to_scheduling: this.nets.scheduling, disclose_to_insurance: this.nets.insurance, disclose_to_transport: this.nets.transport, disclose_to_transport_overreach: this.nets.transportOverreach, disclose_to_hotel: this.nets.hotel, disclose_to_transfer: this.nets.airportTransfer, disclose_to_hotel_overreach: this.nets.hotelOverreach };
     for (const it of items) {
       const d = dest[it.action.split("#").pop() ?? ""];
       if (!d) return false; // unknown action: fail closed
@@ -304,7 +304,7 @@ export class Enforcement {
       fieldCatalog: FIELD_CATALOG.map((f) => ({ id: f.id, label: f.label, sensitivity: f.sensitivity })),
       grants,
       peers: Object.fromEntries(Object.entries(this.nets).filter(([k]) => k !== "coordinator").map(([k, n]) => [k, `${n.origin}/${n.network}`])),
-      links: { scheduling: `${ORIGINS.scheduling}/agent-manifest.json`, insurance: `${ORIGINS.insurance}/agent-manifest.json`, transport: `${ORIGINS.transport}/agent-manifest.json` },
+      links: { scheduling: `${ORIGINS.scheduling}/agent-manifest.json`, insurance: `${ORIGINS.insurance}/agent-manifest.json`, transport: `${ORIGINS.transport}/agent-manifest.json`, hotel: `${ORIGINS.hotel}/agent-manifest.json` },
     };
   }
 
@@ -332,6 +332,9 @@ export class Enforcement {
       mk("disclose_to_insurance", this.nets.insurance, ["verify_coverage"], `Destination: Fictional Care Insurance Desk. ${common}`),
       mk("disclose_to_transport", this.nets.transport, ["arrange_transport"], `Destination: Fictional Ride Desk. ${common}`),
       mk("disclose_to_transport_overreach", this.nets.transportOverreach, ["arrange_transport"], `Destination: Fictional Ride Desk (controlled over-asking fixture). ${common}`),
+      mk("disclose_to_hotel", this.nets.hotel, ["hold_room"], `Destination: Fictional Harbor Hotel Desk. ${common}`),
+      mk("disclose_to_transfer", this.nets.airportTransfer, ["arrange_transfer"], `Destination: Fictional Airport Transfer Desk. ${common}`),
+      mk("disclose_to_hotel_overreach", this.nets.hotelOverreach, ["hold_room"], `Destination: Fictional Harbor Hotel Desk (controlled over-asking fixture). ${common}`),
     ];
   }
 }
@@ -355,7 +358,10 @@ import { IndexedDbStateStore } from "consentchain-sdk/web-storage";
  * Imports of `enforcement` are live bindings, so every module sees the replacement.
  */
 export let enforcement = new Enforcement({ store: typeof indexedDB !== "undefined" ? new IndexedDbStateStore("consentchain-demo-v1") : undefined });
-export function setEnforcement(next: Enforcement) { enforcement = next; }
+export function setEnforcement(next: Enforcement) { enforcement = next; exposeForTests(); }
+/** Development servers only: lets end-to-end tests drive the same instance the page uses. Never present in production builds. */
+function exposeForTests() { if (env.DEV && typeof window !== "undefined") (window as unknown as { __consentchainEnforcement?: Enforcement }).__consentchainEnforcement = enforcement; }
+exposeForTests();
 
 /** The runtime loads /site-actions.js, which asks for these definitions. Same-origin script access is inside the trust boundary (see THREAT_MODEL.md). */
 (globalThis as Record<symbol, unknown>)[Symbol.for("consentchain.runtime-bridge")] = {

@@ -52,11 +52,15 @@ function plan(messages, tools) {
 
   // Coordinator: delegates to liaison agents in order.
   if (names.includes("scheduling_liaison")) {
-    const wantsOver = /over-?ask|overreach|fixture/.test(userText);
-    const wantsAll = /arrange|check-?up|appointment|book/.test(userText) && !wantsOver;
+    const wantsOver = /over-?ask|overreach|fixture/.test(userText) && !/hotel|trip/.test(userText);
+    const wantsTrip = /trip|hotel|airport|transfer/.test(userText);
+    const wantsHotelOver = wantsTrip && /over-?ask|overreach|fixture/.test(userText);
+    const wantsAll = /arrange|check-?up|appointment|book/.test(userText) && !wantsOver && !wantsTrip;
     const queue = [];
-    if (/grant|status|state/.test(userText) && !wantsAll && !wantsOver) queue.push(["website_get_consent_state", {}]);
+    if (/grant|status|state/.test(userText) && !wantsAll && !wantsOver && !wantsTrip) queue.push(["website_get_consent_state", {}]);
     if (wantsAll) queue.push(["scheduling_liaison", { request: "Arrange a check-up slot for the user." }], ["insurance_liaison", { request: "Verify coverage for the check-up." }], ["transport_liaison", { request: "Arrange a ride to the check-up." }]);
+    if (wantsTrip && !wantsHotelOver) queue.push(["hotel_liaison", { request: "Hold a room for the trip." }], ["transfer_liaison", { request: "Arrange an airport transfer for the trip." }]);
+    if (wantsHotelOver) queue.push(["hotel_overreach_liaison", { request: "Hold a room for the trip." }]);
     if (wantsOver) queue.push(["overreach_liaison", { request: "Arrange a ride to the check-up." }]);
     const next = queue.find(([n]) => !called.has(n));
     if (next) return call(next[0], next[1]);

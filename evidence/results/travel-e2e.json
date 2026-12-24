@@ -1,0 +1,111 @@
+{
+ "ranAt": "2026-12-24T21:13:28.887Z",
+ "provider": "scripted dev provider (deterministic, not a real model)",
+ "cardCount": 2,
+ "hotelAndTransferAskedSeparately": true,
+ "hotelCardHadRoomPreference": true,
+ "delivered": {
+  "hotel": [
+   "identity.display_name",
+   "travel.dates",
+   "travel.party_size",
+   "hotel.room_preference"
+  ],
+  "transfer": [
+   "transport.pickup_area",
+   "travel.dates",
+   "travel.party_size"
+  ]
+ },
+ "selectiveDisclosure": true,
+ "transferGotOnlyItsOwnFields": true,
+ "providerSawNoVaultValues": true,
+ "providerMessagesInspected": 48,
+ "overreach": {
+  "got": [],
+  "receipts": [
+   {
+    "decision": "deny",
+    "reasons": [
+     "FIELD_CREDENTIAL_NEVER",
+     "NO_GRANT"
+    ],
+    "execution": "not_attempted",
+    "requested": [
+     "credential.account_secret",
+     "identity.display_name",
+     "payment.authorization_ref",
+     "travel.dates"
+    ]
+   }
+  ]
+ },
+ "prohibitedRequestRefused": true,
+ "delegation": {
+  "delegatedSubset": true,
+  "helperGetsGrantedField": {
+   "decision": "permit",
+   "approved": [
+    "travel.dates"
+   ],
+   "reason": null,
+   "execution": "delivered"
+  },
+  "helperDeniedOtherField": {
+   "decision": "deny",
+   "approved": [],
+   "reason": "FIELD_NOT_GRANTED",
+   "execution": "not_attempted"
+  },
+  "helperDeniedOtherDestination": {
+   "decision": "needs_consent",
+   "approved": [],
+   "reason": "NO_GRANT",
+   "execution": "not_attempted"
+  },
+  "widenRefused": true,
+  "coordinatorDeniedCredential": {
+   "decision": "deny",
+   "approved": [],
+   "reason": "FIELD_CREDENTIAL_NEVER",
+   "execution": "not_attempted"
+  },
+  "afterExpiryCoordinator": {
+   "decision": "deny",
+   "approved": [],
+   "reason": "GRANT_EXPIRED",
+   "execution": "not_attempted"
+  },
+  "afterExpiryHelper": {
+   "decision": "deny",
+   "approved": [],
+   "reason": "PARENT_EXPIRED",
+   "execution": "not_attempted"
+  },
+  "afterRevokeCoordinator": {
+   "decision": "deny",
+   "approved": [],
+   "reason": "GRANT_REVOKED",
+   "execution": "not_attempted"
+  },
+  "afterRevokeHelper": {
+   "decision": "deny",
+   "approved": [],
+   "reason": "PARENT_REVOKED",
+   "execution": "not_attempted"
+  },
+  "sessionGrantWorkedBeforeEnd": "permit",
+  "afterSessionEnd": {
+   "decision": "needs_consent",
+   "approved": [],
+   "reason": "NO_GRANT",
+   "execution": "not_attempted"
+  }
+ },
+ "helperLimited": true,
+ "credentialDenied": true,
+ "expiryEnforced": true,
+ "revocationCascades": true,
+ "sessionEndEnforced": true,
+ "pageErrors": []
+}

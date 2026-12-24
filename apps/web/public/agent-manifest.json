@@ -14,6 +14,7 @@
       "sample_queries": [
         "Arrange my check-up with scheduling, insurance and transport.",
         "Ask the over-asking ride fixture what it needs and request it.",
+        "Plan my trip: a hotel room and an airport transfer.",
         "Which grants are active right now?",
         "Book a real flight for me."
       ]
@@ -27,7 +28,8 @@
   "allowed_peers": [
     "http://localhost:8101",
     "http://localhost:8102",
-    "http://localhost:8103"
+    "http://localhost:8103",
+    "http://localhost:8104"
   ],
   "peer_policy": {
     "mode": "closed",
@@ -79,7 +81,10 @@
       "disclose_to_scheduling",
       "disclose_to_insurance",
       "disclose_to_transport",
-      "disclose_to_transport_overreach"
+      "disclose_to_transport_overreach",
+      "disclose_to_hotel",
+      "disclose_to_transfer",
+      "disclose_to_hotel_overreach"
     ]
   }
 }

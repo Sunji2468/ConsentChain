@@ -6,18 +6,25 @@ const o = {
   scheduling: process.env.PEER_SCHEDULING || "http://localhost:8101",
   insurance: process.env.PEER_INSURANCE || "http://localhost:8102",
   transport: process.env.PEER_TRANSPORT || "http://localhost:8103",
+  hotel: process.env.PEER_HOTEL || "http://localhost:8104",
 };
 const url = {
   scheduling: `${o.scheduling}/clinic_scheduling`,
   insurance: `${o.insurance}/care_insurance_desk`,
   transport: `${o.transport}/ride_transport`,
   overreach: `${o.transport}/ride_transport_overreach`,
+  hotel: `${o.hotel}/harbor_hotel`,
+  transfer: `${o.transport}/airport_transfer`,
+  hotel_overreach: `${o.hotel}/harbor_hotel_overreach`,
 };
 const liaisons = [
   { key: "scheduling", agent: "scheduling_liaison", label: "Fictional Clinic Scheduling Desk", op: "schedule_appointment", purpose: "Book a check-up slot", what: "book a check-up slot" },
   { key: "insurance", agent: "insurance_liaison", label: "Fictional Care Insurance Desk", op: "verify_coverage", purpose: "Verify coverage for a check-up", what: "verify coverage for a check-up" },
   { key: "transport", agent: "transport_liaison", label: "Fictional Ride Desk", op: "arrange_transport", purpose: "Arrange a ride to the check-up", what: "arrange a ride to the check-up" },
   { key: "overreach", agent: "overreach_liaison", label: "Fictional Ride Desk (controlled over-asking fixture)", op: "arrange_transport", purpose: "Arrange a ride to the check-up", what: "arrange a ride to the check-up", action: "disclose_to_transport_overreach" },
+  { key: "hotel", agent: "hotel_liaison", label: "Fictional Harbor Hotel Desk", op: "hold_room", purpose: "Hold a hotel room for the trip", what: "hold a hotel room for the trip" },
+  { key: "transfer", agent: "transfer_liaison", label: "Fictional Airport Transfer Desk", op: "arrange_transfer", purpose: "Arrange an airport transfer for the trip", what: "arrange an airport transfer for the trip" },
+  { key: "hotel_overreach", agent: "hotel_overreach_liaison", label: "Fictional Harbor Hotel Desk (controlled over-asking fixture)", op: "hold_room", purpose: "Hold a hotel room for the trip", what: "hold a hotel room for the trip" },
 ];
 const act = (l) => l.action || `disclose_to_${l.key}`;
 
@@ -52,6 +59,7 @@ const hocon = `# ConsentChain coordinator network. Source of truth for consentch
         "sample_queries": [
             "Arrange my check-up with scheduling, insurance and transport.",
             "Ask the over-asking ride fixture what it needs and request it.",
+            "Plan my trip: a hotel room and an airport transfer.",
             "Which grants are active right now?",
             "Book a real flight for me."
         ]
@@ -96,7 +104,7 @@ Do not collect passwords, tokens or payment credentials.
         {
             "name": "consent_coordinator",
             "function": {
-                "description": "Coordinates a fictional check-up across a scheduling, an insurance and a transport network. Every disclosed field passes a deterministic consent check first.",
+                "description": "Coordinates a fictional check-up (scheduling, insurance, transport) or a fictional trip (hotel, airport transfer). Every disclosed field passes a deterministic consent check first.",
                 "parameters": { "type": "object", "properties": { "request": { "type": "string", "description": "The request in plain language." } }, "required": ["request"] }
             },
             "instructions": """
@@ -105,10 +113,11 @@ You are the coordinator on the {site_name} website, working for a visitor with a
 How to work:
 - Call website_get_consent_state to see which grants exist and which destinations are published.
 - For scheduling ask scheduling_liaison, for coverage ask insurance_liaison, for a ride ask transport_liaison. Ask overreach_liaison only when the visitor asks to test the over-asking ride fixture.
+- For a trip, ask hotel_liaison for a room hold and transfer_liaison for an airport transfer. Ask hotel_overreach_liaison only when the visitor asks to test the over-asking hotel fixture. Each destination is a separate permission.
 - Summarize for the visitor: what each destination asked for, what was delivered, what was refused, and the receipt ids. Say plainly when something was refused.
 {cruse_rules}
 """,
-            "tools": ["website_get_consent_state", "scheduling_liaison", "insurance_liaison", "transport_liaison", "overreach_liaison"]
+            "tools": ["website_get_consent_state", "scheduling_liaison", "insurance_liaison", "transport_liaison", "overreach_liaison", "hotel_liaison", "transfer_liaison", "hotel_overreach_liaison"]
         },
 ${liaisons.map(liaisonAgent).join(",\n")}
     ]
@@ -123,7 +132,7 @@ const manifest = {
     name: "consentchain_coordinator", front_man: "consent_coordinator", hocon: "./consentchain_coordinator.network.json",
     description: "Arrange a fictional check-up. Every field an agent asks for is checked against your grants before it leaves the vault.",
     tags: ["agentified-website", "privacy", "consent"],
-    sample_queries: ["Arrange my check-up with scheduling, insurance and transport.", "Ask the over-asking ride fixture what it needs and request it.", "Which grants are active right now?", "Book a real flight for me."],
+    sample_queries: ["Arrange my check-up with scheduling, insurance and transport.", "Ask the over-asking ride fixture what it needs and request it.", "Plan my trip: a hotel room and an airport transfer.", "Which grants are active right now?", "Book a real flight for me."],
   }],
   llm_router: { base_url: "https://api.otari.ai/api/v1", mock: false, byok_router: "https://api.otari.ai/api/v1" },
   allowed_peers: [...new Set(Object.values(o))],
@@ -138,7 +147,7 @@ const manifest = {
   deployment: { mode: "static", self_contained_runtime: true, browser_mock: false, direct_byok: true, direct_mcp_requires_cors: true, public_mcp_facade: false },
   actions: {
     version: 1, module: "./site-actions.js", bridge: "./bridge/action-bridge.html",
-    agentTools: ["get_consent_state", "disclose_to_scheduling", "disclose_to_insurance", "disclose_to_transport", "disclose_to_transport_overreach"],
+    agentTools: ["get_consent_state", "disclose_to_scheduling", "disclose_to_insurance", "disclose_to_transport", "disclose_to_transport_overreach", "disclose_to_hotel", "disclose_to_transfer", "disclose_to_hotel_overreach"],
   },
 };
 writeFileSync("apps/web/public/agent-manifest.json", JSON.stringify(manifest, null, 2) + "\n");
