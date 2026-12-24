@@ -1,0 +1,36 @@
+{
+ "ranAt": "2026-12-24T20:34:44.078Z",
+ "afterReload": {
+  "schedulingStillActive": true,
+  "transportStillRevoked": true
+ },
+ "revokedGrantAfterReload": {
+  "decision": "deny",
+  "disclosed": false
+ },
+ "activeGrantAfterReload": {
+  "decision": "permit",
+  "disclosed": true
+ },
+ "secondTabSeesGrant": true,
+ "requestAfterRevokeInSameTab": {
+  "decision": "deny",
+  "disclosed": false,
+  "reason": "GRANT_REVOKED"
+ },
+ "freshTabAfterRevoke": {
+  "sawRevokedGrant": true,
+  "disclosed": false
+ },
+ "saveFailure": {
+  "disclosed": false,
+  "decision": "needs_consent"
+ },
+ "saveFailureBannerShown": true,
+ "corruptStorage": {
+  "showsError": true,
+  "appNotRendered": true,
+  "recoveredAfterReset": true
+ },
+ "pageErrors": []
+}

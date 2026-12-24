@@ -18,12 +18,12 @@ export function DelegateSheet({ parent, onClose }: { parent: Grant; onClose: () 
   const [result, setResult] = useState<{ ok: boolean; reasons: string[]; id?: string } | null>(null);
 
   useEffect(() => { const d = ref.current; if (d && !d.open) d.showModal(); return () => { if (d?.open) d.close(); }; }, []);
-  const submit = () => {
+  const submit = async () => {
     const target = targets.find(([, t]) => idKey(t) === delegate)![1];
     const destination = dest === "same" ? undefined : targets.find(([, t]) => idKey(t) === dest)![1];
     const now = Date.now();
     const expiresAt = expiry === "same" ? undefined : expiry === "shorter" ? now + 5 * 60_000 : (parent.expiresAt ?? now) + 3_600_000;
-    const r = enforcement.engine.delegate(parent.id, { delegatedBy: parent.principal, delegate: target, destination, fields: [...fields], expiresAt, delegation: further ? { allowed: true, maxDepth: 1 } : { allowed: false } });
+    const r = await enforcement.delegate(parent.id, { delegatedBy: parent.principal, delegate: target, destination, fields: [...fields], expiresAt, delegation: further ? { allowed: true, maxDepth: 1 } : { allowed: false } });
     setResult(r.ok ? { ok: true, reasons: [], id: r.value.id } : { ok: false, reasons: r.reasons });
   };
   const toggle = (f: string) => setFields((s) => { const x = new Set(s); if (x.has(f)) x.delete(f); else x.add(f); return x; });

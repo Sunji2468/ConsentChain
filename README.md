@@ -10,7 +10,7 @@ ConsentChain extends the reference runtime's consent, private-context and origin
 ## What is here
 | Path | What |
 |---|---|
-| `packages/consentchain-sdk` | Reusable policy engine, broker, receipts, runtime adapter (61 tests). Not published to npm |
+| `packages/consentchain-sdk` | Reusable policy engine, broker, receipts, durable storage, runtime adapter (79 tests). Not published to npm |
 | `apps/web` | React site. It is also an agentic site: manifest, resolved network, site actions, unmodified reference runtime |
 | `peers/` | Three separately published fictional peer sites (four networks, one with a controlled over-asking test fixture) |
 | `bench/` | ConsentBench: 160 cases, baseline comparison, mutation checks |
@@ -30,10 +30,10 @@ Open the site, choose **Launch interactive demo**, then **Start scenario** and p
 
 ## Verify it
 ```bash
-npm test                                   # SDK (61) + ConsentLab harness incl. mutation tests (3)
+npm test                                   # SDK (79) + ConsentLab harness incl. mutation tests (3)
 npm run bench && npm run bench:mutation    # 160 cases; 8 deliberately broken engines must be caught
 npm run secret-scan
-BASE=http://localhost:5180 node tests/e2e/runtime.e2e.mjs     # also: delegation lab playground interop confirm privacy-audit a11y
+BASE=http://localhost:5180 node tests/e2e/runtime.e2e.mjs     # also: delegation lab playground interop confirm privacy-audit persistence private-mode a11y
 scripts/build-networks.sh --check          # organizer build script; REF=/path/to/agentic-web clone
 ```
 

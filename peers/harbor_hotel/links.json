@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "networks": {
+    "harbor_hotel": {},
+    "harbor_hotel_overreach": {}
+  }
+}

@@ -2,6 +2,7 @@
   "version": 1,
   "networks": {
     "ride_transport": {},
+    "airport_transfer": {},
     "ride_transport_overreach": {}
   }
 }

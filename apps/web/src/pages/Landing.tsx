@@ -3,6 +3,7 @@ import { HeroNetwork } from "../components/HeroNetwork";
 import { Logo } from "../components/Icons";
 import { ThemeButton } from "../components/Layout";
 import { RuntimeMount } from "../components/RuntimeMount";
+import { StorageBanner } from "../components/StorageBanner";
 
 export function Landing() {
   return (
@@ -18,6 +19,7 @@ export function Landing() {
         </nav>
       </header>
       <main id="top">
+        <StorageBanner />
         <section className="hero2" aria-labelledby="h1">
           <p className="eyebrow">Open Agentic Web · consent layer</p>
           <h1 id="h1">Your information. Your permission. Every step of the way.</h1>

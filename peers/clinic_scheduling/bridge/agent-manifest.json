@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "clinic_scheduling"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

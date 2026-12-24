@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fictional Harbor Hotel Desk</title>
+<meta name="description" content="A fictional hotel desk. Rooms and rates are made up; nothing can be reserved or paid.">
+<style>
+  :root { --ink:#152239; --bg:#f5f4ef; --accent:#3F58CF; --line:#d9d6ca; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  h1 { font-size: 1.6rem; margin: .25rem 0; } h2 { font-size: 1.15rem; }
+  .tag { display:inline-block; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; font-weight:700; background:#e6e3f8; color:#3b3487; padding:.15rem .6rem; border-radius:99px; }
+  table { border-collapse:collapse; width:100%; background:#fcfcf9; } th,td { text-align:left; padding:.5rem .6rem; border-bottom:1px solid var(--line); } th { font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; color:#4f5a70; }
+  a { color:#2a49c9; } .note { color:#4f5a70; font-size:.9rem; }
+  #agent-app { --ns-bg:#fff; --ns-fg:#152239; --ns-primary:#3F58CF; --ns-accent:#3F58CF; --ns-border:#d9d6ca; --ns-panelbg:#fff; --ns-msgbg:#ecebe3; --ns-muted:#4f5a70; margin-top:1rem; }
+  #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 460px; }
+  .assistant-panels { display:grid; grid-template-columns:minmax(0,1fr) 220px; gap:16px; margin-top:12px; } @media (max-width:760px){ .assistant-panels{grid-template-columns:1fr;} }
+</style>
+<script type="module" src="site.js"></script>
+</head>
+<body><main>
+  <p><span class="tag">Fictional demonstration site</span></p>
+  <h1>Fictional Harbor Hotel Desk</h1>
+  <p>A fictional hotel desk. Rooms and rates are made up; nothing can be reserved or paid. Part of the ConsentChain demonstration: <a href="https://github.com/Sunji2468/ConsentChain">source</a>.</p>
+  <h2>Rooms</h2>
+  <table id="data"><thead><tr><th scope="col">type</th><th scope="col">rate</th></tr></thead><tbody></tbody></table>
+  <p class="note">This site publishes an agent network (<a href="agent-manifest.json">agent-manifest.json</a>). Other agent sites can run it in their visitors' browsers. It never receives personal values: it only says which fields it would like.</p>
+  <section id="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Fictional Harbor Hotel Desk</h2>
+    <p class="note">Your messages and this page's data go to the AI provider you choose in the settings below. Nothing here can book, reserve or pay.</p>
+    <p id="assistant-status" role="status">Connecting the assistant…</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main></body></html>

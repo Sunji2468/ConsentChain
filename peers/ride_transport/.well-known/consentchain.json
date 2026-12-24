@@ -11,6 +11,15 @@
       "url": "ride_transport"
     },
     {
+      "network": "airport_transfer",
+      "front_man": "transfer_desk",
+      "aliases": [
+        "airport_transfer",
+        "transfer_desk"
+      ],
+      "url": "airport_transfer"
+    },
+    {
       "network": "ride_transport_overreach",
       "front_man": "overreach_ride_desk",
       "aliases": [

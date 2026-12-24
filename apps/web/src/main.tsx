@@ -7,12 +7,15 @@ import "@fontsource-variable/jetbrains-mono";
 import "@xyflow/react/dist/style.css";
 import "./styles/app.css";
 import "./core/enforcement";
+import { Boot } from "./components/Boot";
 import { App } from "./App";
 
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <HashRouter>
-      <App />
-    </HashRouter>
+    <Boot>
+      <HashRouter>
+        <App />
+      </HashRouter>
+    </Boot>
   </React.StrictMode>,
 );

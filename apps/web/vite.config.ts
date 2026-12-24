@@ -16,6 +16,7 @@ export default defineConfig({
   plugins: [react(), agentSiteHeaders()],
   resolve: {
     alias: [
+      { find: /^consentchain-sdk\/web-storage$/, replacement: path.resolve(__dirname, "../../packages/consentchain-sdk/src/web-storage.ts") },
       { find: /^consentchain-sdk\/nsdeploy$/, replacement: path.resolve(__dirname, "../../packages/consentchain-sdk/src/nsdeploy.ts") },
       { find: /^consentchain-sdk$/, replacement: path.resolve(__dirname, "../../packages/consentchain-sdk/src/index.ts") },
     ],

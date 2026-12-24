@@ -1,12 +1,17 @@
 import {
   ConsentEngine,
+  ConsentPersistence,
   DisclosureBroker,
   ReceiptLog,
+  WebLock,
   idKey,
   type BrokerResult,
   type ConsentRequest,
+  type DelegationSpec,
   type GrantMode,
+  type GrantSpec,
   type NetworkIdentity,
+  type StateStore,
 } from "consentchain-sdk";
 import { createDisclosureAction } from "consentchain-sdk/nsdeploy";
 import { FIELD_CATALOG, demoNetworks, DEFAULT_ORIGINS, OPERATIONS, type DemoNetworks } from "@consentchain/demo-fixtures";
@@ -14,6 +19,11 @@ import { FlowLog, type EventSource, type FlowEvent } from "./flow";
 import { RecipientInbox } from "./recipients";
 import { Observable } from "./store";
 import { VaultStore } from "./vault";
+
+export interface EnforcementOptions {
+  isolated?: boolean; now?: () => number; timeoutMs?: number;
+  vault?: VaultStore; store?: StateStore; lock?: import("consentchain-sdk").Lock;
+}
 
 export type ConsentAnswer =
   | { approve: false }
@@ -37,6 +47,7 @@ export const ORIGINS = {
   scheduling: env.VITE_PEER_SCHEDULING || DEFAULT_ORIGINS.scheduling,
   insurance: env.VITE_PEER_INSURANCE || DEFAULT_ORIGINS.insurance,
   transport: env.VITE_PEER_TRANSPORT || DEFAULT_ORIGINS.transport,
+  hotel: env.VITE_PEER_HOTEL || DEFAULT_ORIGINS.hotel,
 };
 
 /** The trusted enforcement boundary of the web app. Policy decisions and vault reads happen only here. */
@@ -45,7 +56,7 @@ export class Enforcement {
   readonly vault: VaultStore;
   readonly flow = new FlowLog();
   readonly receipts: ReceiptLog;
-  readonly sessionId = new Observable<string>(newSession());
+  readonly sessionId: Observable<string>;
   readonly pending = new Observable<readonly PendingConsent[]>([]);
   readonly inboxes = new Map<string, RecipientInbox>();
   /** Bumps whenever grants or statuses change, so views re-read the engine. */
@@ -55,19 +66,66 @@ export class Enforcement {
   /** Label applied to events created next. ConsentLab sets this so fixtures are labelled. */
   eventSource: EventSource = "agent_runtime";
 
-  private readonly opts: { isolated?: boolean; now?: () => number; timeoutMs?: number };
+  /** Durable state. Absent for isolated instances (ConsentLab, playground, hero). */
+  persistence?: ConsentPersistence;
+  /** "ok", or the reason state could not be saved. While not ok, new disclosures are refused (fail closed). */
+  readonly storage = new Observable<{ ok: boolean; message: string; mode: "memory" | "demo" | "private" }>({ ok: true, message: "", mode: "memory" });
+  private channel?: BroadcastChannel;
 
-  /** isolated: synthetic default vault, no localStorage. now: injectable clock (ConsentLab expiry tests). timeoutMs: delivery timeout. */
-  constructor(opts: { isolated?: boolean; now?: () => number; timeoutMs?: number } = {}) {
+  private readonly opts: EnforcementOptions;
+
+  /**
+   * isolated: synthetic default vault, nothing persisted. now: injectable clock (ConsentLab expiry tests). timeoutMs: delivery timeout.
+   * vault: a private (encrypted-at-rest) vault. store: durable state for grants, decisions and receipts.
+   */
+  constructor(opts: EnforcementOptions = {}) {
     this.opts = opts;
-    this.vault = new VaultStore(!opts.isolated);
+    this.sessionId = new Observable<string>(opts.isolated ? randomSession() : newSession());
+    this.vault = opts.vault ?? new VaultStore({ persistent: !opts.isolated });
     this.receipts = new ReceiptLog(opts.now);
     for (const n of [this.nets.scheduling, this.nets.insurance, this.nets.transport, this.nets.transportOverreach]) {
       this.inboxes.set(idKey(n), new RecipientInbox(n));
     }
     this.engine = this.makeEngine();
     this.broker = this.makeBroker();
+    if (opts.store) {
+      this.persistence = new ConsentPersistence({
+        store: opts.store, engine: this.engine, receipts: this.receipts, lock: opts.lock ?? new WebLock("consentchain-state"), now: opts.now,
+        // Activity history is stored with the state. It holds field NAMES only, never values.
+        getApp: () => ({ flow: this.flow.store.get().slice(-500) }),
+        setApp: (app) => { const f = (app as { flow?: FlowEvent[] } | undefined)?.flow; if (Array.isArray(f)) this.flow.replace(f); },
+      });
+      this.storage.set({ ok: true, message: "", mode: this.vault.mode === "private" ? "private" : "demo" });
+    }
   }
+
+  /** Load durable state and resolve requests that were interrupted by a restart as `unknown`. Call once before rendering. */
+  async init(): Promise<void> {
+    if (!this.persistence) return;
+    try {
+      const { recovered } = await this.persistence.open();
+      for (const r of recovered) this.flow.push({ source: "runtime_trace", status: "info", summary: `Outcome unknown for a request to ${r.destination.split("/").pop()}: the app closed before it was recorded. It was not retried.`, execution: "unknown" });
+      if (typeof BroadcastChannel !== "undefined") {
+        this.channel = new BroadcastChannel("consentchain-state");
+        this.channel.onmessage = () => { void this.persistence?.sync().then(() => this.version.update((v) => v + 1)); };
+      }
+      this.version.update((v) => v + 1);
+    } catch (e) {
+      this.storage.set({ ok: false, mode: this.storage.get().mode, message: `Saved state could not be read (${e instanceof Error ? e.message : "unknown error"}). Nothing will be disclosed until this is resolved.` });
+      throw e;
+    }
+  }
+
+  private async saved<T>(fn: () => Promise<T>): Promise<T> {
+    try { const r = await fn(); this.channel?.postMessage("changed"); if (!this.storage.get().ok) this.storage.update((s) => ({ ...s, ok: true, message: "" })); return r; }
+    catch (e) { this.storage.update((s) => ({ ...s, ok: false, message: `Could not save your permissions (${e instanceof Error ? e.message : "unknown error"}). New disclosures are paused until saving works.` })); throw e; }
+  }
+
+  /** Issue a grant (the user's decision). Saved before it returns. */
+  async issueGrant(spec: GrantSpec) { return this.persistence ? this.saved(() => this.persistence!.mutate((e) => e.issueGrant(spec))) : this.engine.issueGrant(spec); }
+  async delegate(parentId: string, spec: DelegationSpec) { return this.persistence ? this.saved(() => this.persistence!.mutate((e) => e.delegate(parentId, spec))) : this.engine.delegate(parentId, spec); }
+  /** Revoke. The returned promise resolves only after the revocation is durable. */
+  async revoke(grantId: string) { return this.persistence ? this.saved(() => this.persistence!.mutate((e) => e.revoke(grantId))) : this.engine.revoke(grantId); }
 
   private makeEngine(): ConsentEngine {
     const engine = new ConsentEngine({ catalog: FIELD_CATALOG, consequentialOperations: ["pay_deposit"], maxRequestsPerSession: 120, now: this.opts.now });
@@ -114,7 +172,10 @@ export class Enforcement {
     const q = raw as Partial<ConsentRequest>;
     const common = { source, requestId: q.requestId, from: q.principal, to: q.destination, operation: q.operation, purpose: q.purpose, fields: q.fields };
     this.flow.push({ ...common, status: "requested", summary: `${q.principal?.network ?? "An agent"} asked ${q.destination?.network} for ${q.fields?.length ?? 0} field(s)` });
-    const r = await this.broker.request(raw);
+    let r: BrokerResult;
+    try { r = this.persistence ? await this.saved(() => this.persistence!.request(this.broker, raw)) : await this.broker.request(raw); }
+    catch (e) { r = await this.broker.request(raw).catch(() => { throw e; }); } // unreachable in practice; persistence.request does not throw on save failure
+    if (r.persisted === false) this.storage.update((s) => ({ ...s, ok: false, message: "The last decision could not be saved. New disclosures are paused until saving works." }));
     const ev = r.evaluation;
     const status: FlowEvent["status"] =
       ev.decision === "permit" ? "approved"
@@ -123,6 +184,7 @@ export class Enforcement {
       : ev.reasons.some((x) => x === "GRANT_REVOKED" || x === "PARENT_REVOKED" || x === "SESSION_ENDED") ? "revoked"
       : "denied";
     const exec = r.receipt.execution.status;
+    if (r.duplicate) { this.flow.push({ ...common, status: "info", summary: `Duplicate request ${q.requestId} ignored. Nothing was sent again.`, receiptId: r.receipt.id }); this.version.update((v) => v + 1); return r; }
     // needs_consent is logged by prompt(), which records the waiting state once.
     if (status !== "awaiting") {
       this.flow.push({
@@ -160,13 +222,12 @@ export class Enforcement {
           const fields = a.fields.filter((f) => request.fields.includes(f));
           if (fields.length === 0) return resolve(false);
           const now = Date.now();
-          const res = this.engine.issueGrant({
+          void this.issueGrant({
             principal: request.principal, destination: request.destination, operations: [request.operation], purpose: request.purpose, fields,
             mode: a.mode, sessionId: request.sessionId,
             expiresAt: a.mode === "time_limited" ? now + (a.minutes ?? 15) * 60_000 : undefined,
             delegation: a.delegable ? { allowed: true, maxDepth: 2 } : undefined,
-          });
-          resolve(res.ok);
+          }).then((res) => resolve(res.ok), () => resolve(false)); // a grant that could not be saved is not granted
         },
       };
       this.pending.update((l) => [...l, item]);
@@ -208,23 +269,27 @@ export class Enforcement {
     return true;
   }
 
-  /** End the session: invalidate all grants and start a fresh session id. */
-  terminateSession() {
-    this.engine.terminateSession(this.sessionId.get());
-    this.sessionId.set(newSession());
+  /** End the session: invalidate all grants and start a fresh session id. Durable before it returns. */
+  async terminateSession() {
+    const sid = this.sessionId.get();
+    if (this.persistence) await this.saved(() => this.persistence!.mutate((e) => e.terminateSession(sid))); else this.engine.terminateSession(sid);
+    this.sessionId.set(this.opts.isolated ? randomSession() : freshSession());
   }
 
-  /** Reset everything including receipts and flow. Vault contents are untouched. */
-  resetDemo() {
-    this.engine = this.makeEngine();
-    this.broker = this.makeBroker();
-    this.receipts.list(); // receipts log is replaced below
-    (this as { receipts: ReceiptLog }).receipts = new ReceiptLog(this.opts.now);
-    this.broker = new DisclosureBroker({ engine: this.engine, vault: this.vault, sinks: this.inboxes, receipts: this.receipts, timeoutMs: this.opts.timeoutMs ?? 5000 });
+  /** Reset grants, receipts and activity (and delete the saved copy). Vault contents are untouched. */
+  async resetDemo() {
+    this.engine.importState(new ConsentEngine({ catalog: FIELD_CATALOG }).exportState());
+    this.receipts.load([]);
     for (const i of this.inboxes.values()) i.clear();
     this.flow.clear();
-    this.sessionId.set(newSession());
+    this.sessionId.set(this.opts.isolated ? randomSession() : freshSession());
+    if (this.persistence) { try { await this.persistence.destroy(); await this.persistence.flush(); } catch { /* reported by storage status on the next save */ } }
     this.version.update((v) => v + 1);
+  }
+
+  /** Field names that actually reached a destination, from recorded delivery events. Survives reloads, unlike recipient inboxes. */
+  deliveredFields(destKey: string): string[] {
+    return this.flow.store.get().filter((e) => e.status === "delivered" && e.to && idKey(e.to) === destKey).flatMap((e) => e.approvedFields ?? []);
   }
 
   /** What the model may know about state. Field names and decisions only, never values. */
@@ -271,11 +336,26 @@ export class Enforcement {
   }
 }
 
+function randomSession() { return `sess_${Math.random().toString(36).slice(2, 10)}`; }
 function newSession() {
-  return `sess_${Math.random().toString(36).slice(2, 10)}`;
+  // Survives a reload of the same tab, so session-scoped grants keep working across a refresh. A new tab or browser session gets a new id.
+  try {
+    const k = "consentchain.session"; const have = sessionStorage.getItem(k);
+    if (have) return have;
+    const id = `sess_${Math.random().toString(36).slice(2, 10)}`; sessionStorage.setItem(k, id); return id;
+  } catch { return `sess_${Math.random().toString(36).slice(2, 10)}`; }
 }
+function freshSession() { try { sessionStorage.removeItem("consentchain.session"); } catch { /* ignore */ } return newSession(); }
 
-export const enforcement = new Enforcement();
+import { IndexedDbStateStore } from "consentchain-sdk/web-storage";
+
+/**
+ * The app-wide instance. By default it is the DEMO instance: fictional data, unencrypted IndexedDB under a demo-only database name.
+ * Private mode (opt-in builds only) replaces it before the UI renders; see core/boot.ts.
+ * Imports of `enforcement` are live bindings, so every module sees the replacement.
+ */
+export let enforcement = new Enforcement({ store: typeof indexedDB !== "undefined" ? new IndexedDbStateStore("consentchain-demo-v1") : undefined });
+export function setEnforcement(next: Enforcement) { enforcement = next; }
 
 /** The runtime loads /site-actions.js, which asks for these definitions. Same-origin script access is inside the trust boundary (see THREAT_MODEL.md). */
 (globalThis as Record<symbol, unknown>)[Symbol.for("consentchain.runtime-bridge")] = {

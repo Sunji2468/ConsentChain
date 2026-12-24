@@ -74,6 +74,19 @@ export type EngineEvent =
 
 export type SettleOutcome = "delivered" | "not_delivered" | "unknown";
 
+/** Plain-data snapshot of everything the engine needs to keep its promises across a restart. Contains no field values. */
+export interface EngineSnapshot {
+  grants: Grant[];
+  revoked: Array<[string, { at: number; by: string }]>;
+  endedSessions: string[];
+  uses: Array<[string, number]>;
+  requestCounts: Array<[string, number]>;
+  reservations: Array<[string, { grants: string[]; settled: boolean }]>;
+  counter: number;
+  /** Highest time this engine has ever observed. Restored engines never go back before it, so a rolled-back clock cannot reactivate an expired grant. */
+  timeFloor: number;
+}
+
 export interface EngineOptions {
   catalog: FieldDefinition[];
   now?: () => number;
@@ -119,7 +132,8 @@ export class ConsentEngine {
   private readonly requestCounts = new Map<string, number>();
   private readonly reservations = new Map<string, Reservation>();
   private readonly listeners = new Set<(e: EngineEvent) => void>();
-  private readonly now: () => number;
+  private readonly clock: () => number;
+  private timeFloor = 0;
   private readonly consequential: Set<string>;
   private readonly maxRequests: number;
   private counter = 0;
@@ -127,10 +141,34 @@ export class ConsentEngine {
 
   constructor(opts: EngineOptions) {
     for (const f of opts.catalog) this.catalog.set(FieldDefinition.parse(f).id, f);
-    this.now = opts.now ?? (() => Date.now());
+    this.clock = opts.now ?? (() => Date.now());
     this.consequential = new Set(opts.consequentialOperations ?? []);
     this.maxRequests = opts.maxRequestsPerSession ?? 200;
     this.makeId = opts.idFactory ?? ((p) => `${p}_${(++this.counter).toString(36).padStart(4, "0")}${Math.random().toString(36).slice(2, 8)}`);
+  }
+
+  /** Current time, never earlier than any time previously observed (see EngineSnapshot.timeFloor). */
+  private now = (): number => { const t = Math.max(this.clock(), this.timeFloor); this.timeFloor = t; return t; };
+
+  exportState(): EngineSnapshot {
+    return {
+      grants: [...this.grants.values()].map((g) => structuredClone(g)), revoked: [...this.revoked.entries()], endedSessions: [...this.endedSessions],
+      uses: [...this.uses.entries()], requestCounts: [...this.requestCounts.entries()], reservations: [...this.reservations.entries()].map(([k, v]) => [k, { ...v, grants: [...v.grants] }]),
+      counter: this.counter, timeFloor: this.timeFloor,
+    };
+  }
+
+  /** Replace this engine's state with a snapshot. Subscribers and the object identity are kept. Grants are re-validated by schema. */
+  importState(snap: EngineSnapshot): void {
+    this.grants.clear(); this.revoked.clear(); this.endedSessions.clear(); this.uses.clear(); this.requestCounts.clear(); this.reservations.clear();
+    for (const g of snap.grants) this.grants.set(g.id, Grant.parse(g));
+    for (const [k, v] of snap.revoked) this.revoked.set(k, v);
+    for (const x of snap.endedSessions) this.endedSessions.add(x);
+    for (const [k, v] of snap.uses) this.uses.set(k, v);
+    for (const [k, v] of snap.requestCounts) this.requestCounts.set(k, v);
+    for (const [k, v] of snap.reservations) this.reservations.set(k, { grants: [...v.grants], settled: v.settled });
+    this.counter = Math.max(this.counter, snap.counter);
+    this.timeFloor = Math.max(this.timeFloor, snap.timeFloor);
   }
 
   subscribe(fn: (e: EngineEvent) => void): () => void {

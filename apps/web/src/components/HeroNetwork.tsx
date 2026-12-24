@@ -27,7 +27,7 @@ const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-
 let seq = 0;
 
 export function HeroNetwork() {
-  const hero = useMemo(() => new Enforcement(), []);
+  const hero = useMemo(() => new Enforcement({ isolated: true }), []);
   const events = useObservable(hero.flow.store);
   useObservable(hero.version);
   const [agent, setAgent] = useState<AgentId>("scheduling");

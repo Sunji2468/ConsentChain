@@ -27,10 +27,10 @@ Vault read and delivery (`core/enforcement.ts`, SDK `broker.ts`), grant issue/de
 
 ## Open issues and accepted limits
 1. Script running on the same origin can call the registered actions and read `localStorage`. It sits inside the trust boundary. The CSP limits injected script but is not a guarantee.
-2. The demo vault is plain `localStorage` holding synthetic values. It is not a secure store for real data.
+2. Demo mode stores synthetic values in plain `localStorage`. Real data belongs only in private mode, which is encrypted at rest, opt-in, and not yet independently reviewed (docs/STORAGE_ARCHITECTURE.md).
 3. CSP `connect-src` allows any `https:` origin because bring-your-own-key inference can target any router, and `style-src` allows inline styles (React). Hosts that fix their router should tighten both.
 4. Confirmation binding for consequential operations (`bindRequest`) is implemented, unit-tested and benchmarked (K-confirmation) but no UI flow in this demo uses a consequential operation.
-5. Receipts live in memory. Hash links detect accidental edits only.
+5. Receipts are now persisted (IndexedDB). Hash links detect accidental edits only; a profile-level rollback to an older valid copy is not detected.
 6. The per-session request budget is 120 in this app; the reference runtime applies its own limits on top.
 7. A `sly_data` allow list in the reference runtime is per agent, not per destination. This project avoids the issue by passing no private context between networks (values travel only through destination-bound actions).
 

@@ -15,9 +15,9 @@
 - Revocation stops future disclosure inside the enforcement boundary. It cannot recall delivered data.
 - Purpose labels are checked constraints, not proof of recipient behavior.
 - Only requests that pass through the boundary are protected. Same-origin script, a compromised browser or agents outside it are out of scope.
-- The vault is plain `localStorage` with synthetic data. State (grants, receipts) is in memory only and is lost on reload.
+- Demo mode keeps a plain `localStorage` vault with synthetic data and unencrypted IndexedDB state. Private mode (encrypted at rest, opt-in builds only) is implemented but not independently reviewed and is off in public builds. See docs/STORAGE_ARCHITECTURE.md for what encryption does not protect (same-page script, rollback, weak passphrases) and for the absence of recovery.
 - Receipt hash links detect accidental edits only.
-- Delegation has no persistence and no cross-tab coordination.
+- Grants from an earlier browser session are kept but cannot be used by a new session.
 - Consequential-operation confirmation binding exists in the SDK, tests and benchmark but no demo flow uses a consequential operation.
 - The scripted dev provider is a deterministic script, not a model. It is enabled only by `apps/web/.env.development`.
 - The SDK is unpublished. The names `consentchain-sdk` and `@consentchain/sdk` were unclaimed (HTTP 404) on 2026-12-24.

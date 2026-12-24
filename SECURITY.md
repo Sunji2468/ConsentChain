@@ -1,6 +1,6 @@
 # Security
 
-ConsentChain is a prototype for the Open Agentic Web Challenge. It handles only synthetic data. Do not use it to protect real personal information.
+ConsentChain is a prototype for the Open Agentic Web Challenge. Public builds handle only synthetic data: do not enter real personal information into any public deployment. Private mode (encrypted at rest) exists for self-hosted builds but has not had independent review.
 
 ## Reporting a problem
 Open a private security advisory on the GitHub repository (Security tab), or an issue if the problem does not involve a live deployment. Include steps to reproduce. There is no bug bounty and no response-time commitment.

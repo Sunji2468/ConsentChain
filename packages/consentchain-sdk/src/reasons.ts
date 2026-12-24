@@ -33,6 +33,8 @@ export const REASONS = {
   DELEGATION_PURPOSE_MISMATCH: "A child grant changes the purpose.",
   DELEGATION_CYCLE: "The delegation chain contains a cycle.",
   DELEGATION_CHAIN_MISMATCH: "The presented chain does not match the stored chain.",
+  PERSISTENCE_FAILURE: "The decision could not be recorded durably, so nothing was released.",
+  DUPLICATE_REQUEST: "This request id was already handled; the recorded result is returned and nothing is sent again.",
   BUDGET_EXCEEDED: "The request budget for this session is exhausted.",
 } as const;
 export type ReasonCode = keyof typeof REASONS;

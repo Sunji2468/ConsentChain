@@ -91,7 +91,7 @@ export function FlowCanvas({ events, selection, focusKey, paused, animateId, onS
         id: d.id, type: "flow", position: { x: 760, y: d.y }, draggable: false,
         data: {
           kind: "peer", id: d.id, title: d.title, origin: d.net.origin, fixture: d.fixture, state: st,
-          received: enforcement.inboxes.get(idKey(d.net))!.store.get().reduce((a, x) => a + Object.keys(x.fields).length, 0),
+          received: enforcement.deliveredFields(idKey(d.net)).length,
           selected: selection?.kind === "dest" && selection.key === st.key, dim: dim(st.key),
           onPick: () => onSelect({ kind: "dest", key: st.key }),
         },

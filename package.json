@@ -19,11 +19,13 @@
     "bench:mutation": "tsx bench/mutation-check.ts && node scripts/sync-evidence.mjs",
     "example": "tsx examples/minimal-agent/agent.ts",
     "schemas": "tsx scripts/gen-schemas.ts",
-    "secret-scan": "node scripts/secret-scan.mjs"
+    "secret-scan": "node scripts/secret-scan.mjs",
+    "foreign": "node tests/interop/prepare-foreign-site.mjs && node tools/vendor/serve_site.mjs tests/interop/.build/foreign-site --host 127.0.0.1 --port 8110"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
     "playwright": "^1.66.1",
     "tsx": "^4.19.0",
     "typescript": "^5.6.0",

@@ -33,6 +33,10 @@ export class HandleTable {
 export interface BrokerResult {
   evaluation: Evaluation;
   receipt: ConsentReceipt;
+  /** Set by ConsentPersistence. False when the final state could not be saved; later requests then fail closed until a save succeeds. */
+  persisted?: boolean;
+  /** True when this is the recorded result of an earlier request with the same id. Nothing was sent again. */
+  duplicate?: boolean;
   /** Model-safe summary. Contains no field values. */
   summary: { decision: Evaluation["decision"]; approvedFields: string[]; reason: string | null; receiptId: string; execution: ExecutionStatus; grantId: string | null };
 }
@@ -68,7 +72,11 @@ export class DisclosureBroker {
     this.handles = o.handles;
   }
 
-  async request(raw: unknown): Promise<BrokerResult> {
+  /**
+   * `hooks.beforeDeliver` runs after a permit has reserved a use and BEFORE any value is read. If it throws (for example, the reservation
+   * could not be saved), nothing is sent, the use is returned, and the receipt records a failed execution with reason PERSISTENCE_FAILURE.
+   */
+  async request(raw: unknown, hooks: { beforeDeliver?: (e: { request: ConsentRequest; evaluation: Evaluation }) => Promise<void> } = {}): Promise<BrokerResult> {
     const input = this.resolveHandles(raw);
     const evaluation = this.engine.authorize(input);
     const req = input as ConsentRequest;
@@ -78,6 +86,15 @@ export class DisclosureBroker {
       return this.result(evaluation, receipt);
     }
     const reservation = evaluation.reservationId!;
+    if (hooks.beforeDeliver) {
+      try { await hooks.beforeDeliver({ request: req, evaluation }); } catch {
+        this.engine.settle(reservation, "not_delivered");
+        // Fail closed: the policy allowed it, but without a durable record of the use nothing may be released.
+        const failed: Evaluation = { ...evaluation, decision: "deny", approvedFields: [], reasons: ["PERSISTENCE_FAILURE"], primaryReason: "PERSISTENCE_FAILURE", reservationId: undefined };
+        const receipt = this.receipts.append({ request: req, evaluation: failed, execution: { status: "not_attempted", detail: "The use could not be recorded durably. Nothing was sent." } });
+        return this.result(failed, receipt);
+      }
+    }
     const sink = this.sinks.get(idKey(req.destination));
     const payload: Record<string, string> = {};
     let missing = false;

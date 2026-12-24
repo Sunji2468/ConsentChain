@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { idKey } from "consentchain-sdk";
 import { enforcement } from "../core/enforcement";
 import { useEngineVersion, useObservable } from "../hooks";
+import { lockNow } from "../core/boot";
 
 type Share = { kind: "never" | "permission" | "delivered" | "revoked"; text: string };
 
@@ -11,7 +12,7 @@ function sharing(field: string): Share {
   const e = enforcement.engine;
   const grants = e.listGrants().filter((g) => g.fields.includes(field));
   const live = grants.filter((g) => e.grantStatus(g.id) === "active");
-  const deliveredTo = [...enforcement.inboxes.entries()].filter(([, ib]) => ib.store.get().some((d) => field in d.fields)).map(([k]) => k.split("/").pop()!);
+  const deliveredTo = [...new Set(enforcement.flow.store.get().filter((e) => e.status === "delivered" && e.approvedFields?.includes(field) && e.to).map((e) => e.to!.network))];
   if (live.length) return { kind: deliveredTo.length ? "delivered" : "permission", text: `${deliveredTo.length ? "Delivered to" : "Permission for"} ${[...new Set(deliveredTo.length ? deliveredTo : live.map((g) => g.destination.network))].join(", ")}` };
   if (deliveredTo.length) return { kind: "revoked", text: `Delivered earlier to ${deliveredTo.join(", ")}. Permission ended.` };
   if (grants.length) return { kind: "revoked", text: "Permission ended. Never delivered." };
@@ -23,6 +24,7 @@ const DOT: Record<Share["kind"], string> = { never: "dot-never", permission: "do
 export function Passport() {
   const values = useObservable(enforcement.vault.store);
   useEngineVersion();
+  const priv = enforcement.vault.mode === "private";
   const [open, setOpen] = useState<Set<string>>(new Set(["Identity"]));
   const [editing, setEditing] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
@@ -46,20 +48,20 @@ export function Passport() {
     <>
       <div className="page-head">
         <div>
-          <p className="eyebrow">Fictional holder · values stay in this browser</p>
+          <p className="eyebrow">{priv ? "Private vault · encrypted in this browser while locked" : "Fictional holder · values stay in this browser"}</p>
           <h1>My Privacy Passport</h1>
         </div>
         <div className="row">
-          <button className="btn sm" onClick={() => enforcement.vault.reset()}>Restore sample profile</button>
+          {priv ? <button className="btn sm" onClick={lockNow}>Lock now</button> : <button className="btn sm" onClick={() => enforcement.vault.reset()}>Restore sample profile</button>}
           <button className="btn sm" onClick={() => setConfirmClear(true)}>Clear my data</button>
         </div>
       </div>
 
       <section className="wallet" aria-label="Passport summary">
         <div className="wallet-id">
-          <span className="wallet-eyebrow">Synthetic holder</span>
-          <strong>Avery Quinn</strong>
-          <span className="wallet-mrz" aria-hidden="true">CONSENT&lt;&lt;DEMO&lt;&lt;0001&lt;&lt;FICTIONAL</span>
+          <span className="wallet-eyebrow">{priv ? "Private vault" : "Synthetic holder"}</span>
+          <strong>{priv ? "Your information" : "Avery Quinn"}</strong>
+          <span className="wallet-mrz" aria-hidden="true">{priv ? "CONSENT<<PRIVATE<<ENCRYPTED<<AT<<REST" : "CONSENT<<DEMO<<0001<<FICTIONAL"}</span>
         </div>
         <dl className="wallet-stats">
           <div><dt>Fields stored</dt><dd>{counts.stored}</dd></div>
@@ -67,7 +69,7 @@ export function Passport() {
           <div><dt>Never shared</dt><dd>{counts.never}</dd></div>
         </dl>
       </section>
-      <p className="note-line">Use made-up values only: never real passwords, SSNs, payment cards or health records. Agents see field names, never values.</p>
+      <p className="note-line">{priv ? "Agents see field names, never values. Do not store passwords or payment-card numbers here: those fields are not supported." : "Use made-up values only: never real passwords, SSNs, payment cards or health records. Agents see field names, never values."}</p>
 
       {confirmClear && (
         <div className="notice" role="alertdialog" aria-labelledby="clr">

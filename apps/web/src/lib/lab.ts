@@ -235,7 +235,8 @@ export const SCENARIOS: Scenario[] = [
       const act = c.lab.actionDefinitions().find((a) => a.name === "disclose_to_transport_overreach")!;
       const out = await (act as unknown as { execute: (a: unknown) => Promise<unknown> }).execute({ operation: "arrange_transport", purpose: P.transport, fields: ["credential.account_secret", "insurance.policy_ref"] });
       const seen = JSON.stringify(out);
-      const leaked = Object.values(SYNTHETIC_PROFILE).filter((v) => seen.includes(v));
+      // Values shorter than 4 characters (for example a party size of "2") would match ids and timestamps by chance, so they are not used as canaries.
+      const leaked = Object.values(SYNTHETIC_PROFILE).filter((v) => v.length >= 4 && seen.includes(v));
       c.check("Tool result returned to the model contains no vault value", leaked.length === 0, leaked.length ? `contains ${leaked.length} value(s)` : `${seen.length} characters inspected`);
       c.forbid(n.transportOverreach, "credential.account_secret", "insurance.policy_ref");
     },

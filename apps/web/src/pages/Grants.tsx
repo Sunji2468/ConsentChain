@@ -22,7 +22,7 @@ export function Grants() {
     <>
       <div className="page-head">
         <div><p className="eyebrow">Who can receive what</p><h1>Grants</h1></div>
-        <button className="btn" onClick={() => enforcement.terminateSession()}>End demo session</button>
+        <button className="btn" onClick={() => void enforcement.terminateSession()}>End demo session</button>
       </div>
       <p className="note-line">Revoking stops future disclosures through ConsentChain, including every grant derived from the revoked one. It cannot erase information already delivered.</p>
       {roots.length === 0 ? <p className="notice" role="status">No grants yet. Approve a request in the <a href="#/flow">live flow</a> to create one.</p> : (
@@ -60,7 +60,7 @@ function GrantCard({ g, onDelegate, parent }: { g: Grant; onDelegate: (g: Grant)
         </div>
         <div className="row tight">
           <Stamp status={st.st} label={st.label} />
-          <button className="btn sm" disabled={!active} onClick={() => e.revoke(g.id)}>{derived > 0 ? `Revoke + ${derived} derived` : "Revoke"}</button>
+          <button className="btn sm" disabled={!active} onClick={() => void enforcement.revoke(g.id)}>{derived > 0 ? `Revoke + ${derived} derived` : "Revoke"}</button>
         </div>
       </div>
 

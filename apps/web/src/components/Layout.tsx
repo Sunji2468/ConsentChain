@@ -2,6 +2,8 @@ import { Suspense, useEffect, useState } from "react";
 import { NavLink, Outlet, Link } from "react-router-dom";
 import { IconCode, IconDirectory, IconKey, IconLab, IconMoon, IconPassport, IconReceipt, IconRoute, IconSun, IconMore, Logo } from "./Icons";
 import { ConsentHost } from "./ConsentSheet";
+import { StorageBanner } from "./StorageBanner";
+import { enforcement } from "../core/enforcement";
 
 const NAV = [
   { to: "/flow", label: "Live flow", icon: <IconRoute /> },
@@ -49,17 +51,17 @@ export function Layout() {
             </ul>
           </nav>
           <div className="rail-foot">
-            <span className="fiction-tag">Fictional data only</span>
+            <span className="fiction-tag">{enforcement.vault.mode === "private" ? "Private mode" : "Fictional data only"}</span>
             <div className="row"><ThemeButton /><Link to="/" className="btn sm quiet">Overview</Link></div>
-            <span>Local-only demo. Nothing real is booked, insured or paid.</span>
+            <span>{enforcement.vault.mode === "private" ? "Encrypted at rest. Agents see field names only." : "Local-only demo. Nothing real is booked, insured or paid."}</span>
           </div>
         </aside>
         <div>
           <header className="topbar">
             <Link to="/" className="brand"><Logo size={26} />ConsentChain</Link>
-            <div className="row"><span className="fiction-tag">Fictional</span><ThemeButton /></div>
+            <div className="row"><span className="fiction-tag">{enforcement.vault.mode === "private" ? "Private" : "Fictional"}</span><ThemeButton /></div>
           </header>
-          <main id="main" className="main" tabIndex={-1}><Suspense fallback={<p role="status">Loading…</p>}><Outlet /></Suspense></main>
+          <main id="main" className="main" tabIndex={-1}><StorageBanner /><Suspense fallback={<p role="status">Loading…</p>}><Outlet /></Suspense></main>
         </div>
       </div>
       <nav className="bottomnav" aria-label="Primary mobile">

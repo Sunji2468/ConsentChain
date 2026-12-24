@@ -5,13 +5,13 @@
       "name": "care_insurance_desk",
       "front_man": "coverage_desk",
       "hocon": "./care_insurance_desk.network.json",
-      "description": "Fictional insurance desk. Says which fields it needs to verify coverage for a check-up. Verifies nothing real.",
+      "description": "Fictional insurance desk. Lists accepted plans and says which fields it needs to verify coverage. Verifies nothing real.",
       "tags": [
         "consentchain-peer",
         "fictional-demo"
       ],
       "sample_queries": [
-        "I need a check-up on Tuesday. What do you need from me?"
+        "I need help planning something. What do you need from me?"
       ]
     }
   ],
@@ -24,17 +24,17 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Declarative peer. Calls no other site."
+    "note": "Calls no other site."
   },
   "agent_mcp": {
     "protocol": "consentchain-agent-mcp/v1",
     "network": "care_insurance_desk",
     "front_man": "coverage_desk",
     "available": false,
-    "reason": "Static bundle; no MCP facade."
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
   },
   "theme": {
-    "primary": "#526FE8"
+    "primary": "#3F58CF"
   },
   "linking": {
     "protocol": "consentchain-link/v1",
@@ -56,10 +56,18 @@
   },
   "deployment": {
     "mode": "static",
-    "self_contained_runtime": false,
+    "self_contained_runtime": true,
     "browser_mock": false,
-    "direct_byok": false,
-    "direct_mcp_requires_cors": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
     "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_accepted_plans"
+    ]
   }
 }

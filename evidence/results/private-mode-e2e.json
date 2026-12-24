@@ -1,0 +1,21 @@
+{
+ "ranAt": "2026-12-24T20:34:53.971Z",
+ "publicBuildStaysDemo": true,
+ "shortPassphraseRejected": true,
+ "mustAcknowledgeNoRecovery": true,
+ "startsEmpty": true,
+ "onDisk": {
+  "databases": [
+   "consentchain-private-v1",
+   "consentchain-private-v1-state"
+  ],
+  "plaintextValueInIndexedDb": false,
+  "plaintextValueInLocalStorage": false,
+  "demoProfileValuesInLocalStorage": false
+ },
+ "lockedAfterReload": true,
+ "wrongPassphraseRejected": true,
+ "valueRestoredAfterUnlock": true,
+ "demoStateNotMixed": true,
+ "pageErrors": []
+}

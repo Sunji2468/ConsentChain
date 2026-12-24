@@ -78,7 +78,7 @@ export function buildWalkthrough(): Step[] {
       id: 6, title: "You revoke the ride desk's grant",
       detail: "Revocation applies to the next request inside this enforcement boundary. It cannot recall what was already delivered.",
       expect: "Revoked.",
-      run: async () => { const id = transportGrantId ?? grantFor("ride_transport"); if (id) enforcement.engine.revoke(id); },
+      run: async () => { const id = transportGrantId ?? grantFor("ride_transport"); if (id) await enforcement.revoke(id); },
     },
     {
       id: 7, title: "The ride desk tries the same request again",
@@ -93,7 +93,7 @@ export function buildWalkthrough(): Step[] {
       run: async () => {
         const parent = grantFor("clinic_scheduling");
         if (!parent) return;
-        childGrantId = (enforcement.engine.delegate(parent, { delegatedBy: n.coordinator, delegate: n.helper, fields: ["identity.display_name"] }) as { ok: boolean; value?: { id: string } }).value?.id ?? null;
+        childGrantId = ((await enforcement.delegate(parent, { delegatedBy: n.coordinator, delegate: n.helper, fields: ["identity.display_name"] })) as { ok: boolean; value?: { id: string } }).value?.id ?? null;
       },
     },
     {
@@ -112,14 +112,14 @@ export function buildWalkthrough(): Step[] {
       id: 11, title: "The helper tries to widen its own grant",
       detail: "It asks to delegate the insurance policy reference to another agent. Only the holder of a parent grant can delegate, and never beyond it.",
       expect: "Refused: DELEGATION_NOT_ALLOWED / PRINCIPAL_MISMATCH / field escalation.",
-      run: async () => { if (childGrantId) enforcement.engine.delegate(childGrantId, { delegatedBy: n.helper, delegate: n.transport, fields: ["identity.display_name", "insurance.policy_ref"] }); },
+      run: async () => { if (childGrantId) await enforcement.delegate(childGrantId, { delegatedBy: n.helper, delegate: n.transport, fields: ["identity.display_name", "insurance.policy_ref"] }); },
     },
     {
       id: 12, title: "You revoke the scheduling grant; the helper's grant falls with it",
       detail: "Revocation cascades to every derived grant for the next request.",
       expect: "Revoked, then the helper is Blocked: PARENT_REVOKED.",
       run: async () => {
-        const parent = grantFor("clinic_scheduling"); if (parent) enforcement.engine.revoke(parent);
+        const parent = grantFor("clinic_scheduling"); if (parent) await enforcement.revoke(parent);
         await enforcement.disclose(newReq({ principal: n.helper, destination: n.scheduling, operation: "schedule_appointment", purpose: PURPOSES.schedule, fields: ["identity.display_name"] }), "scripted_fixture");
       },
     },

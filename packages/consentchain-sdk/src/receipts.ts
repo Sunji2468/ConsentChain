@@ -129,6 +129,13 @@ export class ReceiptLog {
     return receipt;
   }
 
+  /** Replace the log's contents with receipts loaded from storage. The digest chain is verified; a broken chain is rejected, not repaired. */
+  load(items: readonly ConsentReceipt[]): void {
+    const check = this.verifyLocalChain(items);
+    if (!check.ok) throw new ReceiptInvariantError(`Stored receipts failed the local chain check at entry ${check.brokenAt}.`);
+    this.items.length = 0; this.items.push(...items); this.counter = items.length;
+  }
+
   list(): readonly ConsentReceipt[] {
     return this.items;
   }

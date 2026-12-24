@@ -82,7 +82,14 @@ function plan(messages, tools) {
 
   // Peer (declarative, no tools): echo the JSON line its instructions require.
   const exact = system.match(/exactly:\s*(\{.*\})/);
-  if (exact) return { say: exact[1] };
+  if (exact) {
+    // Peer site front agent: read its own public data through its shared action, then state what it would like to know.
+    const getTool = names.find((n) => n.startsWith("website_get_"));
+    if (getTool && !called.has(getTool)) return call(getTool, {});
+    const data = results.find((r) => r.name === getTool)?.text ?? "";
+    const summary = data ? `[scripted dev provider] Public data read: ${data.replace(/\s+/g, " ").replace(/\\"/g, '"').slice(0, 110)}` : "[scripted dev provider] Here is what I would like to know.";
+    return { say: `${summary}\n${exact[1]}` };
+  }
   return { say: "[scripted dev provider] No scripted behaviour for this agent." };
 }
 

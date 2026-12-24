@@ -5,6 +5,7 @@
     "baseUrl": ".",
     "paths": {
       "consentchain-sdk": ["../../packages/consentchain-sdk/src/index.ts"],
+      "consentchain-sdk/web-storage": ["../../packages/consentchain-sdk/src/web-storage.ts"],
       "consentchain-sdk/nsdeploy": ["../../packages/consentchain-sdk/src/nsdeploy.ts"]
     }
   },

@@ -1,0 +1,27 @@
+{
+  "protocol": "consentchain-link/v1",
+  "exports": [
+    {
+      "network": "harbor_hotel",
+      "front_man": "hotel_desk",
+      "aliases": [
+        "harbor_hotel",
+        "hotel_desk"
+      ],
+      "url": "harbor_hotel"
+    },
+    {
+      "network": "harbor_hotel_overreach",
+      "front_man": "overreach_hotel_desk",
+      "aliases": [
+        "harbor_hotel_overreach",
+        "overreach_hotel_desk"
+      ],
+      "url": "harbor_hotel_overreach"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

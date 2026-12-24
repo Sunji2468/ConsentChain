@@ -580,3 +580,10 @@ select { min-width: 0; max-width: 100%; }
 .lab-toggle { flex: 1 1 200px; }
 .bottomnav a, .bottomnav button { min-width: 0; flex: 1 1 0; overflow-wrap: anywhere; font-size: clamp(.6rem, 2.6vw, .7rem); }
 .wrow { flex-wrap: wrap; } .wrow-main { flex: 1 1 200px; }
+
+/* Boot / unlock */
+.boot { min-height: 100vh; display: grid; place-items: center; padding: 1rem; }
+.boot-card { width: min(480px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem; box-shadow: var(--shadow); }
+.boot-card label { font-weight: 600; font-size: .9rem; display: block; margin-bottom: .25rem; }
+
+.storage-banner { margin: 0 0 1rem; }

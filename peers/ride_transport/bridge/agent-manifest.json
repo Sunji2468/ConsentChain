@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "ride_transport"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

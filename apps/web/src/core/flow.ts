@@ -44,4 +44,9 @@ export class FlowLog {
   clear() {
     this.store.set([]);
   }
+  /** Replace history with events loaded from storage. */
+  replace(events: FlowEvent[]) {
+    this.store.set(events);
+    this.n = Math.max(this.n, ...events.map((e) => Number(e.id.replace("ev_", "")) || 0));
+  }
 }

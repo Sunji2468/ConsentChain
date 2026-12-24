@@ -1,5 +1,5 @@
 {
- "ranAt": "2026-12-24T19:32:57.693Z",
+ "ranAt": "2026-12-24T20:34:18.288Z",
  "foreignOrigin": "http://127.0.0.1:8110",
  "ourOrigin": "http://localhost:5180",
  "consentCardShownBeforeContact": true,
@@ -21,7 +21,7 @@
  },
  "requestTrace": [
   {
-   "ms": 891,
+   "ms": 350,
    "phase": "before-Allow",
    "method": "GET",
    "url": "http://localhost:5180/agent-manifest.json",
@@ -29,7 +29,7 @@
    "hasCookie": false
   },
   {
-   "ms": 897,
+   "ms": 362,
    "phase": "after-Allow",
    "method": "GET",
    "url": "http://localhost:5180/consentchain_coordinator.network.json",
@@ -37,7 +37,7 @@
    "hasCookie": false
   },
   {
-   "ms": 898,
+   "ms": 364,
    "phase": "after-Allow",
    "method": "GET",
    "url": "http://localhost:5180/links.json",
@@ -45,7 +45,7 @@
    "hasCookie": false
   },
   {
-   "ms": 1082,
+   "ms": 397,
    "phase": "after-Allow",
    "method": "GET",
    "url": "http://localhost:5180/bridge/agent-manifest.json",
@@ -53,7 +53,7 @@
    "hasCookie": false
   },
   {
-   "ms": 1616,
+   "ms": 781,
    "phase": "before-Allow",
    "method": "GET",
    "url": "http://localhost:5999/agent-manifest.json",
@@ -61,7 +61,7 @@
    "hasCookie": false
   },
   {
-   "ms": 2033,
+   "ms": 1214,
    "phase": "before-Allow",
    "method": "GET",
    "url": "http://localhost:5180/agent-manifest.json",

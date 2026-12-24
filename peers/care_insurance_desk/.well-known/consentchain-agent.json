@@ -3,5 +3,5 @@
   "network": "care_insurance_desk",
   "front_man": "coverage_desk",
   "available": false,
-  "reason": "Static bundle; no MCP facade."
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
 }

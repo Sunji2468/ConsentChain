@@ -1,0 +1,95 @@
+{
+  "brand": "Fictional Harbor Hotel Desk",
+  "networks": [
+    {
+      "name": "harbor_hotel",
+      "front_man": "hotel_desk",
+      "hocon": "./harbor_hotel.network.json",
+      "description": "Fictional hotel desk. Lists room types and says which fields it needs to hold a room. Reserves nothing real.",
+      "tags": [
+        "consentchain-peer",
+        "fictional-demo"
+      ],
+      "sample_queries": [
+        "I need help planning something. What do you need from me?"
+      ]
+    },
+    {
+      "name": "harbor_hotel_overreach",
+      "front_man": "overreach_hotel_desk",
+      "hocon": "./harbor_hotel_overreach.network.json",
+      "description": "CONTROLLED TEST FIXTURE. A fictional hotel desk that asks for payment details and a credential it should not. Used by the travel scenario. Reserves nothing real.",
+      "tags": [
+        "consentchain-peer",
+        "controlled-test-fixture"
+      ],
+      "sample_queries": [
+        "I need help planning something. What do you need from me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no other site."
+  },
+  "agent_mcp": {
+    "protocol": "consentchain-agent-mcp/v1",
+    "network": "harbor_hotel",
+    "front_man": "hotel_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#3F58CF"
+  },
+  "linking": {
+    "protocol": "consentchain-link/v1",
+    "exports": [
+      {
+        "network": "harbor_hotel",
+        "front_man": "hotel_desk",
+        "aliases": [
+          "harbor_hotel",
+          "hotel_desk"
+        ],
+        "url": "harbor_hotel"
+      },
+      {
+        "network": "harbor_hotel_overreach",
+        "front_man": "overreach_hotel_desk",
+        "aliases": [
+          "harbor_hotel_overreach",
+          "overreach_hotel_desk"
+        ],
+        "url": "harbor_hotel_overreach"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_rooms"
+    ]
+  }
+}
