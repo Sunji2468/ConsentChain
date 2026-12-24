@@ -1,19 +1,29 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { SYNTHETIC_NOTICE } from "@consentchain/demo-fixtures";
+import { idKey } from "consentchain-sdk";
 import { enforcement } from "../core/enforcement";
 import { useEngineVersion, useObservable } from "../hooks";
-import { IconLock } from "../components/Icons";
 
-const SENS_NOTE = {
-  ordinary: "Ordinary: can be shared field by field with a grant.",
-  sensitive: "Sensitive: masked by default and never bundled with ordinary fields unless you tick it.",
-  credential: "Credential: never exposed to agents through general context. Not editable here.",
-} as const;
+type Share = { kind: "never" | "permission" | "delivered" | "revoked"; text: string };
+
+/** Sharing state per field, derived from live grants and the recipient inboxes (what actually arrived). */
+function sharing(field: string): Share {
+  const e = enforcement.engine;
+  const grants = e.listGrants().filter((g) => g.fields.includes(field));
+  const live = grants.filter((g) => e.grantStatus(g.id) === "active");
+  const deliveredTo = [...enforcement.inboxes.entries()].filter(([, ib]) => ib.store.get().some((d) => field in d.fields)).map(([k]) => k.split("/").pop()!);
+  if (live.length) return { kind: deliveredTo.length ? "delivered" : "permission", text: `${deliveredTo.length ? "Delivered to" : "Permission for"} ${[...new Set(deliveredTo.length ? deliveredTo : live.map((g) => g.destination.network))].join(", ")}` };
+  if (deliveredTo.length) return { kind: "revoked", text: `Delivered earlier to ${deliveredTo.join(", ")}. Permission ended.` };
+  if (grants.length) return { kind: "revoked", text: "Permission ended. Never delivered." };
+  return { kind: "never", text: "Never shared" };
+}
+
+const DOT: Record<Share["kind"], string> = { never: "dot-never", permission: "dot-perm", delivered: "dot-deliv", revoked: "dot-rev" };
 
 export function Passport() {
   const values = useObservable(enforcement.vault.store);
   useEngineVersion();
+  const [open, setOpen] = useState<Set<string>>(new Set(["Identity"]));
   const [editing, setEditing] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
@@ -23,93 +33,109 @@ export function Passport() {
     for (const f of enforcement.vault.catalog) m.set(f.category, [...(m.get(f.category) ?? []), f]);
     return [...m.entries()];
   }, []);
-  const grants = enforcement.engine.listGrants().filter((g) => enforcement.engine.grantStatus(g.id) === "active");
-  const holders = (field: string) => grants.filter((g) => g.fields.includes(field)).map((g) => g.destination.network);
-
-  const save = (id: string) => { enforcement.vault.edit(id, draft); setEditing(null); };
+  const all = enforcement.vault.catalog;
+  const shares = Object.fromEntries(all.map((f) => [f.id, sharing(f.id)]));
+  const counts = {
+    stored: all.filter((f) => f.sensitivity !== "credential" && values[f.id] !== undefined).length,
+    permitted: all.filter((f) => shares[f.id]!.kind === "permission" || shares[f.id]!.kind === "delivered").length,
+    never: all.filter((f) => shares[f.id]!.kind === "never" && f.sensitivity !== "credential").length,
+  };
+  const toggleOpen = (c: string) => setOpen((s) => { const n = new Set(s); if (n.has(c)) n.delete(c); else n.add(c); return n; });
 
   return (
     <>
       <div className="page-head">
         <div>
-          <p className="fiction-tag">Fictional profile · stays in this browser</p>
+          <p className="eyebrow">Fictional holder · values stay in this browser</p>
           <h1>My Privacy Passport</h1>
-          <p>Every field an agent could ask for, one by one. Nothing here is shared until you grant it, field by field, to a named destination.</p>
         </div>
         <div className="row">
-          <button className="btn sm" onClick={() => { enforcement.vault.reset(); }}>Restore synthetic profile</button>
-          <button className="btn sm danger" onClick={() => setConfirmClear(true)}>Clear my data</button>
+          <button className="btn sm" onClick={() => enforcement.vault.reset()}>Restore sample profile</button>
+          <button className="btn sm" onClick={() => setConfirmClear(true)}>Clear my data</button>
         </div>
       </div>
 
-      <p className="notice warn" role="note"><strong>Use made-up values only.</strong> Do not type real passwords, Social Security numbers, payment-card numbers or healthcare records. {SYNTHETIC_NOTICE} Values are kept in this browser's local storage and are not uploaded by this page. The AI provider you configure never receives them: agents only name fields.</p>
+      <section className="wallet" aria-label="Passport summary">
+        <div className="wallet-id">
+          <span className="wallet-eyebrow">Synthetic holder</span>
+          <strong>Avery Quinn</strong>
+          <span className="wallet-mrz" aria-hidden="true">CONSENT&lt;&lt;DEMO&lt;&lt;0001&lt;&lt;FICTIONAL</span>
+        </div>
+        <dl className="wallet-stats">
+          <div><dt>Fields stored</dt><dd>{counts.stored}</dd></div>
+          <div><dt>With active permission</dt><dd>{counts.permitted}</dd></div>
+          <div><dt>Never shared</dt><dd>{counts.never}</dd></div>
+        </dl>
+      </section>
+      <p className="note-line">Use made-up values only: never real passwords, SSNs, payment cards or health records. Agents see field names, never values.</p>
 
       {confirmClear && (
-        <div className="notice" role="alertdialog" aria-labelledby="clr" style={{ margin: "1rem 0" }}>
-          <p id="clr" style={{ margin: 0 }}><strong>Clear all stored profile values?</strong> This removes the values from this browser. Existing grants stay, but have nothing to release.</p>
+        <div className="notice" role="alertdialog" aria-labelledby="clr">
+          <p id="clr" style={{ margin: 0 }}><strong>Clear all stored profile values from this browser?</strong> Grants stay but will have nothing to release.</p>
           <div className="row" style={{ marginTop: ".6rem" }}>
-            <button className="btn sm danger" onClick={() => { enforcement.vault.clearAll(); setConfirmClear(false); }}>Yes, clear</button>
+            <button className="btn sm danger" onClick={() => { enforcement.vault.clearAll(); setConfirmClear(false); }}>Clear data</button>
             <button className="btn sm" onClick={() => setConfirmClear(false)}>Cancel</button>
           </div>
         </div>
       )}
 
-      <div className="passport-cover" style={{ marginTop: "1rem" }}>
-        <header>
-          <h2>Privacy passport · synthetic holder</h2>
-          <span className="mono" style={{ color: "var(--lavender)" }}>{Object.keys(values).length} fields stored</span>
-        </header>
-        {cats.map(([cat, fields]) => (
-          <section key={cat} className="passport-section" aria-labelledby={`cat-${cat}`}>
-            <div className="cat-head"><h3 id={`cat-${cat}`} style={{ margin: 0 }}>{cat}</h3></div>
-            <ul style={{ listStyle: "none", margin: ".6rem 0 0", padding: 0, display: "grid", gap: ".6rem" }}>
-              {fields.map((f) => {
-                const v = values[f.id];
-                const cred = f.sensitivity === "credential";
-                const masked = cred || (f.sensitivity === "sensitive" && !revealed.has(f.id));
-                const held = holders(f.id);
-                return (
-                  <li key={f.id} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: ".4rem 1rem", paddingBottom: ".6rem", borderBottom: "1px dotted var(--line)" }}>
-                    <div>
-                      <div className="row tight">
-                        <strong>{f.label}</strong>
-                        <span className={`tag ${f.sensitivity}`}>{f.sensitivity}</span>
-                        {cred && <IconLock className="" />}
-                      </div>
-                      <div className="mono" style={{ color: "var(--muted)" }}>{f.id}</div>
-                      {editing === f.id ? (
-                        <div className="row" style={{ marginTop: ".4rem" }}>
-                          <label className="sr-only" htmlFor={`edit-${f.id}`}>New value for {f.label}</label>
-                          <input id={`edit-${f.id}`} type="text" value={draft} onChange={(e) => setDraft(e.target.value)} style={{ maxWidth: 320 }} autoFocus />
-                          <button className="btn sm primary" onClick={() => save(f.id)}>Save</button>
-                          <button className="btn sm" onClick={() => setEditing(null)}>Cancel</button>
+      <div className="wallet-sections">
+        {cats.map(([cat, fields]) => {
+          const isOpen = open.has(cat);
+          const active = fields.filter((f) => ["permission", "delivered"].includes(shares[f.id]!.kind)).length;
+          const cred = fields.every((f) => f.sensitivity === "credential");
+          return (
+            <section key={cat} className="wsec">
+              <h2>
+                <button aria-expanded={isOpen} aria-controls={`sec-${cat}`} onClick={() => toggleOpen(cat)} className="wsec-btn">
+                  <span>{cat}</span>
+                  <span className="wsec-meta">{cred ? "Never exposed to agents" : `${fields.length} field${fields.length === 1 ? "" : "s"}${active ? ` · ${active} shared` : ""}`}</span>
+                  <span className="chev" aria-hidden="true" />
+                </button>
+              </h2>
+              {isOpen && (
+                <ul id={`sec-${cat}`} className="wlist">
+                  {fields.map((f) => {
+                    const v = values[f.id];
+                    const isCred = f.sensitivity === "credential";
+                    const masked = isCred || (f.sensitivity === "sensitive" && !revealed.has(f.id));
+                    const sh = shares[f.id]!;
+                    return (
+                      <li key={f.id} className="wrow">
+                        <div className="wrow-main">
+                          <div className="wrow-top"><span className="wrow-label">{f.label}</span>{f.sensitivity !== "ordinary" && <span className={`tag ${f.sensitivity}`}>{f.sensitivity}</span>}</div>
+                          {editing === f.id ? (
+                            <div className="row" style={{ marginTop: ".4rem" }}>
+                              <label className="sr-only" htmlFor={`edit-${f.id}`}>New value for {f.label}</label>
+                              <input id={`edit-${f.id}`} type="text" autoComplete="off" value={draft} onChange={(e) => setDraft(e.target.value)} style={{ maxWidth: 320 }} />
+                              <button className="btn sm primary" onClick={() => { enforcement.vault.edit(f.id, draft); setEditing(null); setDraft(""); }}>Save</button>
+                              <button className="btn sm" onClick={() => { setEditing(null); setDraft(""); }}>Cancel</button>
+                            </div>
+                          ) : (
+                            <div className="wrow-val">{v === undefined ? <em className="muted">No value stored</em> : masked ? <span aria-label="Concealed value">••••••••</span> : v}</div>
+                          )}
+                          <div className="wrow-share"><i className={`dot ${DOT[sh.kind]}`} aria-hidden="true" />{isCred ? "Credential: never shared through ConsentChain" : sh.text}</div>
                         </div>
-                      ) : (
-                        <div style={{ marginTop: ".25rem" }}>{v === undefined ? <em style={{ color: "var(--muted)" }}>No value stored</em> : masked ? <span aria-label="Hidden value">{"•".repeat(10)}</span> : v}</div>
-                      )}
-                      <div style={{ fontSize: ".8rem", color: "var(--muted)", marginTop: ".2rem" }}>
-                        {SENS_NOTE[f.sensitivity]}{" "}
-                        {held.length > 0 ? <strong>Currently granted to: {[...new Set(held)].join(", ")}.</strong> : "Not granted to anyone."}
-                      </div>
-                    </div>
-                    <div className="row tight" style={{ alignSelf: "start", justifyContent: "flex-end" }}>
-                      {!cred && f.sensitivity === "sensitive" && v !== undefined && (
-                        <button className="btn sm quiet" aria-pressed={revealed.has(f.id)} onClick={() => setRevealed((s) => { const n = new Set(s); if (n.has(f.id)) n.delete(f.id); else n.add(f.id); return n; })}>{revealed.has(f.id) ? "Hide" : "Reveal"}</button>
-                      )}
-                      {!cred && <button className="btn sm" onClick={() => { setEditing(f.id); setDraft(v ?? ""); }}>Edit</button>}
-                      {!cred && v !== undefined && <button className="btn sm quiet" onClick={() => enforcement.vault.remove(f.id)} aria-label={`Remove ${f.label}`}>Remove</button>}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ))}
-        <footer className="passport-section">
-          <p className="mrz" aria-hidden="true">P&lt;CONSENT&lt;&lt;SYNTHETIC&lt;&lt;HOLDER&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br />LOCAL&lt;ONLY&lt;{String(Object.keys(values).length).padStart(2, "0")}&lt;FIELDS&lt;NO&lt;REAL&lt;DATA&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p>
-          <p style={{ margin: 0, fontSize: ".88rem" }}>Review who holds access in <Link to="/grants">Grants &amp; revocation</Link>, or see what left your vault in <Link to="/receipts">Receipts</Link>.</p>
-        </footer>
+                        {!isCred && editing !== f.id && (
+                          <details className="wrow-menu">
+                            <summary aria-label={`Manage ${f.label}`}>Manage</summary>
+                            <div className="row tight">
+                              {f.sensitivity === "sensitive" && v !== undefined && <button className="btn sm quiet" aria-pressed={revealed.has(f.id)} onClick={() => setRevealed((s) => { const n = new Set(s); if (n.has(f.id)) n.delete(f.id); else n.add(f.id); return n; })}>{revealed.has(f.id) ? "Conceal" : "Reveal"}</button>}
+                              <button className="btn sm" onClick={() => { setEditing(f.id); setDraft(masked ? "" : v ?? ""); }}>Edit</button>
+                              {v !== undefined && <button className="btn sm quiet" onClick={() => enforcement.vault.remove(f.id)}>Remove</button>}
+                            </div>
+                          </details>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </section>
+          );
+        })}
       </div>
+      <p className="note-line">Review who holds access in <Link to="/grants">Grants</Link>. See what was delivered in <Link to="/receipts">Receipts</Link>.</p>
     </>
   );
 }

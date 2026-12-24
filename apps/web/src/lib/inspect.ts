@@ -1,3 +1,4 @@
+import { FIELD_CATALOG } from "@consentchain/demo-fixtures";
 /**
  * Inspects a published agent network without running it. Follows the spec's loading protocol (section 3.2):
  * the network URL's last path segment is the network name; the manifest is at the site base; the manifest's
@@ -12,6 +13,9 @@ export interface InspectReport {
   /** Declared by the publisher in its own files. Not evidence of trustworthiness. */
   declared?: { brand?: string; description?: string; tags?: string[]; frontMan?: string; sampleQueries?: string[]; agentCount?: number; toolRefs?: string[]; allowedPeers?: string[]; actions?: string[]; networks?: string[] };
   /** Established by this inspection (fetch succeeded, parsed, matched). Still not proof of trust. */
+  /** Field ids named in the publisher's instructions. Declared text, not verified behavior. */
+  declaredFields?: string[];
+  raw?: { manifestEntry?: unknown; network?: unknown; manifestUrl?: string; networkUrl?: string };
   checks: Check[];
   error?: string;
 }
@@ -58,6 +62,7 @@ export async function inspectNetwork(raw: string): Promise<InspectReport> {
   const n = await getJson(nUrl);
   if (!n.ok) { rep.checks.push({ label: "Network definition fetched", ok: false, detail: n.error }); rep.error = `Could not load the network definition. ${n.error}`; return rep; }
   rep.checks.push({ label: "Network definition fetched", ok: true, detail: nUrl });
+  rep.raw = { manifestEntry: entry, network: n.json, manifestUrl: mUrl, networkUrl: nUrl };
   const tools = n.json?.tools;
   if (!Array.isArray(tools) || tools.length === 0) { rep.checks.push({ label: "Definition has agents", ok: false }); rep.error = "Malformed definition: no tools array."; return rep; }
   const names = tools.map((t: any) => t?.name);
@@ -66,6 +71,8 @@ export async function inspectNetwork(raw: string): Promise<InspectReport> {
   const front = names.includes(entry.front_man);
   rep.checks.push({ label: "Front agent exists in the definition", ok: front, detail: entry.front_man });
   const refs: string[] = tools.flatMap((t: any) => (Array.isArray(t?.tools) ? t.tools.filter((x: unknown) => typeof x === "string" && /^https?:\/\//.test(x)) : []));
+  const text = JSON.stringify(tools.map((t: any) => t?.instructions ?? ""));
+  rep.declaredFields = [...new Set((text.match(/\b[a-z]+\.[a-z_]+\b/g) ?? []).filter((x) => FIELD_CATALOG.some((f) => f.id === x)))];
   rep.declared.agentCount = tools.length;
   rep.declared.toolRefs = refs;
   const unsupported = tools.filter((t: any) => t && (t.class || t.coded_tool)).map((t: any) => t.name);

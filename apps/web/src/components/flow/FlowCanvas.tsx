@@ -35,6 +35,12 @@ const LaneEdge = memo(function LaneEdge(p: EdgeProps<Edge<EdgeData>>) {
   const [path, lx, ly] = bezier
     ? getBezierPath({ sourceX: p.sourceX, sourceY: p.sourceY, targetX: p.targetX, targetY: p.targetY, sourcePosition: p.sourcePosition, targetPosition: p.targetPosition, curvature: 0.35 })
     : getStraightPath({ sourceX: p.sourceX, sourceY: p.sourceY, targetX: p.targetX, targetY: p.targetY });
+  // Place the label a third of the way along the lane, clear of both nodes (the midpoint collides with peer cards).
+  const t = d.lane === "request" ? 0.5 : 0.36;
+  const ease = t * t * (3 - 2 * t);
+  const cx = p.sourceX + (p.targetX - p.sourceX) * t;
+  const cy = p.sourceY + (p.targetY - p.sourceY) * (d.lane === "request" ? t : ease);
+  void lx; void ly;
   const blocked = d.status === "denied";
   const cls = `e e-${d.status}`;
   return (
@@ -42,7 +48,7 @@ const LaneEdge = memo(function LaneEdge(p: EdgeProps<Edge<EdgeData>>) {
       <BaseEdge id={p.id} path={path} className={cls} style={{ opacity: d.dim ? 0.18 : 1 }} interactionWidth={22} />
       {blocked && <path d={path} className="e-ghost" style={{ opacity: d.dim ? 0.1 : 0.5 }} />}
       {d.traceId && !blocked && <path key={d.traceId} d={path} pathLength={1} className={`e-trace s-${d.status}`} />}
-      <EdgeLabelRenderer><EdgeChip x={lx} y={ly} d={d} /></EdgeLabelRenderer>
+      <EdgeLabelRenderer><EdgeChip x={cx} y={cy} d={d} /></EdgeLabelRenderer>
     </>
   );
 });
@@ -64,9 +70,9 @@ export function FlowCanvas({ events, selection, focusKey, paused, animateId, onS
   const n = enforcement.nets;
   const dests = useMemo(() => [
     { id: "scheduling", net: n.scheduling, y: 0, title: "Clinic scheduling" },
-    { id: "insurance", net: n.insurance, y: 150, title: "Care insurance desk" },
-    { id: "transport", net: n.transport, y: 300, title: "Ride desk" },
-    { id: "overreach", net: n.transportOverreach, y: 450, title: "Ride desk (over-asking)", fixture: true },
+    { id: "insurance", net: n.insurance, y: 160, title: "Care insurance desk" },
+    { id: "transport", net: n.transport, y: 320, title: "Ride desk" },
+    { id: "overreach", net: n.transportOverreach, y: 480, title: "Ride desk (over-asking)", fixture: true },
   ], [n]);
 
   const { nodes, edges } = useMemo(() => {

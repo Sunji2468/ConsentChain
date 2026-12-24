@@ -1,14 +1,22 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { enforcement } from "../core/enforcement";
 import { useEngineVersion } from "../hooks";
 import { Stamp } from "../components/Stamp";
+import { fieldLabel } from "../lib/fields";
+import type { ConsentReceipt } from "consentchain-sdk";
+
+type F = "all" | "delivered" | "blocked" | "not_delivered";
+const FILTERS: Array<[F, string]> = [["all", "All"], ["delivered", "Delivered"], ["not_delivered", "Allowed, not delivered"], ["blocked", "Blocked"]];
+const kind = (r: ConsentReceipt): F => (r.disclosed ? "delivered" : r.decision === "permit" ? "not_delivered" : "blocked");
+const who = (n: string) => n.split("/").pop()!;
 
 export function Receipts() {
   useEngineVersion();
   const log = enforcement.receipts;
-  const items = [...log.list()].reverse();
-  const [mode, setMode] = useState<"cards" | "report">("cards");
-  const [check, setCheck] = useState<string>("");
+  const [filter, setFilter] = useState<F>("all");
+  const [report, setReport] = useState(false);
+  const [check, setCheck] = useState("");
+  const items = useMemo(() => [...log.list()].reverse().filter((r) => filter === "all" || kind(r) === filter), [log.list().length, filter]); // eslint-disable-line react-hooks/exhaustive-deps
   const download = () => {
     const url = URL.createObjectURL(new Blob([log.exportJson()], { type: "application/json" }));
     const a = document.createElement("a"); a.href = url; a.download = "consentchain-receipts.json"; a.click(); URL.revokeObjectURL(url);
@@ -17,41 +25,69 @@ export function Receipts() {
     <>
       <div className="page-head">
         <div>
+          <p className="eyebrow">Session history · field names only</p>
           <h1>Consent receipts</h1>
-          <p>A record of each decision and whether anything was actually delivered. Receipts hold field names, never values.</p>
         </div>
         <div className="row">
-          <button className="btn sm" onClick={() => setMode(mode === "cards" ? "report" : "cards")}>{mode === "cards" ? "Readable report" : "Card view"}</button>
-          <button className="btn sm" onClick={download} disabled={items.length === 0}>Export JSON</button>
-          <button className="btn sm" onClick={() => { const r = log.verifyLocalChain(); setCheck(r.ok ? "Local links are consistent." : `Entry ${r.brokenAt} does not match its recorded digest.`); }}>Check local links</button>
+          <button className="btn sm" onClick={() => setReport((r) => !r)} aria-pressed={report}>Readable report</button>
+          <button className="btn sm" onClick={download} disabled={log.list().length === 0}>Export JSON</button>
         </div>
       </div>
-      <p className="notice" role="note"><strong>What the hash links do.</strong> Each receipt stores a digest of the one before it, which exposes accidental edits. Anyone who can edit this browser's data can recompute the digests, so this is not an independently verified or tamper-proof record. {check && <strong role="status"> {check}</strong>}</p>
-      {items.length === 0 ? <p className="notice" role="status" style={{ marginTop: "1rem" }}>No receipts yet.</p> : mode === "report" ? (
-        <pre className="paper mono" style={{ padding: "1rem", whiteSpace: "pre-wrap", overflowWrap: "anywhere", marginTop: "1rem" }}>{log.readableReport()}</pre>
+      <div className="row between" style={{ marginBottom: ".75rem" }}>
+        <div className="filters" role="group" aria-label="Filter receipts">
+          {FILTERS.map(([v, l]) => <button key={v} className="filter" aria-pressed={filter === v} onClick={() => setFilter(v)}>{l}</button>)}
+        </div>
+      </div>
+
+      {report ? (
+        <pre className="paper mono report">{log.readableReport() || "No receipts yet."}</pre>
+      ) : items.length === 0 ? (
+        <p className="notice" role="status">No receipts to show. Receipts appear when an agent asks for information.</p>
       ) : (
-        <ul style={{ listStyle: "none", padding: 0, margin: "1rem 0", display: "grid", gap: ".75rem" }}>
+        <ul className="rlist">
           {items.map((r) => (
-            <li key={r.id} className="paper" style={{ padding: "1rem" }}>
-              <div className="row between">
-                <strong className="mono">{r.id}</strong>
-                <span className="row tight"><Stamp status={r.decision === "permit" ? "approved" : r.decision === "needs_consent" ? "awaiting" : "denied"} label={r.decision === "permit" ? "Permitted" : r.decision === "needs_consent" ? "Needs consent" : "Denied"} /><span className="stamp info">Execution: {r.execution.status.replace("_", " ")}</span></span>
-              </div>
-              <dl className="summary-grid" style={{ marginTop: ".6rem" }}>
-                <dt>Time</dt><dd>{new Date(r.timestamp).toLocaleString()}</dd>
-                <dt>Requesting network</dt><dd className="mono">{r.requestingNetwork}</dd>
-                <dt>Destination</dt><dd className="mono">{r.destinationNetwork} @ {r.destinationOrigin}</dd>
-                <dt>Operation</dt><dd>{r.operation}</dd>
-                <dt>Requested</dt><dd>{r.requestedFields.map((f) => <span className="chip" key={f} style={{ marginRight: 4 }}>{f}</span>)}</dd>
-                <dt>Approved</dt><dd>{r.approvedFields.length ? r.approvedFields.map((f) => <span className="chip" key={f} style={{ marginRight: 4 }}>{f}</span>) : "None"}</dd>
-                <dt>Policy reason</dt><dd><code>{r.policyReason.code}</code> {r.policyReason.text}</dd>
-                <dt>Grant</dt><dd className="mono">{r.grantRef ?? "none"}</dd>
-                <dt>Disclosed</dt><dd><strong>{r.disclosed ? "Yes, fields were delivered" : "No, nothing was delivered"}</strong>{r.execution.detail ? ` · ${r.execution.detail}` : ""}</dd>
-              </dl>
+            <li key={r.id}>
+              <details>
+                <summary>
+                  <time className="r-time" dateTime={new Date(r.timestamp).toISOString()}>{new Date(r.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}</time>
+                  <span className="r-main">
+                    <strong>{who(r.requestingNetwork)} → {r.destinationNetwork}</strong>
+                    <span className="muted">{r.requestedFields.map(fieldLabel).join(", ")}</span>
+                  </span>
+                  <span className="r-stamps">
+                    <Stamp status={r.decision === "permit" ? "approved" : r.decision === "needs_consent" ? "awaiting" : "denied"} />
+                    {r.decision === "permit" && (r.disclosed ? <Stamp status="delivered" /> : <span className="tag">{r.execution.status === "unknown" ? "Delivery unknown" : "Not delivered"}</span>)}
+                  </span>
+                </summary>
+                <div className="r-body">
+                  <dl className="summary-grid">
+                    <dt>Reason</dt><dd>{r.policyReason.text} <code>{r.policyReason.code}</code></dd>
+                    <dt>Operation</dt><dd><code>{r.operation}</code> · {r.purpose}</dd>
+                    <dt>Policy allowed</dt><dd>{r.approvedFields.length ? r.approvedFields.map(fieldLabel).join(", ") : "None"}</dd>
+                    <dt>Delivery</dt><dd>{r.disclosed ? "Recipient confirmed receipt." : r.execution.detail ?? "Nothing was sent."}</dd>
+                  </dl>
+                  <details className="tech">
+                    <summary>Technical details</summary>
+                    <dl className="summary-grid">
+                      <dt>Receipt</dt><dd className="mono">{r.id}</dd>
+                      <dt>Request</dt><dd className="mono">{r.requestId}</dd>
+                      <dt>Requesting network</dt><dd className="mono">{r.requestingNetwork}</dd>
+                      <dt>Destination</dt><dd className="mono">{r.destinationOrigin}/{r.destinationNetwork}</dd>
+                      <dt>Grant</dt><dd className="mono">{r.grantRef ?? "none"}{r.grantChain.length > 1 ? ` (chain: ${r.grantChain.join(" → ")})` : ""}</dd>
+                      <dt>Digest</dt><dd className="mono">{r.digest.slice(0, 24)}…</dd>
+                    </dl>
+                    <pre className="mono">{JSON.stringify(r, null, 2)}</pre>
+                  </details>
+                </div>
+              </details>
             </li>
           ))}
         </ul>
       )}
+      <p className="note-line">
+        <button className="btn sm quiet" onClick={() => { const v = log.verifyLocalChain(); setCheck(v.ok ? "Local hash links are consistent." : `Entry ${v.brokenAt} does not match its digest.`); }}>Check local hash links</button>
+        {check && <span role="status"> {check}</span>} Hash links expose accidental edits only. Anyone who can edit this browser's data can recompute them, so they are not an independent record.
+      </p>
     </>
   );
 }

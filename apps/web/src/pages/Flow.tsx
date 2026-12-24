@@ -110,7 +110,14 @@ export function Flow() {
       <div className="flow-layout">
         <div className="canvas-col">
           <FlowCanvas events={events} selection={selection} focusKey={focusKey} paused={paused} animateId={animateId} onSelect={select} />
-          <div className="mobile-flow"><MobileFlow events={events} /></div>
+          <div className="mobile-flow">
+            <label className="mobile-filter">Show
+              <select aria-label="Filter recorded requests by outcome" value={filter} onChange={(e) => setFilter(e.target.value as EventStatus | "all")}>
+                {FILTERS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+              </select>
+            </label>
+            <MobileFlow events={events} filter={filter} />
+          </div>
         </div>
         <aside className="inspector" aria-label="Inspector" aria-live="polite">
           <Inspector selection={selection} events={events} />
