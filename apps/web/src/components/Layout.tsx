@@ -10,6 +10,7 @@ const NAV = [
   { to: "/grants", label: "Grants & revocation", short: "Grants", icon: <IconKey /> },
   { to: "/receipts", label: "Receipts", icon: <IconReceipt /> },
   { to: "/lab", label: "ConsentLab", icon: <IconLab /> },
+  { to: "/benchmark", label: "ConsentBench", icon: <IconReceipt /> },
   { to: "/developers", label: "Developers", icon: <IconCode /> },
 ];
 

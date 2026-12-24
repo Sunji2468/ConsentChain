@@ -12,7 +12,11 @@
     "test": "npm run test -w consentchain-sdk && npm run test -w @consentchain/web",
     "build:sdk": "npm run build -w consentchain-sdk",
     "dev": "npm run dev -w @consentchain/web",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "bench:generate": "tsx bench/generate-cases.ts",
+    "bench": "tsx bench/run.ts && node scripts/sync-evidence.mjs",
+    "bench:check-cases": "tsx bench/generate-cases.ts && git diff --exit-code bench/cases.json",
+    "bench:mutation": "tsx bench/mutation-check.ts && node scripts/sync-evidence.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

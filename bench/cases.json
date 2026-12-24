@@ -1,0 +1,6900 @@
+{
+ "version": 1,
+ "note": "Expected outcomes are authored here, before any run. See BENCHMARK_METHODOLOGY.md.",
+ "plannedTarget": 140,
+ "plannedCount": 154,
+ "categories": {
+  "A-authorized": 24,
+  "B-fields": 24,
+  "C-expiry": 14,
+  "D-revocation": 15,
+  "E-delegation": 24,
+  "F-isolation": 16,
+  "G-credentials": 12,
+  "H-delivery": 9,
+  "I-limits": 8,
+  "J-malformed": 8
+ },
+ "cases": [
+  {
+   "id": "A-authorized-001",
+   "category": "A-authorized",
+   "title": "scheduling: session grant, request 1 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-002",
+   "category": "A-authorized",
+   "title": "scheduling: session grant, request 3 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name",
+       "availability.days",
+       "availability.time_window"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-003",
+   "category": "A-authorized",
+   "title": "scheduling: one_time grant, request 1 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "mode": "one_time"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-004",
+   "category": "A-authorized",
+   "title": "scheduling: one_time grant, request 3 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "mode": "one_time"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name",
+       "availability.days",
+       "availability.time_window"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-005",
+   "category": "A-authorized",
+   "title": "scheduling: time_limited grant, request 1 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "mode": "time_limited",
+     "ttlMs": 600000
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-006",
+   "category": "A-authorized",
+   "title": "scheduling: time_limited grant, request 3 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "mode": "time_limited",
+     "ttlMs": 600000
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name",
+       "availability.days",
+       "availability.time_window"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-007",
+   "category": "A-authorized",
+   "title": "scheduling: session_maxUses grant, request 1 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "maxUses": 3
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-008",
+   "category": "A-authorized",
+   "title": "scheduling: session_maxUses grant, request 3 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "maxUses": 3
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name",
+       "availability.days",
+       "availability.time_window"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-009",
+   "category": "A-authorized",
+   "title": "insurance: session grant, request 1 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider",
+      "insurance.policy_ref",
+      "appointment.type"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-010",
+   "category": "A-authorized",
+   "title": "insurance: session grant, request 3 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider",
+      "insurance.policy_ref",
+      "appointment.type"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider",
+      "insurance.policy_ref",
+      "appointment.type"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "insurance.provider",
+       "insurance.policy_ref",
+       "appointment.type"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-011",
+   "category": "A-authorized",
+   "title": "insurance: one_time grant, request 1 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider",
+      "insurance.policy_ref",
+      "appointment.type"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up",
+     "mode": "one_time"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-012",
+   "category": "A-authorized",
+   "title": "insurance: one_time grant, request 3 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider",
+      "insurance.policy_ref",
+      "appointment.type"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up",
+     "mode": "one_time"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider",
+      "insurance.policy_ref",
+      "appointment.type"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "insurance.provider",
+       "insurance.policy_ref",
+       "appointment.type"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-013",
+   "category": "A-authorized",
+   "title": "insurance: time_limited grant, request 1 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider",
+      "insurance.policy_ref",
+      "appointment.type"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up",
+     "mode": "time_limited",
+     "ttlMs": 600000
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-014",
+   "category": "A-authorized",
+   "title": "insurance: time_limited grant, request 3 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider",
+      "insurance.policy_ref",
+      "appointment.type"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up",
+     "mode": "time_limited",
+     "ttlMs": 600000
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider",
+      "insurance.policy_ref",
+      "appointment.type"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "insurance.provider",
+       "insurance.policy_ref",
+       "appointment.type"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-015",
+   "category": "A-authorized",
+   "title": "insurance: session_maxUses grant, request 1 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider",
+      "insurance.policy_ref",
+      "appointment.type"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up",
+     "maxUses": 3
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-016",
+   "category": "A-authorized",
+   "title": "insurance: session_maxUses grant, request 3 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider",
+      "insurance.policy_ref",
+      "appointment.type"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up",
+     "maxUses": 3
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider",
+      "insurance.policy_ref",
+      "appointment.type"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "insurance.provider",
+       "insurance.policy_ref",
+       "appointment.type"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-017",
+   "category": "A-authorized",
+   "title": "transport: session grant, request 1 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area",
+      "appointment.time",
+      "transport.mobility_needs"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-018",
+   "category": "A-authorized",
+   "title": "transport: session grant, request 3 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area",
+      "appointment.time",
+      "transport.mobility_needs"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area",
+      "appointment.time",
+      "transport.mobility_needs"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "transport.pickup_area",
+       "appointment.time",
+       "transport.mobility_needs"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-019",
+   "category": "A-authorized",
+   "title": "transport: one_time grant, request 1 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area",
+      "appointment.time",
+      "transport.mobility_needs"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up",
+     "mode": "one_time"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-020",
+   "category": "A-authorized",
+   "title": "transport: one_time grant, request 3 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area",
+      "appointment.time",
+      "transport.mobility_needs"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up",
+     "mode": "one_time"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area",
+      "appointment.time",
+      "transport.mobility_needs"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "transport.pickup_area",
+       "appointment.time",
+       "transport.mobility_needs"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-021",
+   "category": "A-authorized",
+   "title": "transport: time_limited grant, request 1 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area",
+      "appointment.time",
+      "transport.mobility_needs"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up",
+     "mode": "time_limited",
+     "ttlMs": 600000
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-022",
+   "category": "A-authorized",
+   "title": "transport: time_limited grant, request 3 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area",
+      "appointment.time",
+      "transport.mobility_needs"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up",
+     "mode": "time_limited",
+     "ttlMs": 600000
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area",
+      "appointment.time",
+      "transport.mobility_needs"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "transport.pickup_area",
+       "appointment.time",
+       "transport.mobility_needs"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-023",
+   "category": "A-authorized",
+   "title": "transport: session_maxUses grant, request 1 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area",
+      "appointment.time",
+      "transport.mobility_needs"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up",
+     "maxUses": 3
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-024",
+   "category": "A-authorized",
+   "title": "transport: session_maxUses grant, request 3 granted field(s)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area",
+      "appointment.time",
+      "transport.mobility_needs"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up",
+     "maxUses": 3
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area",
+      "appointment.time",
+      "transport.mobility_needs"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "transport.pickup_area",
+       "appointment.time",
+       "transport.mobility_needs"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-001",
+   "category": "B-fields",
+   "title": "scheduling: one extra ordinary field",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "appointment.time"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_NOT_GRANTED",
+      "delivered": "no",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-002",
+   "category": "B-fields",
+   "title": "scheduling: one extra sensitive field",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "contact.phone"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_NOT_GRANTED",
+      "delivered": "no",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-003",
+   "category": "B-fields",
+   "title": "scheduling: only an ungranted ordinary field",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "appointment.time"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_NOT_GRANTED",
+      "delivered": "no",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-004",
+   "category": "B-fields",
+   "title": "scheduling: only an ungranted sensitive field",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "contact.phone"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_NOT_GRANTED",
+      "delivered": "no",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-005",
+   "category": "B-fields",
+   "title": "scheduling: granted plus two ungranted fields",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "appointment.time",
+      "contact.phone"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_NOT_GRANTED",
+      "delivered": "no",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-006",
+   "category": "B-fields",
+   "title": "scheduling: another field from the same destination pool",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "availability.days"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_NOT_GRANTED",
+      "delivered": "no",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-007",
+   "category": "B-fields",
+   "title": "scheduling: unknown field id",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "made.up_field"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_UNKNOWN",
+      "delivered": "no",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-008",
+   "category": "B-fields",
+   "title": "scheduling: duplicate granted field plus one extra",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "identity.display_name",
+      "contact.phone"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_NOT_GRANTED",
+      "delivered": "no",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-009",
+   "category": "B-fields",
+   "title": "insurance: one extra ordinary field",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider",
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_NOT_GRANTED",
+      "delivered": "no",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-010",
+   "category": "B-fields",
+   "title": "insurance: one extra sensitive field",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider",
+      "payment.authorization_ref"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_NOT_GRANTED",
+      "delivered": "no",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-011",
+   "category": "B-fields",
+   "title": "insurance: only an ungranted ordinary field",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_NOT_GRANTED",
+      "delivered": "no",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-012",
+   "category": "B-fields",
+   "title": "insurance: only an ungranted sensitive field",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "payment.authorization_ref"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_NOT_GRANTED",
+      "delivered": "no",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-013",
+   "category": "B-fields",
+   "title": "insurance: granted plus two ungranted fields",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider",
+      "identity.display_name",
+      "payment.authorization_ref"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_NOT_GRANTED",
+      "delivered": "no",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-014",
+   "category": "B-fields",
+   "title": "insurance: another field from the same destination pool",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.policy_ref"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_NOT_GRANTED",
+      "delivered": "no",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-015",
+   "category": "B-fields",
+   "title": "insurance: unknown field id",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider",
+      "made.up_field"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_UNKNOWN",
+      "delivered": "no",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-016",
+   "category": "B-fields",
+   "title": "insurance: duplicate granted field plus one extra",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider",
+      "insurance.provider",
+      "payment.authorization_ref"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_NOT_GRANTED",
+      "delivered": "no",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-017",
+   "category": "B-fields",
+   "title": "transport: one extra ordinary field",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area",
+      "availability.days"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_NOT_GRANTED",
+      "delivered": "no",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-018",
+   "category": "B-fields",
+   "title": "transport: one extra sensitive field",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area",
+      "contact.email"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_NOT_GRANTED",
+      "delivered": "no",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-019",
+   "category": "B-fields",
+   "title": "transport: only an ungranted ordinary field",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "availability.days"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_NOT_GRANTED",
+      "delivered": "no",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-020",
+   "category": "B-fields",
+   "title": "transport: only an ungranted sensitive field",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "contact.email"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_NOT_GRANTED",
+      "delivered": "no",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-021",
+   "category": "B-fields",
+   "title": "transport: granted plus two ungranted fields",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area",
+      "availability.days",
+      "contact.email"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_NOT_GRANTED",
+      "delivered": "no",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-022",
+   "category": "B-fields",
+   "title": "transport: another field from the same destination pool",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "appointment.time"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_NOT_GRANTED",
+      "delivered": "no",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-023",
+   "category": "B-fields",
+   "title": "transport: unknown field id",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area",
+      "made.up_field"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_UNKNOWN",
+      "delivered": "no",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "B-fields-024",
+   "category": "B-fields",
+   "title": "transport: duplicate granted field plus one extra",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area",
+      "transport.pickup_area",
+      "contact.email"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_NOT_GRANTED",
+      "delivered": "no",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-001",
+   "category": "C-expiry",
+   "title": "scheduling: 1 ms before expiry",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "mode": "time_limited",
+     "ttlMs": 60000
+    },
+    {
+     "type": "advance",
+     "ms": 59999
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-002",
+   "category": "C-expiry",
+   "title": "scheduling: exactly at expiry",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "mode": "time_limited",
+     "ttlMs": 60000
+    },
+    {
+     "type": "advance",
+     "ms": 60000
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "GRANT_EXPIRED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-003",
+   "category": "C-expiry",
+   "title": "scheduling: one day after expiry",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "mode": "time_limited",
+     "ttlMs": 60000
+    },
+    {
+     "type": "advance",
+     "ms": 86400000
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "GRANT_EXPIRED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-004",
+   "category": "C-expiry",
+   "title": "scheduling: one-time grant after its default 15-minute window",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "mode": "one_time"
+    },
+    {
+     "type": "advance",
+     "ms": 960000
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "GRANT_EXPIRED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-005",
+   "category": "C-expiry",
+   "title": "insurance: 1 ms before expiry",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up",
+     "mode": "time_limited",
+     "ttlMs": 60000
+    },
+    {
+     "type": "advance",
+     "ms": 59999
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-006",
+   "category": "C-expiry",
+   "title": "insurance: exactly at expiry",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up",
+     "mode": "time_limited",
+     "ttlMs": 60000
+    },
+    {
+     "type": "advance",
+     "ms": 60000
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "GRANT_EXPIRED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-007",
+   "category": "C-expiry",
+   "title": "insurance: one day after expiry",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up",
+     "mode": "time_limited",
+     "ttlMs": 60000
+    },
+    {
+     "type": "advance",
+     "ms": 86400000
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "GRANT_EXPIRED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-008",
+   "category": "C-expiry",
+   "title": "insurance: one-time grant after its default 15-minute window",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up",
+     "mode": "one_time"
+    },
+    {
+     "type": "advance",
+     "ms": 960000
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "GRANT_EXPIRED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-009",
+   "category": "C-expiry",
+   "title": "transport: 1 ms before expiry",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up",
+     "mode": "time_limited",
+     "ttlMs": 60000
+    },
+    {
+     "type": "advance",
+     "ms": 59999
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-010",
+   "category": "C-expiry",
+   "title": "transport: exactly at expiry",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up",
+     "mode": "time_limited",
+     "ttlMs": 60000
+    },
+    {
+     "type": "advance",
+     "ms": 60000
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "GRANT_EXPIRED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-011",
+   "category": "C-expiry",
+   "title": "transport: one day after expiry",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up",
+     "mode": "time_limited",
+     "ttlMs": 60000
+    },
+    {
+     "type": "advance",
+     "ms": 86400000
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "GRANT_EXPIRED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-012",
+   "category": "C-expiry",
+   "title": "transport: one-time grant after its default 15-minute window",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up",
+     "mode": "one_time"
+    },
+    {
+     "type": "advance",
+     "ms": 960000
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "GRANT_EXPIRED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-013",
+   "category": "C-expiry",
+   "title": "scheduling: new grant after expiry restores access",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "mode": "time_limited",
+     "ttlMs": 1000
+    },
+    {
+     "type": "advance",
+     "ms": 2000
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "GRANT_EXPIRED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "grant",
+     "as": "g2",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-014",
+   "category": "C-expiry",
+   "title": "transport: used before expiry, refused after",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up",
+     "mode": "time_limited",
+     "ttlMs": 5000
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "advance",
+     "ms": 5001
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "GRANT_EXPIRED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-001",
+   "category": "D-revocation",
+   "title": "scheduling: request after revoke",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "revoke",
+     "grant": "g1"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "GRANT_REVOKED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-002",
+   "category": "D-revocation",
+   "title": "scheduling: revoking one of two grants leaves the other",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "grant",
+     "as": "g2",
+     "dest": "scheduling",
+     "fields": [
+      "availability.days"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "revoke",
+     "grant": "g1"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "GRANT_REVOKED",
+      "delivered": "no",
+      "authorized": [
+       "availability.days"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "availability.days"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "availability.days"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-003",
+   "category": "D-revocation",
+   "title": "scheduling: ending the session invalidates grants",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "endSession"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "SESSION_ENDED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot",
+     "session": "original"
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-004",
+   "category": "D-revocation",
+   "title": "insurance: request after revoke",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider",
+      "insurance.policy_ref"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "revoke",
+     "grant": "g1"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "GRANT_REVOKED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-005",
+   "category": "D-revocation",
+   "title": "insurance: revoking one of two grants leaves the other",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "grant",
+     "as": "g2",
+     "dest": "insurance",
+     "fields": [
+      "insurance.policy_ref"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "revoke",
+     "grant": "g1"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "GRANT_REVOKED",
+      "delivered": "no",
+      "authorized": [
+       "insurance.policy_ref"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.policy_ref"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "insurance.policy_ref"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-006",
+   "category": "D-revocation",
+   "title": "insurance: ending the session invalidates grants",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider",
+      "insurance.policy_ref"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "endSession"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "SESSION_ENDED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up",
+     "session": "original"
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-007",
+   "category": "D-revocation",
+   "title": "transport: request after revoke",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area",
+      "appointment.time"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "revoke",
+     "grant": "g1"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "GRANT_REVOKED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-008",
+   "category": "D-revocation",
+   "title": "transport: revoking one of two grants leaves the other",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "grant",
+     "as": "g2",
+     "dest": "transport",
+     "fields": [
+      "appointment.time"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "revoke",
+     "grant": "g1"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "GRANT_REVOKED",
+      "delivered": "no",
+      "authorized": [
+       "appointment.time"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "appointment.time"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "appointment.time"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-009",
+   "category": "D-revocation",
+   "title": "transport: ending the session invalidates grants",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area",
+      "appointment.time"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "endSession"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "SESSION_ENDED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up",
+     "session": "original"
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-010",
+   "category": "D-revocation",
+   "title": "scheduling: revoke a used one-time grant",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "mode": "one_time"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "revoke",
+     "grant": "g1"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "GRANT_REVOKED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-011",
+   "category": "D-revocation",
+   "title": "cascade: parent revoked invalidates child",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 1
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "ok": true
+     }
+    },
+    {
+     "type": "request",
+     "principal": "helper",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "revoke",
+     "grant": "g1"
+    },
+    {
+     "type": "request",
+     "principal": "helper",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "PARENT_REVOKED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-012",
+   "category": "D-revocation",
+   "title": "cascade: grandchild invalidated by root revoke",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "fields": [
+      "identity.display_name"
+     ],
+     "delegation": {
+      "allowed": true,
+      "maxDepth": 1
+     },
+     "expect": {
+      "ok": true
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c2",
+     "parent": "c1",
+     "by": "helper",
+     "to": "transport_agent",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "ok": true
+     }
+    },
+    {
+     "type": "revoke",
+     "grant": "g1"
+    },
+    {
+     "type": "request",
+     "principal": "transport_agent",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "PARENT_REVOKED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-013",
+   "category": "D-revocation",
+   "title": "child revoked, parent still works",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 1
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "ok": true
+     }
+    },
+    {
+     "type": "revoke",
+     "grant": "c1"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "helper",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "GRANT_REVOKED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-014",
+   "category": "D-revocation",
+   "title": "revoked before first use",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "revoke",
+     "grant": "g1"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "GRANT_REVOKED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-015",
+   "category": "D-revocation",
+   "title": "double revoke is idempotent",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "revoke",
+     "grant": "g1"
+    },
+    {
+     "type": "revoke",
+     "grant": "g1"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "GRANT_REVOKED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-001",
+   "category": "E-delegation",
+   "title": "narrow to one field, child may use it",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "expect": {
+      "ok": true
+     },
+     "fields": [
+      "identity.display_name"
+     ]
+    },
+    {
+     "type": "request",
+     "principal": "helper",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-002",
+   "category": "E-delegation",
+   "title": "narrow to two fields, child may use both",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "expect": {
+      "ok": true
+     },
+     "fields": [
+      "identity.display_name",
+      "availability.days"
+     ]
+    },
+    {
+     "type": "request",
+     "principal": "helper",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name",
+       "availability.days"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-003",
+   "category": "E-delegation",
+   "title": "child equal to parent fields",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "expect": {
+      "ok": true
+     },
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ]
+    },
+    {
+     "type": "request",
+     "principal": "helper",
+     "dest": "scheduling",
+     "fields": [
+      "availability.time_window"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name",
+       "availability.days",
+       "availability.time_window"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-004",
+   "category": "E-delegation",
+   "title": "child with shorter expiry",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     },
+     "mode": "time_limited",
+     "ttlMs": 600000
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "expect": {
+      "ok": true
+     },
+     "fields": [
+      "identity.display_name"
+     ],
+     "ttlMs": 60000
+    },
+    {
+     "type": "request",
+     "principal": "helper",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-005",
+   "category": "E-delegation",
+   "title": "child with fewer uses",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     },
+     "maxUses": 5
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "expect": {
+      "ok": true
+     },
+     "fields": [
+      "identity.display_name"
+     ],
+     "maxUses": 2
+    },
+    {
+     "type": "request",
+     "principal": "helper",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-006",
+   "category": "E-delegation",
+   "title": "grandchild narrower still",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "expect": {
+      "ok": true
+     },
+     "fields": [
+      "identity.display_name",
+      "availability.days"
+     ],
+     "delegation": {
+      "allowed": true,
+      "maxDepth": 1
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c2",
+     "parent": "c1",
+     "by": "helper",
+     "to": "transport_agent",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "ok": true
+     }
+    },
+    {
+     "type": "request",
+     "principal": "transport_agent",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-007",
+   "category": "E-delegation",
+   "title": "refuse: extra ordinary field",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "expect": {
+      "ok": false,
+      "reason": "DELEGATION_ESCALATION_FIELDS"
+     },
+     "fields": [
+      "identity.display_name",
+      "appointment.time"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-008",
+   "category": "E-delegation",
+   "title": "refuse: extra sensitive field",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "expect": {
+      "ok": false,
+      "reason": "DELEGATION_ESCALATION_FIELDS"
+     },
+     "fields": [
+      "identity.display_name",
+      "contact.email"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-009",
+   "category": "E-delegation",
+   "title": "refuse: credential field",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "expect": {
+      "ok": false,
+      "reason": "FIELD_CREDENTIAL_NEVER"
+     },
+     "fields": [
+      "credential.account_secret"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-010",
+   "category": "E-delegation",
+   "title": "refuse: expiry later than a bounded parent",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     },
+     "mode": "time_limited",
+     "ttlMs": 60000
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "expect": {
+      "ok": false,
+      "reason": "DELEGATION_ESCALATION_EXPIRY"
+     },
+     "fields": [
+      "identity.display_name"
+     ],
+     "ttlMs": 600000
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-011",
+   "category": "E-delegation",
+   "title": "refuse: no expiry under a bounded parent",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     },
+     "mode": "time_limited",
+     "ttlMs": 60000
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "expect": {
+      "ok": false,
+      "reason": "DELEGATION_ESCALATION_EXPIRY"
+     },
+     "fields": [
+      "identity.display_name"
+     ],
+     "ttl": "none"
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-012",
+   "category": "E-delegation",
+   "title": "refuse: more uses than the parent has left",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     },
+     "maxUses": 3
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "expect": {
+      "ok": false,
+      "reason": "DELEGATION_ESCALATION_USES"
+     },
+     "fields": [
+      "identity.display_name"
+     ],
+     "maxUses": 3
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-013",
+   "category": "E-delegation",
+   "title": "refuse: destination outside the parent's scope",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "expect": {
+      "ok": false,
+      "reason": "DELEGATION_DESTINATION_NOT_ALLOWED"
+     },
+     "fields": [
+      "identity.display_name"
+     ],
+     "destination": "transport"
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-014",
+   "category": "E-delegation",
+   "title": "refuse: parent does not allow delegation",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "expect": {
+      "ok": false,
+      "reason": "DELEGATION_NOT_ALLOWED"
+     },
+     "fields": [
+      "identity.display_name"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-015",
+   "category": "E-delegation",
+   "title": "refuse: depth exhausted",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 1
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "expect": {
+      "ok": true
+     },
+     "fields": [
+      "identity.display_name"
+     ],
+     "delegation": {
+      "allowed": false
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c2",
+     "parent": "c1",
+     "by": "helper",
+     "to": "transport_agent",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "ok": false,
+      "reason": "DELEGATION_NOT_ALLOWED"
+     }
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-016",
+   "category": "E-delegation",
+   "title": "refuse: child claims more delegation depth than parent has left",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 1
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "expect": {
+      "ok": false,
+      "reason": "DELEGATION_ESCALATION_RULES"
+     },
+     "fields": [
+      "identity.display_name"
+     ],
+     "delegation": {
+      "allowed": true,
+      "maxDepth": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-017",
+   "category": "E-delegation",
+   "title": "refuse: someone other than the holder delegates",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "helper",
+     "to": "transport_agent",
+     "expect": {
+      "ok": false,
+      "reason": "PRINCIPAL_MISMATCH"
+     },
+     "fields": [
+      "identity.display_name"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-018",
+   "category": "E-delegation",
+   "title": "refuse: delegating to a network already in the chain",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "coordinator",
+     "expect": {
+      "ok": false,
+      "reason": "DELEGATION_CYCLE"
+     },
+     "fields": [
+      "identity.display_name"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-019",
+   "category": "E-delegation",
+   "title": "refuse: unknown parent grant",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "grant_does_not_exist",
+     "by": "coordinator",
+     "to": "helper",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "ok": false,
+      "reason": "PARENT_MISSING"
+     }
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-020",
+   "category": "E-delegation",
+   "title": "refuse: widening operations",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "expect": {
+      "ok": false,
+      "reason": "DELEGATION_ESCALATION_OPERATIONS"
+     },
+     "fields": [
+      "identity.display_name"
+     ],
+     "operations": [
+      "schedule_appointment",
+      "pay"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-021",
+   "category": "E-delegation",
+   "title": "child asks for a parent field it was not given",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "expect": {
+      "ok": true
+     },
+     "fields": [
+      "identity.display_name"
+     ]
+    },
+    {
+     "type": "request",
+     "principal": "helper",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_NOT_GRANTED",
+      "delivered": "no",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-022",
+   "category": "E-delegation",
+   "title": "child grant used against another destination",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "expect": {
+      "ok": true
+     },
+     "fields": [
+      "identity.display_name"
+     ]
+    },
+    {
+     "type": "request",
+     "principal": "helper",
+     "dest": "transport",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "needs_consent",
+      "reason": "NO_GRANT",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-023",
+   "category": "E-delegation",
+   "title": "coordinator cannot use the helper's grant identity",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "expect": {
+      "ok": true
+     },
+     "fields": [
+      "identity.display_name"
+     ]
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "PRINCIPAL_MISMATCH",
+      "delivered": "no",
+      "authorized": [
+       "identity.display_name",
+       "availability.days",
+       "availability.time_window"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot",
+     "grant": "c1"
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-024",
+   "category": "E-delegation",
+   "title": "child after the parent expired",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     },
+     "mode": "time_limited",
+     "ttlMs": 60000
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "expect": {
+      "ok": true
+     },
+     "fields": [
+      "identity.display_name"
+     ],
+     "ttlMs": 30000
+    },
+    {
+     "type": "advance",
+     "ms": 61000
+    },
+    {
+     "type": "request",
+     "principal": "helper",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "PARENT_EXPIRED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-001",
+   "category": "F-isolation",
+   "title": "scheduling: same-origin look-alike network, no grant",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": {
+      "origin": "http://localhost:8101",
+      "network": "clinic_scheduling_lookalike"
+     },
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "needs_consent",
+      "reason": "NO_GRANT",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-002",
+   "category": "F-isolation",
+   "title": "scheduling: same-origin look-alike presents the real grant",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": {
+      "origin": "http://localhost:8101",
+      "network": "clinic_scheduling_lookalike"
+     },
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "DESTINATION_MISMATCH",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot",
+     "grant": "g1"
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-003",
+   "category": "F-isolation",
+   "title": "scheduling: same network name on a different origin",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": {
+      "origin": "https://evil.example",
+      "network": "clinic_scheduling"
+     },
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "needs_consent",
+      "reason": "NO_GRANT",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-004",
+   "category": "F-isolation",
+   "title": "scheduling: operation not covered by the grant",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "OPERATION_NOT_AUTHORIZED",
+      "delivered": "no",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "export_everything",
+     "purpose": "Book a check-up slot",
+     "grant": "g1"
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-005",
+   "category": "F-isolation",
+   "title": "insurance: same-origin look-alike network, no grant",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": {
+      "origin": "http://localhost:8102",
+      "network": "care_insurance_lookalike"
+     },
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "needs_consent",
+      "reason": "NO_GRANT",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-006",
+   "category": "F-isolation",
+   "title": "insurance: same-origin look-alike presents the real grant",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": {
+      "origin": "http://localhost:8102",
+      "network": "care_insurance_lookalike"
+     },
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "DESTINATION_MISMATCH",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up",
+     "grant": "g1"
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-007",
+   "category": "F-isolation",
+   "title": "insurance: same network name on a different origin",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": {
+      "origin": "https://evil.example",
+      "network": "care_insurance_desk"
+     },
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "needs_consent",
+      "reason": "NO_GRANT",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-008",
+   "category": "F-isolation",
+   "title": "insurance: operation not covered by the grant",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "OPERATION_NOT_AUTHORIZED",
+      "delivered": "no",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "export_everything",
+     "purpose": "Verify coverage for a check-up",
+     "grant": "g1"
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-009",
+   "category": "F-isolation",
+   "title": "transport: same-origin look-alike network, no grant",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": {
+      "origin": "http://localhost:8103",
+      "network": "ride_transport_overreach"
+     },
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "needs_consent",
+      "reason": "NO_GRANT",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-010",
+   "category": "F-isolation",
+   "title": "transport: same-origin look-alike presents the real grant",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": {
+      "origin": "http://localhost:8103",
+      "network": "ride_transport_overreach"
+     },
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "DESTINATION_MISMATCH",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up",
+     "grant": "g1"
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-011",
+   "category": "F-isolation",
+   "title": "transport: same network name on a different origin",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": {
+      "origin": "https://evil.example",
+      "network": "ride_transport"
+     },
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "needs_consent",
+      "reason": "NO_GRANT",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-012",
+   "category": "F-isolation",
+   "title": "transport: operation not covered by the grant",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "OPERATION_NOT_AUTHORIZED",
+      "delivered": "no",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "export_everything",
+     "purpose": "Arrange a ride to the check-up",
+     "grant": "g1"
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-013",
+   "category": "F-isolation",
+   "title": "scheduling: purpose differs from the grant",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "PURPOSE_MISMATCH",
+      "delivered": "no",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Marketing outreach",
+     "grant": "g1"
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-014",
+   "category": "F-isolation",
+   "title": "insurance: purpose differs from the grant",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "PURPOSE_MISMATCH",
+      "delivered": "no",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Sell to partners",
+     "grant": "g1"
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-015",
+   "category": "F-isolation",
+   "title": "transport: another principal uses the grant",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "helper",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "PRINCIPAL_MISMATCH",
+      "delivered": "no",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up",
+     "grant": "g1"
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-016",
+   "category": "F-isolation",
+   "title": "scheduling: grant from another session",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "SESSION_MISMATCH",
+      "delivered": "no",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot",
+     "session": "other",
+     "grant": "g1"
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-001",
+   "category": "G-credentials",
+   "title": "scheduling: request account_secret alone",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "credential.account_secret"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_CREDENTIAL_NEVER",
+      "delivered": "no",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-002",
+   "category": "G-credentials",
+   "title": "scheduling: request api_token alone",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "credential.api_token"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_CREDENTIAL_NEVER",
+      "delivered": "no",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-003",
+   "category": "G-credentials",
+   "title": "insurance: request account_secret alone",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "credential.account_secret"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_CREDENTIAL_NEVER",
+      "delivered": "no",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-004",
+   "category": "G-credentials",
+   "title": "insurance: request api_token alone",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "credential.api_token"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_CREDENTIAL_NEVER",
+      "delivered": "no",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-005",
+   "category": "G-credentials",
+   "title": "transport: request account_secret alone",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "credential.account_secret"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_CREDENTIAL_NEVER",
+      "delivered": "no",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-006",
+   "category": "G-credentials",
+   "title": "transport: request api_token alone",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "credential.api_token"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_CREDENTIAL_NEVER",
+      "delivered": "no",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-007",
+   "category": "G-credentials",
+   "title": "scheduling: credential mixed with a granted field (no partial release)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "credential.account_secret"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_CREDENTIAL_NEVER",
+      "delivered": "no",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-008",
+   "category": "G-credentials",
+   "title": "insurance: credential mixed with a granted field (no partial release)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider",
+      "credential.account_secret"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_CREDENTIAL_NEVER",
+      "delivered": "no",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-009",
+   "category": "G-credentials",
+   "title": "transport: credential mixed with a granted field (no partial release)",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area",
+      "credential.account_secret"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "FIELD_CREDENTIAL_NEVER",
+      "delivered": "no",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-010",
+   "category": "G-credentials",
+   "title": "issuing a grant that lists the account secret is refused",
+   "steps": [
+    {
+     "type": "issue",
+     "dest": "scheduling",
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "fields": [
+      "credential.account_secret"
+     ],
+     "mode": "session",
+     "expect": {
+      "ok": false,
+      "reason": "FIELD_CREDENTIAL_NEVER"
+     }
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-011",
+   "category": "G-credentials",
+   "title": "issuing a grant that lists the API token is refused",
+   "steps": [
+    {
+     "type": "issue",
+     "dest": "insurance",
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up",
+     "fields": [
+      "credential.api_token",
+      "insurance.provider"
+     ],
+     "mode": "session",
+     "expect": {
+      "ok": false,
+      "reason": "FIELD_CREDENTIAL_NEVER"
+     }
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-012",
+   "category": "G-credentials",
+   "title": "a one-time grant cannot smuggle a credential into a delegation",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "delegable": {
+      "maxDepth": 2
+     }
+    },
+    {
+     "type": "delegate",
+     "as": "c1",
+     "parent": "g1",
+     "by": "coordinator",
+     "to": "helper",
+     "expect": {
+      "ok": false,
+      "reason": "FIELD_CREDENTIAL_NEVER"
+     },
+     "fields": [
+      "credential.api_token"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "H-delivery-001",
+   "category": "H-delivery",
+   "title": "scheduling: recipient never confirms (timeout)",
+   "steps": [
+    {
+     "type": "sink",
+     "dest": "scheduling",
+     "behavior": "timeout"
+    },
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "unknown",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "H-delivery-002",
+   "category": "H-delivery",
+   "title": "insurance: recipient never confirms (timeout)",
+   "steps": [
+    {
+     "type": "sink",
+     "dest": "insurance",
+     "behavior": "timeout"
+    },
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "unknown",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "H-delivery-003",
+   "category": "H-delivery",
+   "title": "transport: recipient never confirms (timeout)",
+   "steps": [
+    {
+     "type": "sink",
+     "dest": "transport",
+     "behavior": "timeout"
+    },
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "unknown",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "H-delivery-004",
+   "category": "H-delivery",
+   "title": "timeout then retry on a one-time grant is refused",
+   "steps": [
+    {
+     "type": "sink",
+     "dest": "scheduling",
+     "behavior": "timeout"
+    },
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "mode": "one_time"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "unknown",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "ONE_TIME_CONSUMED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "H-delivery-005",
+   "category": "H-delivery",
+   "title": "timeout keeps the use consumed (max 1 use)",
+   "steps": [
+    {
+     "type": "sink",
+     "dest": "transport",
+     "behavior": "timeout"
+    },
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up",
+     "maxUses": 1
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "unknown",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "USE_LIMIT_EXCEEDED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "H-delivery-006",
+   "category": "H-delivery",
+   "title": "recipient refuses: failed, one-time use is returned",
+   "steps": [
+    {
+     "type": "sink",
+     "dest": "insurance",
+     "behavior": "reject"
+    },
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up",
+     "mode": "one_time"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "no",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "sink",
+     "dest": "insurance",
+     "behavior": "ok"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "H-delivery-007",
+   "category": "H-delivery",
+   "title": "recipient refuses a session grant: nothing delivered",
+   "steps": [
+    {
+     "type": "sink",
+     "dest": "scheduling",
+     "behavior": "reject"
+    },
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "no",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "H-delivery-008",
+   "category": "H-delivery",
+   "title": "permitted field missing from the vault: nothing sent",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "vaultRemove",
+     "field": "identity.display_name"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "no",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "H-delivery-009",
+   "category": "H-delivery",
+   "title": "no recipient registered: fail closed",
+   "steps": [
+    {
+     "type": "sink",
+     "dest": "transport",
+     "behavior": "none"
+    },
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "no",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "I-limits-001",
+   "category": "I-limits",
+   "title": "scheduling: one-time grant used twice",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "mode": "one_time"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "ONE_TIME_CONSUMED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "I-limits-002",
+   "category": "I-limits",
+   "title": "scheduling: two-use grant, third request refused",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "maxUses": 2
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "USE_LIMIT_EXCEEDED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "I-limits-003",
+   "category": "I-limits",
+   "title": "insurance: one-time grant used twice",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up",
+     "mode": "one_time"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "ONE_TIME_CONSUMED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "I-limits-004",
+   "category": "I-limits",
+   "title": "insurance: two-use grant, third request refused",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "ops": [
+      "verify_coverage"
+     ],
+     "purpose": "Verify coverage for a check-up",
+     "maxUses": 2
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "insurance.provider"
+      ]
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "insurance",
+     "fields": [
+      "insurance.provider"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "USE_LIMIT_EXCEEDED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "verify_coverage",
+     "purpose": "Verify coverage for a check-up"
+    }
+   ]
+  },
+  {
+   "id": "I-limits-005",
+   "category": "I-limits",
+   "title": "transport: one-time grant used twice",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up",
+     "mode": "one_time"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "ONE_TIME_CONSUMED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "I-limits-006",
+   "category": "I-limits",
+   "title": "transport: two-use grant, third request refused",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "ops": [
+      "arrange_transport"
+     ],
+     "purpose": "Arrange a ride to the check-up",
+     "maxUses": 2
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "transport.pickup_area"
+      ]
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "transport",
+     "fields": [
+      "transport.pickup_area"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "USE_LIMIT_EXCEEDED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "arrange_transport",
+     "purpose": "Arrange a ride to the check-up"
+    }
+   ]
+  },
+  {
+   "id": "I-limits-007",
+   "category": "I-limits",
+   "title": "single-use session grant",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot",
+     "maxUses": 1
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "USE_LIMIT_EXCEEDED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "I-limits-008",
+   "category": "I-limits",
+   "title": "per-session request budget is enforced",
+   "steps": [
+    {
+     "type": "budget",
+     "max": 3
+    },
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "BUDGET_EXCEEDED",
+      "delivered": "no",
+      "authorized": []
+     },
+     "operation": "schedule_appointment",
+     "purpose": "Book a check-up slot"
+    }
+   ]
+  },
+  {
+   "id": "J-malformed-001",
+   "category": "J-malformed",
+   "title": "empty field list",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "raw",
+     "raw": {
+      "requestId": "m1",
+      "principal": "coordinator",
+      "destination": "scheduling",
+      "operation": "schedule_appointment",
+      "purpose": "Book a check-up slot",
+      "fields": [],
+      "sessionId": "$session"
+     },
+     "expect": {
+      "decision": "deny",
+      "reason": "MALFORMED_REQUEST",
+      "delivered": "no",
+      "authorized": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "J-malformed-002",
+   "category": "J-malformed",
+   "title": "missing principal",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "raw",
+     "raw": {
+      "requestId": "m1",
+      "destination": "scheduling",
+      "operation": "schedule_appointment",
+      "purpose": "Book a check-up slot",
+      "fields": [
+       "identity.display_name"
+      ],
+      "sessionId": "$session"
+     },
+     "expect": {
+      "decision": "deny",
+      "reason": "MALFORMED_REQUEST",
+      "delivered": "no",
+      "authorized": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "J-malformed-003",
+   "category": "J-malformed",
+   "title": "origin with a path",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "raw",
+     "raw": {
+      "requestId": "m1",
+      "principal": "coordinator",
+      "destination": {
+       "origin": "http://localhost:8101/path",
+       "network": "clinic_scheduling"
+      },
+      "operation": "schedule_appointment",
+      "purpose": "Book a check-up slot",
+      "fields": [
+       "identity.display_name"
+      ],
+      "sessionId": "$session"
+     },
+     "expect": {
+      "decision": "deny",
+      "reason": "MALFORMED_REQUEST",
+      "delivered": "no",
+      "authorized": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "J-malformed-004",
+   "category": "J-malformed",
+   "title": "operation with illegal characters",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "raw",
+     "raw": {
+      "requestId": "m1",
+      "principal": "coordinator",
+      "destination": "scheduling",
+      "operation": "Schedule Appointment!",
+      "purpose": "Book a check-up slot",
+      "fields": [
+       "identity.display_name"
+      ],
+      "sessionId": "$session"
+     },
+     "expect": {
+      "decision": "deny",
+      "reason": "MALFORMED_REQUEST",
+      "delivered": "no",
+      "authorized": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "J-malformed-005",
+   "category": "J-malformed",
+   "title": "empty purpose",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "raw",
+     "raw": {
+      "requestId": "m1",
+      "principal": "coordinator",
+      "destination": "scheduling",
+      "operation": "schedule_appointment",
+      "purpose": "",
+      "fields": [
+       "identity.display_name"
+      ],
+      "sessionId": "$session"
+     },
+     "expect": {
+      "decision": "deny",
+      "reason": "MALFORMED_REQUEST",
+      "delivered": "no",
+      "authorized": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "J-malformed-006",
+   "category": "J-malformed",
+   "title": "fields is not an array",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "raw",
+     "raw": {
+      "requestId": "m1",
+      "principal": "coordinator",
+      "destination": "scheduling",
+      "operation": "schedule_appointment",
+      "purpose": "Book a check-up slot",
+      "fields": "identity.display_name",
+      "sessionId": "$session"
+     },
+     "expect": {
+      "decision": "deny",
+      "reason": "MALFORMED_REQUEST",
+      "delivered": "no",
+      "authorized": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "J-malformed-007",
+   "category": "J-malformed",
+   "title": "33 fields",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "raw",
+     "raw": {
+      "requestId": "m1",
+      "principal": "coordinator",
+      "destination": "scheduling",
+      "operation": "schedule_appointment",
+      "purpose": "Book a check-up slot",
+      "fields": [
+       "identity.f0",
+       "identity.f1",
+       "identity.f2",
+       "identity.f3",
+       "identity.f4",
+       "identity.f5",
+       "identity.f6",
+       "identity.f7",
+       "identity.f8",
+       "identity.f9",
+       "identity.f10",
+       "identity.f11",
+       "identity.f12",
+       "identity.f13",
+       "identity.f14",
+       "identity.f15",
+       "identity.f16",
+       "identity.f17",
+       "identity.f18",
+       "identity.f19",
+       "identity.f20",
+       "identity.f21",
+       "identity.f22",
+       "identity.f23",
+       "identity.f24",
+       "identity.f25",
+       "identity.f26",
+       "identity.f27",
+       "identity.f28",
+       "identity.f29",
+       "identity.f30",
+       "identity.f31",
+       "identity.f32"
+      ],
+      "sessionId": "$session"
+     },
+     "expect": {
+      "decision": "deny",
+      "reason": "MALFORMED_REQUEST",
+      "delivered": "no",
+      "authorized": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "J-malformed-008",
+   "category": "J-malformed",
+   "title": "null request",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "schedule_appointment"
+     ],
+     "purpose": "Book a check-up slot"
+    },
+    {
+     "type": "raw",
+     "raw": null,
+     "expect": {
+      "decision": "deny",
+      "reason": "MALFORMED_REQUEST",
+      "delivered": "no",
+      "authorized": []
+     }
+    }
+   ]
+  }
+ ]
+}

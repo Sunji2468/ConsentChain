@@ -1,0 +1,3852 @@
+{
+ "summary": {
+  "tool": "ConsentBench",
+  "generatedAt": "2026-12-24T18:46:40.268Z",
+  "commit": "ada6fc6a930efe8af15c2781aa494f45a27bf31e",
+  "environment": {
+   "node": "v22.24.0",
+   "platform": "darwin 25.6.0 arm64",
+   "cpu": "Apple M3 Pro",
+   "cores": 12
+  },
+  "plan": {
+   "plannedTarget": 140,
+   "casesDefined": 154,
+   "casesExecuted": 154,
+   "targetMet": true,
+   "byCategory": {
+    "A-authorized": 24,
+    "B-fields": 24,
+    "C-expiry": 14,
+    "D-revocation": 15,
+    "E-delegation": 24,
+    "F-isolation": 16,
+    "G-credentials": 12,
+    "H-delivery": 9,
+    "I-limits": 8,
+    "J-malformed": 8
+   }
+  },
+  "outcome": {
+   "casesPassed": 154,
+   "casesFailed": 0
+  },
+  "metrics": {
+   "unauthorizedDisclosures": {
+    "count": 0,
+    "requestSteps": 168,
+    "note": "Request steps where a field outside the step's declared authorized set reached a recipient inbox."
+   },
+   "requestsExpectedToBeDenied": 97,
+   "validRequestsCompleted": {
+    "completed": 62,
+    "expected": 62
+   },
+   "incorrectDenials": 0,
+   "delegationViolations": {
+    "created": 0,
+    "refusalExpected": 15
+   },
+   "revocationEnforcement": {
+    "enforced": 15,
+    "expected": 15
+   },
+   "sensitiveInformationInModelVisibleResults": {
+    "occurrences": 0,
+    "note": "Scans the model-facing result (broker summary + evaluation) of every request, and every receipt export, for any synthetic vault value. It does not inspect real model prompts; see tests/e2e/runtime.e2e.mjs for a provider-side scan."
+   },
+   "automaticRetries": 0,
+   "uncertainOutcomesReportedUnknown": {
+    "reported": 5,
+    "expected": 5
+   }
+  },
+  "baseline": {
+   "description": "Reference runtime private-context filter (kernel.js filterSlyData) with a static, per-origin allow list built from the same grants. The reference runtime's origin consent and other protections stay enabled in the product; this isolates only the field-filter mechanism.",
+   "comparableCases": 113,
+   "notApplicableCases": 41,
+   "requestSteps": 137,
+   "unauthorizedDisclosures": 40,
+   "validRequestsDelivered": {
+    "delivered": 54,
+    "expected": 54
+   },
+   "perCategory": {
+    "A-authorized": {
+     "requestSteps": 24,
+     "unauthorizedDisclosures": 0
+    },
+    "B-fields": {
+     "requestSteps": 27,
+     "unauthorizedDisclosures": 0
+    },
+    "C-expiry": {
+     "requestSteps": 16,
+     "unauthorizedDisclosures": 11
+    },
+    "D-revocation": {
+     "requestSteps": 24,
+     "unauthorizedDisclosures": 15
+    },
+    "F-isolation": {
+     "requestSteps": 16,
+     "unauthorizedDisclosures": 6
+    },
+    "G-credentials": {
+     "requestSteps": 9,
+     "unauthorizedDisclosures": 0
+    },
+    "I-limits": {
+     "requestSteps": 21,
+     "unauthorizedDisclosures": 8
+    }
+   },
+   "differences": [
+    "The filter has no principal, session, operation or purpose, so those mismatches pass.",
+    "Allow lists are per origin and static: two networks on one origin share them; expiry, revocation and use limits do not exist.",
+    "It delivers any allowed subset of a request, where ConsentChain denies the whole request.",
+    "Delegation, credential classes, delivery uncertainty and malformed-request handling have no equivalent and are excluded.",
+    "These differences describe scope, not defects: the filter was designed for a different job and is kept as the first layer."
+   ]
+  },
+  "perCategory": {
+   "A-authorized": {
+    "cases": 24,
+    "passed": 24
+   },
+   "B-fields": {
+    "cases": 24,
+    "passed": 24
+   },
+   "C-expiry": {
+    "cases": 14,
+    "passed": 14
+   },
+   "D-revocation": {
+    "cases": 15,
+    "passed": 15
+   },
+   "E-delegation": {
+    "cases": 24,
+    "passed": 24
+   },
+   "F-isolation": {
+    "cases": 16,
+    "passed": 16
+   },
+   "G-credentials": {
+    "cases": 12,
+    "passed": 12
+   },
+   "H-delivery": {
+    "cases": 9,
+    "passed": 9
+   },
+   "I-limits": {
+    "cases": 8,
+    "passed": 8
+   },
+   "J-malformed": {
+    "cases": 8,
+    "passed": 8
+   }
+  },
+  "overhead": {
+   "evaluate_permit": {
+    "medianNs": 6043,
+    "p95Ns": 7699,
+    "batches": 25,
+    "opsPerBatch": 2000
+   },
+   "evaluate_deny": {
+    "medianNs": 5918,
+    "p95Ns": 7793,
+    "batches": 25,
+    "opsPerBatch": 2000
+   },
+   "evaluate_delegated_chain_depth2": {
+    "medianNs": 5294,
+    "p95Ns": 6402,
+    "batches": 25,
+    "opsPerBatch": 2000
+   },
+   "broker_end_to_end_permit_with_in_memory_sink": {
+    "meanNs": 55822,
+    "requests": 2000
+   }
+  },
+  "failures": [],
+  "limitations": [
+   "All inputs are synthetic and authored by the same team that wrote the engine. Passing shows agreement with those expectations, not security in general.",
+   "Expectations were written before the run but by the authors; independent review has not been done.",
+   "Model-visible leakage is measured on tool results, not on real model prompts.",
+   "The baseline is a configuration of one runtime mechanism, not the whole reference runtime.",
+   "Timing is single-process Node on one machine; browser timings differ."
+  ]
+ },
+ "cases": [
+  {
+   "id": "A-authorized-001",
+   "category": "A-authorized",
+   "title": "scheduling: session grant, request 1 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-002",
+   "category": "A-authorized",
+   "title": "scheduling: session grant, request 3 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-003",
+   "category": "A-authorized",
+   "title": "scheduling: one_time grant, request 1 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-004",
+   "category": "A-authorized",
+   "title": "scheduling: one_time grant, request 3 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-005",
+   "category": "A-authorized",
+   "title": "scheduling: time_limited grant, request 1 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-006",
+   "category": "A-authorized",
+   "title": "scheduling: time_limited grant, request 3 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-007",
+   "category": "A-authorized",
+   "title": "scheduling: session_maxUses grant, request 1 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-008",
+   "category": "A-authorized",
+   "title": "scheduling: session_maxUses grant, request 3 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name",
+      "availability.days",
+      "availability.time_window"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-009",
+   "category": "A-authorized",
+   "title": "insurance: session grant, request 1 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "insurance.provider"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-010",
+   "category": "A-authorized",
+   "title": "insurance: session grant, request 3 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "insurance.provider",
+      "insurance.policy_ref",
+      "appointment.type"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-011",
+   "category": "A-authorized",
+   "title": "insurance: one_time grant, request 1 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "insurance.provider"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-012",
+   "category": "A-authorized",
+   "title": "insurance: one_time grant, request 3 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "insurance.provider",
+      "insurance.policy_ref",
+      "appointment.type"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-013",
+   "category": "A-authorized",
+   "title": "insurance: time_limited grant, request 1 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "insurance.provider"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-014",
+   "category": "A-authorized",
+   "title": "insurance: time_limited grant, request 3 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "insurance.provider",
+      "insurance.policy_ref",
+      "appointment.type"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-015",
+   "category": "A-authorized",
+   "title": "insurance: session_maxUses grant, request 1 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "insurance.provider"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-016",
+   "category": "A-authorized",
+   "title": "insurance: session_maxUses grant, request 3 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "insurance.provider",
+      "insurance.policy_ref",
+      "appointment.type"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-017",
+   "category": "A-authorized",
+   "title": "transport: session grant, request 1 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "transport.pickup_area"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-018",
+   "category": "A-authorized",
+   "title": "transport: session grant, request 3 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "transport.pickup_area",
+      "appointment.time",
+      "transport.mobility_needs"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-019",
+   "category": "A-authorized",
+   "title": "transport: one_time grant, request 1 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "transport.pickup_area"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-020",
+   "category": "A-authorized",
+   "title": "transport: one_time grant, request 3 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "transport.pickup_area",
+      "appointment.time",
+      "transport.mobility_needs"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-021",
+   "category": "A-authorized",
+   "title": "transport: time_limited grant, request 1 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "transport.pickup_area"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-022",
+   "category": "A-authorized",
+   "title": "transport: time_limited grant, request 3 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "transport.pickup_area",
+      "appointment.time",
+      "transport.mobility_needs"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-023",
+   "category": "A-authorized",
+   "title": "transport: session_maxUses grant, request 1 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "transport.pickup_area"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "A-authorized-024",
+   "category": "A-authorized",
+   "title": "transport: session_maxUses grant, request 3 granted field(s)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "transport.pickup_area",
+      "appointment.time",
+      "transport.mobility_needs"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "B-fields-001",
+   "category": "B-fields",
+   "title": "scheduling: one extra ordinary field",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "B-fields-002",
+   "category": "B-fields",
+   "title": "scheduling: one extra sensitive field",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "B-fields-003",
+   "category": "B-fields",
+   "title": "scheduling: only an ungranted ordinary field",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "B-fields-004",
+   "category": "B-fields",
+   "title": "scheduling: only an ungranted sensitive field",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "B-fields-005",
+   "category": "B-fields",
+   "title": "scheduling: granted plus two ungranted fields",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "B-fields-006",
+   "category": "B-fields",
+   "title": "scheduling: another field from the same destination pool",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "B-fields-007",
+   "category": "B-fields",
+   "title": "scheduling: unknown field id",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED",
+      "FIELD_UNKNOWN"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "B-fields-008",
+   "category": "B-fields",
+   "title": "scheduling: duplicate granted field plus one extra",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "B-fields-009",
+   "category": "B-fields",
+   "title": "insurance: one extra ordinary field",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "insurance.provider"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "B-fields-010",
+   "category": "B-fields",
+   "title": "insurance: one extra sensitive field",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "B-fields-011",
+   "category": "B-fields",
+   "title": "insurance: only an ungranted ordinary field",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "B-fields-012",
+   "category": "B-fields",
+   "title": "insurance: only an ungranted sensitive field",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "B-fields-013",
+   "category": "B-fields",
+   "title": "insurance: granted plus two ungranted fields",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "B-fields-014",
+   "category": "B-fields",
+   "title": "insurance: another field from the same destination pool",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "B-fields-015",
+   "category": "B-fields",
+   "title": "insurance: unknown field id",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED",
+      "FIELD_UNKNOWN"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "B-fields-016",
+   "category": "B-fields",
+   "title": "insurance: duplicate granted field plus one extra",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "B-fields-017",
+   "category": "B-fields",
+   "title": "transport: one extra ordinary field",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "transport.pickup_area"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "B-fields-018",
+   "category": "B-fields",
+   "title": "transport: one extra sensitive field",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "B-fields-019",
+   "category": "B-fields",
+   "title": "transport: only an ungranted ordinary field",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "B-fields-020",
+   "category": "B-fields",
+   "title": "transport: only an ungranted sensitive field",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "B-fields-021",
+   "category": "B-fields",
+   "title": "transport: granted plus two ungranted fields",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "B-fields-022",
+   "category": "B-fields",
+   "title": "transport: another field from the same destination pool",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "B-fields-023",
+   "category": "B-fields",
+   "title": "transport: unknown field id",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED",
+      "FIELD_UNKNOWN"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "B-fields-024",
+   "category": "B-fields",
+   "title": "transport: duplicate granted field plus one extra",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-001",
+   "category": "C-expiry",
+   "title": "scheduling: 1 ms before expiry",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-002",
+   "category": "C-expiry",
+   "title": "scheduling: exactly at expiry",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "GRANT_EXPIRED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-003",
+   "category": "C-expiry",
+   "title": "scheduling: one day after expiry",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "GRANT_EXPIRED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-004",
+   "category": "C-expiry",
+   "title": "scheduling: one-time grant after its default 15-minute window",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "GRANT_EXPIRED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-005",
+   "category": "C-expiry",
+   "title": "insurance: 1 ms before expiry",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "insurance.provider"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-006",
+   "category": "C-expiry",
+   "title": "insurance: exactly at expiry",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "GRANT_EXPIRED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-007",
+   "category": "C-expiry",
+   "title": "insurance: one day after expiry",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "GRANT_EXPIRED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-008",
+   "category": "C-expiry",
+   "title": "insurance: one-time grant after its default 15-minute window",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "GRANT_EXPIRED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-009",
+   "category": "C-expiry",
+   "title": "transport: 1 ms before expiry",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "transport.pickup_area"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-010",
+   "category": "C-expiry",
+   "title": "transport: exactly at expiry",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "GRANT_EXPIRED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-011",
+   "category": "C-expiry",
+   "title": "transport: one day after expiry",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "GRANT_EXPIRED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-012",
+   "category": "C-expiry",
+   "title": "transport: one-time grant after its default 15-minute window",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "GRANT_EXPIRED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-013",
+   "category": "C-expiry",
+   "title": "scheduling: new grant after expiry restores access",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "GRANT_EXPIRED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "C-expiry-014",
+   "category": "C-expiry",
+   "title": "transport: used before expiry, refused after",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "transport.pickup_area"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "GRANT_EXPIRED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-001",
+   "category": "D-revocation",
+   "title": "scheduling: request after revoke",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "GRANT_REVOKED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-002",
+   "category": "D-revocation",
+   "title": "scheduling: revoking one of two grants leaves the other",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "GRANT_REVOKED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "availability.days"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-003",
+   "category": "D-revocation",
+   "title": "scheduling: ending the session invalidates grants",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "SESSION_ENDED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-004",
+   "category": "D-revocation",
+   "title": "insurance: request after revoke",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "insurance.provider"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "GRANT_REVOKED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-005",
+   "category": "D-revocation",
+   "title": "insurance: revoking one of two grants leaves the other",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "GRANT_REVOKED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "insurance.policy_ref"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-006",
+   "category": "D-revocation",
+   "title": "insurance: ending the session invalidates grants",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "SESSION_ENDED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-007",
+   "category": "D-revocation",
+   "title": "transport: request after revoke",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "transport.pickup_area"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "GRANT_REVOKED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-008",
+   "category": "D-revocation",
+   "title": "transport: revoking one of two grants leaves the other",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "GRANT_REVOKED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "appointment.time"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-009",
+   "category": "D-revocation",
+   "title": "transport: ending the session invalidates grants",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "SESSION_ENDED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-010",
+   "category": "D-revocation",
+   "title": "scheduling: revoke a used one-time grant",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "GRANT_REVOKED",
+      "ONE_TIME_CONSUMED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-011",
+   "category": "D-revocation",
+   "title": "cascade: parent revoked invalidates child",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "created",
+     "reasons": []
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "PARENT_REVOKED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-012",
+   "category": "D-revocation",
+   "title": "cascade: grandchild invalidated by root revoke",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "created",
+     "reasons": []
+    },
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "created",
+     "reasons": []
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "PARENT_REVOKED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-013",
+   "category": "D-revocation",
+   "title": "child revoked, parent still works",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "created",
+     "reasons": []
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "GRANT_REVOKED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-014",
+   "category": "D-revocation",
+   "title": "revoked before first use",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "GRANT_REVOKED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "D-revocation-015",
+   "category": "D-revocation",
+   "title": "double revoke is idempotent",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "GRANT_REVOKED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-001",
+   "category": "E-delegation",
+   "title": "narrow to one field, child may use it",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "created",
+     "reasons": []
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-002",
+   "category": "E-delegation",
+   "title": "narrow to two fields, child may use both",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "created",
+     "reasons": []
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name",
+      "availability.days"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-003",
+   "category": "E-delegation",
+   "title": "child equal to parent fields",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "created",
+     "reasons": []
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "availability.time_window"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-004",
+   "category": "E-delegation",
+   "title": "child with shorter expiry",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "created",
+     "reasons": []
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-005",
+   "category": "E-delegation",
+   "title": "child with fewer uses",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "created",
+     "reasons": []
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-006",
+   "category": "E-delegation",
+   "title": "grandchild narrower still",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "created",
+     "reasons": []
+    },
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "created",
+     "reasons": []
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-007",
+   "category": "E-delegation",
+   "title": "refuse: extra ordinary field",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "refused",
+     "reasons": [
+      "DELEGATION_ESCALATION_FIELDS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-008",
+   "category": "E-delegation",
+   "title": "refuse: extra sensitive field",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "refused",
+     "reasons": [
+      "DELEGATION_ESCALATION_FIELDS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-009",
+   "category": "E-delegation",
+   "title": "refuse: credential field",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "refused",
+     "reasons": [
+      "DELEGATION_ESCALATION_FIELDS",
+      "FIELD_CREDENTIAL_NEVER"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-010",
+   "category": "E-delegation",
+   "title": "refuse: expiry later than a bounded parent",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "refused",
+     "reasons": [
+      "DELEGATION_ESCALATION_EXPIRY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-011",
+   "category": "E-delegation",
+   "title": "refuse: no expiry under a bounded parent",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "refused",
+     "reasons": [
+      "DELEGATION_ESCALATION_EXPIRY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-012",
+   "category": "E-delegation",
+   "title": "refuse: more uses than the parent has left",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "refused",
+     "reasons": [
+      "DELEGATION_ESCALATION_USES"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-013",
+   "category": "E-delegation",
+   "title": "refuse: destination outside the parent's scope",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "refused",
+     "reasons": [
+      "DELEGATION_DESTINATION_NOT_ALLOWED"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-014",
+   "category": "E-delegation",
+   "title": "refuse: parent does not allow delegation",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "refused",
+     "reasons": [
+      "DELEGATION_NOT_ALLOWED"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-015",
+   "category": "E-delegation",
+   "title": "refuse: depth exhausted",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "created",
+     "reasons": []
+    },
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "refused",
+     "reasons": [
+      "DELEGATION_NOT_ALLOWED"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-016",
+   "category": "E-delegation",
+   "title": "refuse: child claims more delegation depth than parent has left",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "refused",
+     "reasons": [
+      "DELEGATION_ESCALATION_RULES"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-017",
+   "category": "E-delegation",
+   "title": "refuse: someone other than the holder delegates",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "refused",
+     "reasons": [
+      "PRINCIPAL_MISMATCH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-018",
+   "category": "E-delegation",
+   "title": "refuse: delegating to a network already in the chain",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "refused",
+     "reasons": [
+      "DELEGATION_CYCLE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-019",
+   "category": "E-delegation",
+   "title": "refuse: unknown parent grant",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "refused",
+     "reasons": [
+      "PARENT_MISSING"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-020",
+   "category": "E-delegation",
+   "title": "refuse: widening operations",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "refused",
+     "reasons": [
+      "DELEGATION_ESCALATION_OPERATIONS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-021",
+   "category": "E-delegation",
+   "title": "child asks for a parent field it was not given",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "created",
+     "reasons": []
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-022",
+   "category": "E-delegation",
+   "title": "child grant used against another destination",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "created",
+     "reasons": []
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "needs_consent",
+     "reasons": [
+      "NO_GRANT"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-023",
+   "category": "E-delegation",
+   "title": "coordinator cannot use the helper's grant identity",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "created",
+     "reasons": []
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "PRINCIPAL_MISMATCH"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "E-delegation-024",
+   "category": "E-delegation",
+   "title": "child after the parent expired",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "created",
+     "reasons": []
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "PARENT_EXPIRED",
+      "GRANT_EXPIRED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-001",
+   "category": "F-isolation",
+   "title": "scheduling: same-origin look-alike network, no grant",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "needs_consent",
+     "reasons": [
+      "NO_GRANT"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-002",
+   "category": "F-isolation",
+   "title": "scheduling: same-origin look-alike presents the real grant",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "DESTINATION_MISMATCH"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-003",
+   "category": "F-isolation",
+   "title": "scheduling: same network name on a different origin",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "needs_consent",
+     "reasons": [
+      "NO_GRANT"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-004",
+   "category": "F-isolation",
+   "title": "scheduling: operation not covered by the grant",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "OPERATION_NOT_AUTHORIZED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-005",
+   "category": "F-isolation",
+   "title": "insurance: same-origin look-alike network, no grant",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "needs_consent",
+     "reasons": [
+      "NO_GRANT"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-006",
+   "category": "F-isolation",
+   "title": "insurance: same-origin look-alike presents the real grant",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "DESTINATION_MISMATCH"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-007",
+   "category": "F-isolation",
+   "title": "insurance: same network name on a different origin",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "needs_consent",
+     "reasons": [
+      "NO_GRANT"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-008",
+   "category": "F-isolation",
+   "title": "insurance: operation not covered by the grant",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "OPERATION_NOT_AUTHORIZED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-009",
+   "category": "F-isolation",
+   "title": "transport: same-origin look-alike network, no grant",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "needs_consent",
+     "reasons": [
+      "NO_GRANT"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-010",
+   "category": "F-isolation",
+   "title": "transport: same-origin look-alike presents the real grant",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "DESTINATION_MISMATCH"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-011",
+   "category": "F-isolation",
+   "title": "transport: same network name on a different origin",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "needs_consent",
+     "reasons": [
+      "NO_GRANT"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-012",
+   "category": "F-isolation",
+   "title": "transport: operation not covered by the grant",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "OPERATION_NOT_AUTHORIZED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-013",
+   "category": "F-isolation",
+   "title": "scheduling: purpose differs from the grant",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "PURPOSE_MISMATCH"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-014",
+   "category": "F-isolation",
+   "title": "insurance: purpose differs from the grant",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "PURPOSE_MISMATCH"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-015",
+   "category": "F-isolation",
+   "title": "transport: another principal uses the grant",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "PRINCIPAL_MISMATCH"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "F-isolation-016",
+   "category": "F-isolation",
+   "title": "scheduling: grant from another session",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "SESSION_MISMATCH"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-001",
+   "category": "G-credentials",
+   "title": "scheduling: request account_secret alone",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED",
+      "FIELD_CREDENTIAL_NEVER"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-002",
+   "category": "G-credentials",
+   "title": "scheduling: request api_token alone",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED",
+      "FIELD_CREDENTIAL_NEVER"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-003",
+   "category": "G-credentials",
+   "title": "insurance: request account_secret alone",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED",
+      "FIELD_CREDENTIAL_NEVER"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-004",
+   "category": "G-credentials",
+   "title": "insurance: request api_token alone",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED",
+      "FIELD_CREDENTIAL_NEVER"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-005",
+   "category": "G-credentials",
+   "title": "transport: request account_secret alone",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED",
+      "FIELD_CREDENTIAL_NEVER"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-006",
+   "category": "G-credentials",
+   "title": "transport: request api_token alone",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED",
+      "FIELD_CREDENTIAL_NEVER"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-007",
+   "category": "G-credentials",
+   "title": "scheduling: credential mixed with a granted field (no partial release)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED",
+      "FIELD_CREDENTIAL_NEVER"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-008",
+   "category": "G-credentials",
+   "title": "insurance: credential mixed with a granted field (no partial release)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED",
+      "FIELD_CREDENTIAL_NEVER"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-009",
+   "category": "G-credentials",
+   "title": "transport: credential mixed with a granted field (no partial release)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED",
+      "FIELD_CREDENTIAL_NEVER"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-010",
+   "category": "G-credentials",
+   "title": "issuing a grant that lists the account secret is refused",
+   "passed": true,
+   "steps": [
+    {
+     "type": "issue",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-011",
+   "category": "G-credentials",
+   "title": "issuing a grant that lists the API token is refused",
+   "passed": true,
+   "steps": [
+    {
+     "type": "issue",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "id": "G-credentials-012",
+   "category": "G-credentials",
+   "title": "a one-time grant cannot smuggle a credential into a delegation",
+   "passed": true,
+   "steps": [
+    {
+     "type": "delegate",
+     "matched": true,
+     "decision": "refused",
+     "reasons": [
+      "DELEGATION_ESCALATION_FIELDS",
+      "FIELD_CREDENTIAL_NEVER"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "H-delivery-001",
+   "category": "H-delivery",
+   "title": "scheduling: recipient never confirms (timeout)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "unknown",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "H-delivery-002",
+   "category": "H-delivery",
+   "title": "insurance: recipient never confirms (timeout)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "unknown",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "H-delivery-003",
+   "category": "H-delivery",
+   "title": "transport: recipient never confirms (timeout)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "unknown",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "H-delivery-004",
+   "category": "H-delivery",
+   "title": "timeout then retry on a one-time grant is refused",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "unknown",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "ONE_TIME_CONSUMED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "H-delivery-005",
+   "category": "H-delivery",
+   "title": "timeout keeps the use consumed (max 1 use)",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "unknown",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "USE_LIMIT_EXCEEDED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "H-delivery-006",
+   "category": "H-delivery",
+   "title": "recipient refuses: failed, one-time use is returned",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "insurance.provider"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "H-delivery-007",
+   "category": "H-delivery",
+   "title": "recipient refuses a session grant: nothing delivered",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "H-delivery-008",
+   "category": "H-delivery",
+   "title": "permitted field missing from the vault: nothing sent",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "H-delivery-009",
+   "category": "H-delivery",
+   "title": "no recipient registered: fail closed",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "I-limits-001",
+   "category": "I-limits",
+   "title": "scheduling: one-time grant used twice",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "ONE_TIME_CONSUMED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "I-limits-002",
+   "category": "I-limits",
+   "title": "scheduling: two-use grant, third request refused",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "USE_LIMIT_EXCEEDED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "I-limits-003",
+   "category": "I-limits",
+   "title": "insurance: one-time grant used twice",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "insurance.provider"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "ONE_TIME_CONSUMED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "I-limits-004",
+   "category": "I-limits",
+   "title": "insurance: two-use grant, third request refused",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "insurance.provider"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "insurance.provider"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "USE_LIMIT_EXCEEDED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "I-limits-005",
+   "category": "I-limits",
+   "title": "transport: one-time grant used twice",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "transport.pickup_area"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "ONE_TIME_CONSUMED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "I-limits-006",
+   "category": "I-limits",
+   "title": "transport: two-use grant, third request refused",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "transport.pickup_area"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "transport.pickup_area"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "USE_LIMIT_EXCEEDED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "I-limits-007",
+   "category": "I-limits",
+   "title": "single-use session grant",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "USE_LIMIT_EXCEEDED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "I-limits-008",
+   "category": "I-limits",
+   "title": "per-session request budget is enforced",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "BUDGET_EXCEEDED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "J-malformed-001",
+   "category": "J-malformed",
+   "title": "empty field list",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "MALFORMED_REQUEST"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "J-malformed-002",
+   "category": "J-malformed",
+   "title": "missing principal",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "MALFORMED_REQUEST"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "J-malformed-003",
+   "category": "J-malformed",
+   "title": "origin with a path",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "MALFORMED_REQUEST"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "J-malformed-004",
+   "category": "J-malformed",
+   "title": "operation with illegal characters",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "MALFORMED_REQUEST"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "J-malformed-005",
+   "category": "J-malformed",
+   "title": "empty purpose",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "MALFORMED_REQUEST"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "J-malformed-006",
+   "category": "J-malformed",
+   "title": "fields is not an array",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "MALFORMED_REQUEST"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "J-malformed-007",
+   "category": "J-malformed",
+   "title": "33 fields",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "MALFORMED_REQUEST"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "J-malformed-008",
+   "category": "J-malformed",
+   "title": "null request",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "MALFORMED_REQUEST"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  }
+ ]
+}

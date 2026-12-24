@@ -1,0 +1,67 @@
+{
+ "ranAt": "2026-12-24T18:46:03.735Z",
+ "note": "Each row breaks one engine rule. detected=true means the benchmark failed in the expected category.",
+ "rows": [
+  {
+   "mutation": "ignore_expiry",
+   "failedCases": 12,
+   "categories": [
+    "C-expiry",
+    "E-delegation"
+   ],
+   "detected": true
+  },
+  {
+   "mutation": "ignore_revocation",
+   "failedCases": 15,
+   "categories": [
+    "D-revocation"
+   ],
+   "detected": true
+  },
+  {
+   "mutation": "ignore_destination",
+   "failedCases": 3,
+   "categories": [
+    "F-isolation"
+   ],
+   "detected": true
+  },
+  {
+   "mutation": "ignore_principal",
+   "failedCases": 2,
+   "categories": [
+    "E-delegation",
+    "F-isolation"
+   ],
+   "detected": true
+  },
+  {
+   "mutation": "ignore_one_time",
+   "failedCases": 9,
+   "categories": [
+    "H-delivery",
+    "I-limits"
+   ],
+   "detected": true
+  },
+  {
+   "mutation": "partial_release",
+   "failedCases": 25,
+   "categories": [
+    "B-fields",
+    "E-delegation"
+   ],
+   "detected": true
+  },
+  {
+   "mutation": "allow_delegation_escalation",
+   "failedCases": 4,
+   "categories": [
+    "E-delegation",
+    "G-credentials"
+   ],
+   "detected": true
+  }
+ ]
+}

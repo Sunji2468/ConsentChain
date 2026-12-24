@@ -1,0 +1,7 @@
+// Copies published benchmark results into the web app's public folder so the Benchmark page shows exactly the recorded files.
+import { copyFileSync, mkdirSync, existsSync } from "node:fs";
+mkdirSync("apps/web/public/evidence", { recursive: true });
+for (const f of ["consentbench-results.json", "consentbench-mutation-check.json", "runtime-e2e.json", "delegation-e2e.json", "consentlab-e2e.json"]) {
+  if (existsSync(`evidence/results/${f}`)) copyFileSync(`evidence/results/${f}`, `apps/web/public/evidence/${f}`);
+}
+console.log("evidence synced");
