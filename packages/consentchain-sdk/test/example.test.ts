@@ -7,7 +7,7 @@ describe("minimal third-party agent example", () => {
     expect(r.steps.first.decision).toBe("needs_consent");
     expect(r.steps.allowed.execution).toBe("delivered");
     expect(r.steps.overreach.decision).toBe("deny");
-    expect(r.steps.secret.reason).toBe("FIELD_NOT_GRANTED");
+    expect(r.steps.secret.reason).toBe("FIELD_CREDENTIAL_NEVER");
     expect(r.steps.widenDelegation).toContain("DELEGATION_ESCALATION_FIELDS");
     expect(r.steps.afterRevoke.reason).toBe("GRANT_REVOKED");
     expect(r.receivedByRecipient).toEqual(["identity.name"]); // nothing else ever crossed

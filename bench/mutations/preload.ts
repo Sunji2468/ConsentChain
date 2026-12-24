@@ -13,6 +13,11 @@ switch (process.env.MUTATION) {
   case "ignore_destination": drop(["DESTINATION_MISMATCH"]); break;
   case "ignore_principal": drop(["PRINCIPAL_MISMATCH"]); break;
   case "ignore_one_time": drop(["ONE_TIME_CONSUMED", "USE_LIMIT_EXCEEDED"]); break;
+  case "ignore_confirmation": {
+    const proto = ConsentEngine.prototype as any; const orig = proto.run;
+    proto.run = function (raw: any, commit: boolean) { const ev = orig.call(this, raw, commit); if (ev.decision === "deny" && ev.reasons.length && ev.reasons.every((r: string) => r.startsWith("CONFIRMATION_"))) return { ...ev, decision: "permit", approvedFields: raw.fields, reasons: [], primaryReason: null }; return ev; };
+    break;
+  }
   case "partial_release": {
     const proto = ConsentEngine.prototype as any; const orig = proto.run;
     proto.run = function (raw: any, commit: boolean) { const ev = orig.call(this, raw, commit); if (ev.decision === "deny" && ev.reasons.includes("FIELD_NOT_GRANTED") && !ev.reasons.includes("FIELD_CREDENTIAL_NEVER")) return { ...ev, decision: "permit", approvedFields: raw.fields, reasons: [], primaryReason: null }; return ev; };

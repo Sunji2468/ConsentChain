@@ -102,7 +102,7 @@ function Detail({ r }: { r: InspectReport }) {
         <p className="muted" style={{ fontSize: ".82rem" }}>These checks show the files load and parse. They say nothing about whether the publisher's instructions are safe.</p>
         {r.raw && <>
           <p className="mono"><a href={r.raw.manifestUrl} target="_blank" rel="noreferrer">{r.raw.manifestUrl}</a></p>
-          <pre className="mono">{JSON.stringify({ manifestEntry: r.raw.manifestEntry, network: r.raw.network }, null, 2)}</pre>
+          <pre className="mono" tabIndex={0}>{JSON.stringify({ manifestEntry: r.raw.manifestEntry, network: r.raw.network }, null, 2)}</pre>
         </>}
       </details>
     </div>

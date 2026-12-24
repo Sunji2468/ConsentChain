@@ -23,8 +23,7 @@ const H = ({ pos, id, type, top }: { pos: Position; id?: string; type: "source" 
 
 /** One node component renders four visually distinct roles: passport, coordinator, enforcement boundary, peer. */
 export const FlowNode = memo(function FlowNode({ data: d }: NodeProps<Node<NodeData>>) {
-  const label = `${d.title}${d.sub ? `, ${d.sub}` : ""}${d.fixture ? ", controlled test fixture" : ""}`;
-  const common = { type: "button" as const, "aria-pressed": d.selected, "aria-label": label, onClick: () => d.onPick(d.id), style: { opacity: d.dim ? 0.4 : 1 } };
+  const common = { type: "button" as const, "aria-pressed": d.selected, onClick: () => d.onPick(d.id), style: { opacity: d.dim ? 0.4 : 1 } };
   if (d.kind === "passport") {
     return (
       <button {...common} className="fn fn-passport">

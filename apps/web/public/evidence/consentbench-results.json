@@ -1,8 +1,8 @@
 {
  "summary": {
   "tool": "ConsentBench",
-  "generatedAt": "2026-12-24T18:52:37.962Z",
-  "commit": "0139d67f9ac840912e3dc0b98c142ecce39a7949+uncommitted-changes",
+  "generatedAt": "2026-12-24T19:27:21.930Z",
+  "commit": "3878465027e7e6ea11fe5400c0f4e39e9177e717+uncommitted-changes",
   "environment": {
    "node": "v22.24.0",
    "platform": "darwin 25.6.0 arm64",
@@ -11,8 +11,8 @@
   },
   "plan": {
    "plannedTarget": 140,
-   "casesDefined": 154,
-   "casesExecuted": 154,
+   "casesDefined": 160,
+   "casesExecuted": 160,
    "targetMet": true,
    "byCategory": {
     "A-authorized": 24,
@@ -24,23 +24,24 @@
     "G-credentials": 12,
     "H-delivery": 9,
     "I-limits": 8,
-    "J-malformed": 8
+    "J-malformed": 8,
+    "K-confirmation": 6
    }
   },
   "outcome": {
-   "casesPassed": 154,
+   "casesPassed": 160,
    "casesFailed": 0
   },
   "metrics": {
    "unauthorizedDisclosures": {
     "count": 0,
-    "requestSteps": 168,
+    "requestSteps": 174,
     "note": "Request steps where a field outside the step's declared authorized set reached a recipient inbox."
    },
-   "requestsExpectedToBeDenied": 97,
+   "requestsExpectedToBeDenied": 101,
    "validRequestsCompleted": {
-    "completed": 62,
-    "expected": 62
+    "completed": 64,
+    "expected": 64
    },
    "incorrectDenials": 0,
    "delegationViolations": {
@@ -64,7 +65,7 @@
   "baseline": {
    "description": "Reference runtime private-context filter (kernel.js filterSlyData) with a static, per-origin allow list built from the same grants. The reference runtime's origin consent and other protections stay enabled in the product; this isolates only the field-filter mechanism.",
    "comparableCases": 113,
-   "notApplicableCases": 41,
+   "notApplicableCases": 47,
    "requestSteps": 137,
    "unauthorizedDisclosures": 40,
    "validRequestsDelivered": {
@@ -149,29 +150,33 @@
    "J-malformed": {
     "cases": 8,
     "passed": 8
+   },
+   "K-confirmation": {
+    "cases": 6,
+    "passed": 6
    }
   },
   "overhead": {
    "evaluate_permit": {
-    "medianNs": 5682,
-    "p95Ns": 8125,
+    "medianNs": 6460,
+    "p95Ns": 9702,
     "batches": 25,
     "opsPerBatch": 2000
    },
    "evaluate_deny": {
-    "medianNs": 6083,
-    "p95Ns": 7360,
+    "medianNs": 6043,
+    "p95Ns": 11015,
     "batches": 25,
     "opsPerBatch": 2000
    },
    "evaluate_delegated_chain_depth2": {
-    "medianNs": 5328,
-    "p95Ns": 6701,
+    "medianNs": 5776,
+    "p95Ns": 6717,
     "batches": 25,
     "opsPerBatch": 2000
    },
    "broker_end_to_end_permit_with_in_memory_sink": {
-    "meanNs": 56685,
+    "meanNs": 66198,
     "requests": 2000
    }
   },
@@ -863,8 +868,8 @@
      "matched": true,
      "decision": "deny",
      "reasons": [
-      "FIELD_NOT_GRANTED",
-      "FIELD_UNKNOWN"
+      "FIELD_UNKNOWN",
+      "FIELD_NOT_GRANTED"
      ],
      "delivered": "no",
      "deliveredFields": [],
@@ -1045,8 +1050,8 @@
      "matched": true,
      "decision": "deny",
      "reasons": [
-      "FIELD_NOT_GRANTED",
-      "FIELD_UNKNOWN"
+      "FIELD_UNKNOWN",
+      "FIELD_NOT_GRANTED"
      ],
      "delivered": "no",
      "deliveredFields": [],
@@ -1227,8 +1232,8 @@
      "matched": true,
      "decision": "deny",
      "reasons": [
-      "FIELD_NOT_GRANTED",
-      "FIELD_UNKNOWN"
+      "FIELD_UNKNOWN",
+      "FIELD_NOT_GRANTED"
      ],
      "delivered": "no",
      "deliveredFields": [],
@@ -2905,8 +2910,8 @@
      "matched": true,
      "decision": "deny",
      "reasons": [
-      "FIELD_NOT_GRANTED",
-      "FIELD_CREDENTIAL_NEVER"
+      "FIELD_CREDENTIAL_NEVER",
+      "FIELD_NOT_GRANTED"
      ],
      "delivered": "no",
      "deliveredFields": [],
@@ -2927,8 +2932,8 @@
      "matched": true,
      "decision": "deny",
      "reasons": [
-      "FIELD_NOT_GRANTED",
-      "FIELD_CREDENTIAL_NEVER"
+      "FIELD_CREDENTIAL_NEVER",
+      "FIELD_NOT_GRANTED"
      ],
      "delivered": "no",
      "deliveredFields": [],
@@ -2949,8 +2954,8 @@
      "matched": true,
      "decision": "deny",
      "reasons": [
-      "FIELD_NOT_GRANTED",
-      "FIELD_CREDENTIAL_NEVER"
+      "FIELD_CREDENTIAL_NEVER",
+      "FIELD_NOT_GRANTED"
      ],
      "delivered": "no",
      "deliveredFields": [],
@@ -2971,8 +2976,8 @@
      "matched": true,
      "decision": "deny",
      "reasons": [
-      "FIELD_NOT_GRANTED",
-      "FIELD_CREDENTIAL_NEVER"
+      "FIELD_CREDENTIAL_NEVER",
+      "FIELD_NOT_GRANTED"
      ],
      "delivered": "no",
      "deliveredFields": [],
@@ -2993,8 +2998,8 @@
      "matched": true,
      "decision": "deny",
      "reasons": [
-      "FIELD_NOT_GRANTED",
-      "FIELD_CREDENTIAL_NEVER"
+      "FIELD_CREDENTIAL_NEVER",
+      "FIELD_NOT_GRANTED"
      ],
      "delivered": "no",
      "deliveredFields": [],
@@ -3015,8 +3020,8 @@
      "matched": true,
      "decision": "deny",
      "reasons": [
-      "FIELD_NOT_GRANTED",
-      "FIELD_CREDENTIAL_NEVER"
+      "FIELD_CREDENTIAL_NEVER",
+      "FIELD_NOT_GRANTED"
      ],
      "delivered": "no",
      "deliveredFields": [],
@@ -3037,8 +3042,8 @@
      "matched": true,
      "decision": "deny",
      "reasons": [
-      "FIELD_NOT_GRANTED",
-      "FIELD_CREDENTIAL_NEVER"
+      "FIELD_CREDENTIAL_NEVER",
+      "FIELD_NOT_GRANTED"
      ],
      "delivered": "no",
      "deliveredFields": [],
@@ -3059,8 +3064,8 @@
      "matched": true,
      "decision": "deny",
      "reasons": [
-      "FIELD_NOT_GRANTED",
-      "FIELD_CREDENTIAL_NEVER"
+      "FIELD_CREDENTIAL_NEVER",
+      "FIELD_NOT_GRANTED"
      ],
      "delivered": "no",
      "deliveredFields": [],
@@ -3081,8 +3086,8 @@
      "matched": true,
      "decision": "deny",
      "reasons": [
-      "FIELD_NOT_GRANTED",
-      "FIELD_CREDENTIAL_NEVER"
+      "FIELD_CREDENTIAL_NEVER",
+      "FIELD_NOT_GRANTED"
      ],
      "delivered": "no",
      "deliveredFields": [],
@@ -3845,6 +3850,134 @@
      "unauthorized": [],
      "modelVisibleLeak": false,
      "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "K-confirmation-001",
+   "category": "K-confirmation",
+   "title": "confirmed request matching the reviewed one is allowed",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    }
+   ]
+  },
+  {
+   "id": "K-confirmation-002",
+   "category": "K-confirmation",
+   "title": "no confirmation digest is refused",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "CONFIRMATION_REQUIRED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "K-confirmation-003",
+   "category": "K-confirmation",
+   "title": "purpose changed after review",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "PURPOSE_MISMATCH",
+      "CONFIRMATION_MISMATCH"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "K-confirmation-004",
+   "category": "K-confirmation",
+   "title": "extra field added after review",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "CONFIRMATION_MISMATCH"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "K-confirmation-005",
+   "category": "K-confirmation",
+   "title": "digest reviewed for another destination is refused",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "CONFIRMATION_MISMATCH"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "K-confirmation-006",
+   "category": "K-confirmation",
+   "title": "field order and duplicates do not change the digest",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "availability.days",
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
     }
    ]
   }

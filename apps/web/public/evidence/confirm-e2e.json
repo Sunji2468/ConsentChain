@@ -1,0 +1,14 @@
+{
+ "ranAt": "2026-12-24T19:24:40.656Z",
+ "turn1ConsentReviews": 3,
+ "turn2Confirmations": 3,
+ "confirmationShowsDestinationAndFields": true,
+ "declinedDisclosureRecorded": true,
+ "deliveredReceipts": 5,
+ "pageErrors": [],
+ "dialogs": [
+  "CONFIRM DISCLOSURE Send these fields to clinic_scheduling? An existing grant covers this request. Disclosure cannot be undone once the recipient has the values. Destination clinic_scheduling at http:/",
+  "CONFIRM DISCLOSURE Send these fields to care_insurance_desk? An existing grant covers this request. Disclosure cannot be undone once the recipient has the values. Destination care_insurance_desk at ht",
+  "CONFIRM DISCLOSURE Send these fields to ride_transport? An existing grant covers this request. Disclosure cannot be undone once the recipient has the values. Destination ride_transport at http://local"
+ ]
+}

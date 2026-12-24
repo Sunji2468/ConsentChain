@@ -137,7 +137,7 @@ export function Flow() {
             {[...visible].reverse().map((e) => (
               <li key={e.id}>
                 <Stamp status={e.status} />
-                <button className="ev" onClick={() => pickEvent(e)} aria-label={`${e.summary}. ${e.to ? "Open details." : ""}`}>
+                <button className="ev" onClick={() => pickEvent(e)}>
                   <strong>{e.summary}</strong>
                   <span className="muted"><time dateTime={new Date(e.at).toISOString()}>{time(e.at)}</time> · {SOURCE_LABEL[e.source]}{e.fields && e.fields.length > 0 ? ` · ${e.fields.map(fieldLabel).join(", ")}` : ""}</span>
                 </button>

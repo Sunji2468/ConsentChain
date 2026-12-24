@@ -1,5 +1,5 @@
 {
- "ranAt": "2026-12-24T18:47:37.198Z",
+ "ranAt": "2026-12-24T19:27:38.998Z",
  "note": "Each row breaks one engine rule. detected=true means the benchmark failed in the expected category.",
  "rows": [
   {
@@ -60,6 +60,14 @@
    "categories": [
     "E-delegation",
     "G-credentials"
+   ],
+   "detected": true
+  },
+  {
+   "mutation": "ignore_confirmation",
+   "failedCases": 3,
+   "categories": [
+    "K-confirmation"
    ],
    "detected": true
   }

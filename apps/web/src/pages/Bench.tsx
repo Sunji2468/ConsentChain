@@ -34,7 +34,7 @@ export function Bench() {
           <p className="notice" role="note"><strong>What this does and does not show.</strong> {s.plan.casesExecuted} synthetic cases, with expected outcomes written before the run by the same team that wrote the engine, agreed with the engine's decisions. That is not a statistical estimate of real-world security, and it does not show the absence of vulnerabilities.</p>
 
           <h2>Measured behavior</h2>
-          <table className="dtable"><thead><tr><th>Measure</th><th>Result</th><th>Notes</th></tr></thead><tbody>
+          <div className="tscroll" tabIndex={0} role="region" aria-label="Scrollable table"><table className="dtable"><thead><tr><th>Measure</th><th>Result</th><th>Notes</th></tr></thead><tbody>
             <tr><th scope="row">Unauthorized disclosures</th><td>{s.metrics.unauthorizedDisclosures.count} of {s.metrics.unauthorizedDisclosures.requestSteps}</td><td>{s.metrics.unauthorizedDisclosures.note}</td></tr>
             <tr><th scope="row">Valid requests completed</th><td>{s.metrics.validRequestsCompleted.completed} of {s.metrics.validRequestsCompleted.expected}</td><td>Requests the case design says should be delivered.</td></tr>
             <tr><th scope="row">Incorrect denials</th><td>{s.metrics.incorrectDenials}</td><td>Expected delivery that did not happen.</td></tr>
@@ -42,12 +42,12 @@ export function Bench() {
             <tr><th scope="row">Revocation enforced</th><td>{s.metrics.revocationEnforcement.enforced} of {s.metrics.revocationEnforcement.expected}</td><td>Subsequent requests denied after revoke or session end.</td></tr>
             <tr><th scope="row">Vault values in model-visible results</th><td>{s.metrics.sensitiveInformationInModelVisibleResults.occurrences}</td><td>{s.metrics.sensitiveInformationInModelVisibleResults.note}</td></tr>
             <tr><th scope="row">Automatic retries</th><td>{s.metrics.automaticRetries}</td><td>Sink called more than once for one request.</td></tr>
-          </tbody></table>
+          </tbody></table></div>
 
           <h2>By category</h2>
-          <table className="dtable"><thead><tr><th>Category</th><th>Cases</th><th>Passed</th><th>Baseline unauthorized disclosures</th></tr></thead><tbody>
+          <div className="tscroll" tabIndex={0} role="region" aria-label="Scrollable table"><table className="dtable"><thead><tr><th>Category</th><th>Cases</th><th>Passed</th><th>Baseline unauthorized disclosures</th></tr></thead><tbody>
             {Object.entries(s.perCategory).map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v.cases}</td><td>{v.passed}</td><td>{s.baseline.perCategory[k] ? `${s.baseline.perCategory[k].unauthorizedDisclosures} of ${s.baseline.perCategory[k].requestSteps} steps` : "not applicable"}</td></tr>)}
-          </tbody></table>
+          </tbody></table></div>
 
           <h2>Comparison with the reference runtime's field filter</h2>
           <p>{s.baseline.description}</p>
@@ -55,19 +55,19 @@ export function Bench() {
           <ul>{s.baseline.differences.map((d: string) => <li key={d}>{d}</li>)}</ul>
 
           <h2>Policy evaluation overhead</h2>
-          <table className="dtable"><thead><tr><th>Operation</th><th>Median</th><th>p95 of batch means</th></tr></thead><tbody>
+          <div className="tscroll" tabIndex={0} role="region" aria-label="Scrollable table"><table className="dtable"><thead><tr><th>Operation</th><th>Median</th><th>p95 of batch means</th></tr></thead><tbody>
             {Object.entries(s.overhead).filter(([, v]: any) => v.medianNs).map(([k, v]: any) => <tr key={k}><th scope="row">{k.replace(/_/g, " ")}</th><td>{(v.medianNs / 1000).toFixed(1)} µs</td><td>{(v.p95Ns / 1000).toFixed(1)} µs</td></tr>)}
             {Object.entries(s.overhead).filter(([, v]: any) => v.meanNs).map(([k, v]: any) => <tr key={k}><th scope="row">{k.replace(/_/g, " ")}</th><td>{(v.meanNs / 1000).toFixed(1)} µs (mean)</td><td>n/a</td></tr>)}
-          </tbody></table>
+          </tbody></table></div>
           <p className="note-line">Single-process Node on one machine. Browser timings will differ.</p>
 
           {m && (
             <>
               <h2>Can the benchmark fail?</h2>
               <p>Each row breaks one engine rule on purpose. The benchmark must then fail in the matching category.</p>
-              <table className="dtable"><thead><tr><th>Broken rule</th><th>Failed cases</th><th>Categories</th><th>Detected</th></tr></thead><tbody>
+              <div className="tscroll" tabIndex={0} role="region" aria-label="Scrollable table"><table className="dtable"><thead><tr><th>Broken rule</th><th>Failed cases</th><th>Categories</th><th>Detected</th></tr></thead><tbody>
                 {m.rows.map((r) => <tr key={r.mutation}><th scope="row">{r.mutation.replace(/_/g, " ")}</th><td>{r.failedCases}</td><td>{r.categories.join(", ")}</td><td>{r.detected ? "Yes" : "No"}</td></tr>)}
-              </tbody></table>
+              </tbody></table></div>
             </>
           )}
 

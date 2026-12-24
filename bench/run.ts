@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { ConsentEngine, DisclosureBroker, ReceiptLog, SinkRejected, idKey, type DisclosureSink, type NetworkIdentity } from "../packages/consentchain-sdk/src/index.js";
+import { ConsentEngine, DisclosureBroker, ReceiptLog, SinkRejected, bindRequest, idKey, type DisclosureSink, type NetworkIdentity } from "../packages/consentchain-sdk/src/index.js";
 import { FIELD_CATALOG, SYNTHETIC_PROFILE, demoNetworks } from "../packages/demo-fixtures/src/index.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -44,7 +44,7 @@ interface CaseResult { id: string; category: string; title: string; passed: bool
 async function runCase(c: Case): Promise<CaseResult> {
   const clock = { t: T0 };
   const budget = (c.steps.find((s) => s.type === "budget") as { max: number } | undefined)?.max ?? 500;
-  const engine = new ConsentEngine({ catalog: FIELD_CATALOG, now: () => clock.t, maxRequestsPerSession: budget });
+  const engine = new ConsentEngine({ catalog: FIELD_CATALOG, now: () => clock.t, maxRequestsPerSession: budget, consequentialOperations: ["pay_deposit"] });
   const vault: Record<string, string> = { ...SYNTHETIC_PROFILE };
   const rec = new Map<string, Recorder>();
   const sinks = new Map<string, DisclosureSink>();
@@ -100,6 +100,7 @@ async function runCase(c: Case): Promise<CaseResult> {
         requestId: `b_${out.length}`, principal: resolve(s.principal), destination: resolve(s.dest), operation: s.operation, purpose: s.purpose, fields: s.fields,
         sessionId: s.session === "other" ? OTHER : SESSION, ...(s.grant ? { grantId: alias.get(s.grant) ?? s.grant } : {}),
       };
+      if (s.confirm) { const c = s.confirm; (raw as Record<string, unknown>).confirmationDigest = bindRequest({ principal: NETS.coordinator!, destination: resolve(c.dest), operation: c.operation, purpose: c.purpose, fields: c.fields, sessionId: SESSION }); }
       const r = await broker.request(raw);
       const deliveredFields = [...rec.values()].flatMap((x) => x.delivered).slice(before).flat();
       const state = r.receipt.execution.status === "delivered" ? "yes" : r.receipt.execution.status === "unknown" ? "unknown" : "no";
@@ -127,7 +128,7 @@ async function runCase(c: Case): Promise<CaseResult> {
 // ---- Baseline: the reference runtime's private-context filter with an equivalent static configuration ------------------------------
 interface BaselineStep { caseId: string; category: string; delivered: string[]; authorized: string[]; expectedDeliveredAny: boolean; unauthorized: string[]; wouldDecide: "deliver" | "none" }
 function baselineCase(c: Case): BaselineStep[] | null {
-  if (["E-delegation", "H-delivery", "J-malformed"].includes(c.category)) return null; // no equivalent concept in the reference runtime
+  if (["E-delegation", "H-delivery", "J-malformed", "K-confirmation"].includes(c.category)) return null; // no equivalent concept in the reference runtime
   const allow = new Map<string, Set<string>>();
   const res: BaselineStep[] = [];
   for (const s of c.steps) {

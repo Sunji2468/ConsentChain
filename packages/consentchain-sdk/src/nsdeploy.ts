@@ -44,7 +44,9 @@ export function createDisclosureAction(o: DisclosureActionOptions) {
   return {
     name: o.name,
     description: o.description,
-    effect: "write" as const,
+    // Disclosure cannot be recalled, so it is "irreversible": the reference runtime then requires the page to confirm destination and
+    // arguments with the visitor (engine.onActionConfirm) before the handler runs.
+    effect: "irreversible" as const,
     inputSchema: {
       type: "object",
       additionalProperties: false,

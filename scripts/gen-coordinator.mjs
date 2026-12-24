@@ -129,7 +129,7 @@ const manifest = {
   allowed_peers: [...new Set(Object.values(o))],
   peer_policy: { mode: "closed", deny_origins: [], note: "Calls only the three fictional peer sites in allowed_peers, after the visitor agrees, plus this page's own consent-checked actions." },
   agent_mcp: { protocol: "consentchain-agent-mcp/v1", network: "consentchain_coordinator", front_man: "consent_coordinator", available: false, reason: "This is a static bundle; a public MCP facade requires an application host." },
-  theme: { primary: "#526FE8" },
+  theme: { primary: "#3F58CF" },
   linking: {
     protocol: "consentchain-link/v1",
     exports: [{ network: "consentchain_coordinator", front_man: "consent_coordinator", aliases: ["consentchain_coordinator", "consent_coordinator"], url: "consentchain_coordinator" }],

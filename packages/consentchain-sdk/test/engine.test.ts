@@ -56,6 +56,13 @@ describe("field level authorization", () => {
     expect(ev.decision).toBe("deny");
     expect(ev.primaryReason).toBe("FIELD_CREDENTIAL_NEVER");
   });
+  it("headlines the credential even when a revoked grant also exists", () => {
+    const { engine } = issued();
+    engine.revoke(engine.listGrants()[0]!.id);
+    const ev = engine.evaluate(req({ fields: ["credential.secret"] }));
+    expect(ev.primaryReason).toBe("FIELD_CREDENTIAL_NEVER");
+    expect(ev.reasons).toContain("GRANT_REVOKED");
+  });
   it("rejects unknown fields", () => {
     const { engine } = issued();
     expect(engine.evaluate(req({ fields: ["made.up_field"] })).reasons).toContain("FIELD_UNKNOWN");

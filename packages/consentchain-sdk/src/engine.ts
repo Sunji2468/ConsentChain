@@ -453,9 +453,9 @@ export class ConsentEngine {
     for (const g of candidates) {
       const reasons = this.grantReasons(g, req, now);
       const uncovered = fields.filter((f) => !g.fields.includes(f));
-      const all = [...reasons];
+      // Credential and unknown-field reasons come first: they cannot be fixed by any grant, so they are the most useful headline.
+      const all: ReasonCode[] = [...catalogReasons, ...reasons];
       if (uncovered.length) all.push("FIELD_NOT_GRANTED");
-      all.push(...catalogReasons);
       if (this.consequential.has(req.operation)) {
         if (!req.confirmationDigest) all.push("CONFIRMATION_REQUIRED");
         else if (req.confirmationDigest !== bindRequest(req)) all.push("CONFIRMATION_MISMATCH");

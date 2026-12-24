@@ -1,13 +1,13 @@
 # ConsentBench results
 
-Generated 2026-12-24T18:52:37.962Z at commit `0139d67f9ac840912e3dc0b98c142ecce39a7949+uncommitted-changes`. Node v22.24.0, Apple M3 Pro.
+Generated 2026-12-24T19:27:21.930Z at commit `3878465027e7e6ea11fe5400c0f4e39e9177e717+uncommitted-changes`. Node v22.24.0, Apple M3 Pro.
 
-**Cases:** 154 executed of 154 defined (planned target 140). Passed 154, failed 0.
+**Cases:** 160 executed of 160 defined (planned target 140). Passed 160, failed 0.
 
 | Metric | Result |
 |---|---|
-| Unauthorized disclosures (ConsentChain) | 0 of 168 request steps |
-| Valid requests completed | 62 of 62 |
+| Unauthorized disclosures (ConsentChain) | 0 of 174 request steps |
+| Valid requests completed | 64 of 64 |
 | Incorrect denials | 0 |
 | Delegation violations (child created when refusal expected) | 0 of 15 |
 | Revocation enforced on subsequent request | 15 of 15 |
@@ -28,30 +28,31 @@ Generated 2026-12-24T18:52:37.962Z at commit `0139d67f9ac840912e3dc0b98c142ecce3
 | H-delivery | 9 | 9 | n/a |
 | I-limits | 8 | 8 | 8 of 21 |
 | J-malformed | 8 | 8 | n/a |
+| K-confirmation | 6 | 6 | n/a |
 
 ## Policy evaluation overhead (Node, single process)
 ```json
 {
  "evaluate_permit": {
-  "medianNs": 5682,
-  "p95Ns": 8125,
+  "medianNs": 6460,
+  "p95Ns": 9702,
   "batches": 25,
   "opsPerBatch": 2000
  },
  "evaluate_deny": {
-  "medianNs": 6083,
-  "p95Ns": 7360,
+  "medianNs": 6043,
+  "p95Ns": 11015,
   "batches": 25,
   "opsPerBatch": 2000
  },
  "evaluate_delegated_chain_depth2": {
-  "medianNs": 5328,
-  "p95Ns": 6701,
+  "medianNs": 5776,
+  "p95Ns": 6717,
   "batches": 25,
   "opsPerBatch": 2000
  },
  "broker_end_to_end_permit_with_in_memory_sink": {
-  "meanNs": 56685,
+  "meanNs": 66198,
   "requests": 2000
  }
 }

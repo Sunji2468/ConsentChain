@@ -10,7 +10,8 @@ const label = (id: string) => FIELD_CATALOG.find((f) => f.id === id);
 export function ConsentHost() {
   const pending = useObservable(enforcement.pending);
   const first = pending[0];
-  return first ? <ConsentReview key={first.id} item={first} queued={pending.length - 1} /> : null;
+  if (!first) return null;
+  return first.kind === "confirm" ? <ConfirmDisclosure key={first.id} item={first} queued={pending.length - 1} /> : <ConsentReview key={first.id} item={first} queued={pending.length - 1} />;
 }
 
 export function ConsentReview({ item, queued }: { item: PendingConsent; queued: number }) {
@@ -91,6 +92,34 @@ export function ConsentReview({ item, queued }: { item: PendingConsent; queued: 
       <div className="sheet-foot">
         <button className="btn danger" onClick={reject}>Reject</button>
         <button className="btn primary" disabled={picked.size === 0} onClick={approve}>{picked.size === req.fields.length ? "Approve all requested" : `Approve ${picked.size} narrowed field${picked.size === 1 ? "" : "s"}`}</button>
+      </div>
+    </dialog>
+  );
+}
+
+/** Per-disclosure confirmation required by the reference runtime for irreversible actions. Shows destination, operation and exact fields. */
+export function ConfirmDisclosure({ item, queued }: { item: PendingConsent; queued: number }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  const req = item.request;
+  useEffect(() => { const d = ref.current; if (d && !d.open) d.showModal(); return () => { if (d?.open) d.close(); }; }, []);
+  return (
+    <dialog ref={ref} className="sheet" aria-labelledby={titleId} onCancel={(e) => { e.preventDefault(); item.answer({ approve: false }); }}>
+      <div className="sheet-body">
+        <p className="fiction-tag" style={{ marginBottom: ".75rem" }}>Confirm disclosure{queued > 0 ? ` · ${queued} more waiting` : ""}</p>
+        <h2 id={titleId} style={{ fontSize: "1.35rem" }}>Send these fields to {req.destination.network}?</h2>
+        <p className="muted">An existing grant covers this request. Disclosure cannot be undone once the recipient has the values.</p>
+        <dl className="summary-grid">
+          <dt>Destination</dt><dd><code>{req.destination.network}</code> at <code>{req.destination.origin}</code></dd>
+          <dt>Operation</dt><dd><code>{req.operation}</code></dd>
+          <dt>Purpose label</dt><dd>{req.purpose}</dd>
+          <dt>Grant</dt><dd className="mono">{item.grantId}</dd>
+        </dl>
+        <ul className="consent-list">{req.fields.map((f) => <li key={f}><span style={{ flex: 1 }}>{label(f)?.label ?? f} <span className="mono muted">{f}</span></span></li>)}</ul>
+      </div>
+      <div className="sheet-foot">
+        <button className="btn danger" onClick={() => item.answer({ approve: false })}>Don't send</button>
+        <button className="btn primary" onClick={() => item.answer({ approve: true, fields: req.fields, mode: "one_time" })}>Approve and send</button>
       </div>
     </dialog>
   );

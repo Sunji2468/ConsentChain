@@ -8,7 +8,7 @@ import os from "node:os";
 import path from "node:path";
 const muts: Record<string, string[]> = {
   ignore_expiry: ["C-expiry"], ignore_revocation: ["D-revocation"], ignore_destination: ["F-isolation"],
-  ignore_principal: ["F-isolation"], ignore_one_time: ["I-limits"], partial_release: ["B-fields"], allow_delegation_escalation: ["E-delegation"],
+  ignore_principal: ["F-isolation"], ignore_one_time: ["I-limits"], partial_release: ["B-fields"], allow_delegation_escalation: ["E-delegation"], ignore_confirmation: ["K-confirmation"],
 };
 const rows: Array<{ mutation: string; failedCases: number; categories: string[]; detected: boolean }> = [];
 for (const [m, expectCats] of Object.entries(muts)) {

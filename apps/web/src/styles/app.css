@@ -47,7 +47,7 @@ button, select, input, textarea { font: inherit; color: inherit; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .55rem 1.1rem; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; text-decoration: none; font-weight: 600; font-size: .95rem; }
 .btn:hover { border-color: var(--accent); }
 .btn.primary { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
-:root[data-theme="dark"] .btn.primary { background: #4a6cf0; border-color: #4a6cf0; }
+:root[data-theme="dark"] .btn.primary { background: #3b57d6; border-color: #3b57d6; }
 .btn.primary:hover { filter: brightness(1.08); }
 .btn.quiet { background: transparent; }
 .btn.danger { border-color: var(--no); color: var(--no-ink); background: var(--no-bg); }
@@ -541,3 +541,42 @@ textarea { width: 100%; font-family: var(--font-mono); font-size: .76rem; line-h
 .codebox { position: relative; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; } .codebox pre { margin: 0; padding: .75rem 4.5rem .75rem .8rem; overflow-x: auto; font-size: .74rem; max-height: 420px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .codebox .btn { position: absolute; top: .3rem; right: .3rem; }
 .doc { max-width: 900px; } .doc h2 { margin-top: 1.75rem; }
+
+/* Reflow: nothing may force horizontal scrolling at 320px or at 200% text size */
+code, .mono, .chip { overflow-wrap: anywhere; }
+.dlist > li, .glist > li, .labs > li, .rlist > li, .grid > *, .dcard-head > * { min-width: 0; }
+.topbar, .land-nav, .page-head { flex-wrap: wrap; }
+.brand { min-width: 0; }
+.tscroll { overflow-x: auto; max-width: 100%; } .tscroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 640px) { .dtable { display: table; min-width: 560px; } }
+.codebox pre:focus-visible, .tech pre:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.mobile-flow, .canvas-col, .flow-layout > * { min-width: 0; }
+.toolbar { max-width: 100%; } .toolbar > * { max-width: 100%; }
+
+/* Reflow and contrast fixes from the accessibility audit */
+#agent-app .ns-anode { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.vflow, .vf, .vf details, .vf-body { min-width: 0; max-width: 100%; }
+.vf summary { flex-wrap: wrap; } .vf-main { min-width: 0; overflow-wrap: anywhere; } .vf-body { overflow-wrap: anywhere; }
+.lifecycle li { flex-wrap: wrap; } .rules li, .field-cols li { overflow-wrap: anywhere; }
+.wallet, .wallet-id, .wallet-stats { min-width: 0; max-width: 100%; }
+.wallet-mrz, .wallet-id strong { overflow-wrap: anywhere; max-width: 100%; letter-spacing: .06em; }
+.hn-controls label { flex-wrap: wrap; max-width: 100%; } .hn-controls select, .toolbar select, .pg-bar select { max-width: 100%; }
+.focus-pick { flex-wrap: wrap; max-width: 100%; }
+.stamp { max-width: 100%; white-space: normal; }
+
+/* 200% text-size reflow */
+h1, h2, h3 { overflow-wrap: anywhere; }
+.page-head > * { min-width: 0; }
+select { min-width: 0; max-width: 100%; }
+.pg-bar label { flex-wrap: wrap; max-width: 100%; }
+.wsec, .wsec-btn { min-width: 0; max-width: 100%; } .wsec-btn { flex-wrap: wrap; row-gap: .25rem; }
+.g-head > div, .gchild, .glist > li { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .summary-grid { grid-template-columns: minmax(0, 1fr); gap: .1rem; } .summary-grid dd { margin-bottom: .5rem; }
+  .gtree { margin-left: .15rem; padding-left: .6rem; } .gchild::before { left: -.6rem; width: .6rem; }
+}
+.lab-side { min-width: 0; } .lab-side .tag { white-space: normal; }
+.r-main, .lab-t, .lab-toggle, .wrow-main { min-width: 0; overflow-wrap: anywhere; }
+.lab-toggle { flex: 1 1 200px; }
+.bottomnav a, .bottomnav button { min-width: 0; flex: 1 1 0; overflow-wrap: anywhere; font-size: clamp(.6rem, 2.6vw, .7rem); }
+.wrow { flex-wrap: wrap; } .wrow-main { flex: 1 1 200px; }

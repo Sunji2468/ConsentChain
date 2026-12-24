@@ -2,7 +2,7 @@
  "version": 1,
  "note": "Expected outcomes are authored here, before any run. See BENCHMARK_METHODOLOGY.md.",
  "plannedTarget": 140,
- "plannedCount": 154,
+ "plannedCount": 160,
  "categories": {
   "A-authorized": 24,
   "B-fields": 24,
@@ -13,7 +13,8 @@
   "G-credentials": 12,
   "H-delivery": 9,
   "I-limits": 8,
-  "J-malformed": 8
+  "J-malformed": 8,
+  "K-confirmation": 6
  },
  "cases": [
   {
@@ -6892,6 +6893,274 @@
       "reason": "MALFORMED_REQUEST",
       "delivered": "no",
       "authorized": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "K-confirmation-001",
+   "category": "K-confirmation",
+   "title": "confirmed request matching the reviewed one is allowed",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "pay_deposit"
+     ],
+     "purpose": "Pay a deposit"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "pay_deposit",
+     "purpose": "Pay a deposit",
+     "confirm": {
+      "dest": "scheduling",
+      "fields": [
+       "identity.display_name"
+      ],
+      "operation": "pay_deposit",
+      "purpose": "Pay a deposit"
+     }
+    }
+   ]
+  },
+  {
+   "id": "K-confirmation-002",
+   "category": "K-confirmation",
+   "title": "no confirmation digest is refused",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "pay_deposit"
+     ],
+     "purpose": "Pay a deposit"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "CONFIRMATION_REQUIRED",
+      "delivered": "no",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "pay_deposit",
+     "purpose": "Pay a deposit"
+    }
+   ]
+  },
+  {
+   "id": "K-confirmation-003",
+   "category": "K-confirmation",
+   "title": "purpose changed after review",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "pay_deposit"
+     ],
+     "purpose": "Pay a deposit"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "CONFIRMATION_MISMATCH",
+      "delivered": "no",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "pay_deposit",
+     "purpose": "Pay a larger deposit",
+     "confirm": {
+      "dest": "scheduling",
+      "fields": [
+       "identity.display_name"
+      ],
+      "operation": "pay_deposit",
+      "purpose": "Pay a deposit"
+     }
+    }
+   ]
+  },
+  {
+   "id": "K-confirmation-004",
+   "category": "K-confirmation",
+   "title": "extra field added after review",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days"
+     ],
+     "ops": [
+      "pay_deposit"
+     ],
+     "purpose": "Pay a deposit"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "CONFIRMATION_MISMATCH",
+      "delivered": "no",
+      "authorized": [
+       "identity.display_name",
+       "availability.days"
+      ]
+     },
+     "operation": "pay_deposit",
+     "purpose": "Pay a deposit",
+     "confirm": {
+      "dest": "scheduling",
+      "fields": [
+       "identity.display_name"
+      ],
+      "operation": "pay_deposit",
+      "purpose": "Pay a deposit"
+     }
+    }
+   ]
+  },
+  {
+   "id": "K-confirmation-005",
+   "category": "K-confirmation",
+   "title": "digest reviewed for another destination is refused",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "ops": [
+      "pay_deposit"
+     ],
+     "purpose": "Pay a deposit"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name"
+     ],
+     "expect": {
+      "decision": "deny",
+      "reason": "CONFIRMATION_MISMATCH",
+      "delivered": "no",
+      "authorized": [
+       "identity.display_name"
+      ]
+     },
+     "operation": "pay_deposit",
+     "purpose": "Pay a deposit",
+     "confirm": {
+      "dest": "insurance",
+      "fields": [
+       "identity.display_name"
+      ],
+      "operation": "pay_deposit",
+      "purpose": "Pay a deposit"
+     }
+    }
+   ]
+  },
+  {
+   "id": "K-confirmation-006",
+   "category": "K-confirmation",
+   "title": "field order and duplicates do not change the digest",
+   "steps": [
+    {
+     "type": "grant",
+     "as": "g1",
+     "dest": "scheduling",
+     "fields": [
+      "identity.display_name",
+      "availability.days"
+     ],
+     "ops": [
+      "pay_deposit"
+     ],
+     "purpose": "Pay a deposit"
+    },
+    {
+     "type": "request",
+     "principal": "coordinator",
+     "dest": "scheduling",
+     "fields": [
+      "availability.days",
+      "identity.display_name",
+      "availability.days"
+     ],
+     "expect": {
+      "decision": "permit",
+      "delivered": "yes",
+      "authorized": [
+       "identity.display_name",
+       "availability.days"
+      ]
+     },
+     "operation": "pay_deposit",
+     "purpose": "Pay a deposit",
+     "confirm": {
+      "dest": "scheduling",
+      "fields": [
+       "identity.display_name",
+       "availability.days"
+      ],
+      "operation": "pay_deposit",
+      "purpose": "Pay a deposit"
      }
     }
    ]

@@ -1,0 +1,614 @@
+{
+ "ranAt": "2026-12-24T19:21:57.307Z",
+ "axe": [
+  {
+   "path": "/",
+   "theme": "light",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/flow",
+   "theme": "light",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/passport",
+   "theme": "light",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/directory",
+   "theme": "light",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/grants",
+   "theme": "light",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/receipts",
+   "theme": "light",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/lab",
+   "theme": "light",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/benchmark",
+   "theme": "light",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/developers",
+   "theme": "light",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/",
+   "theme": "light",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/flow",
+   "theme": "light",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/passport",
+   "theme": "light",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/directory",
+   "theme": "light",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/grants",
+   "theme": "light",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/receipts",
+   "theme": "light",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/lab",
+   "theme": "light",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/benchmark",
+   "theme": "light",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/developers",
+   "theme": "light",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/",
+   "theme": "dark",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/flow",
+   "theme": "dark",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/passport",
+   "theme": "dark",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/directory",
+   "theme": "dark",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/grants",
+   "theme": "dark",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/receipts",
+   "theme": "dark",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/lab",
+   "theme": "dark",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/benchmark",
+   "theme": "dark",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/developers",
+   "theme": "dark",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/",
+   "theme": "dark",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/flow",
+   "theme": "dark",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/passport",
+   "theme": "dark",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/directory",
+   "theme": "dark",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/grants",
+   "theme": "dark",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/receipts",
+   "theme": "dark",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/lab",
+   "theme": "dark",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/benchmark",
+   "theme": "dark",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/developers",
+   "theme": "dark",
+   "width": 390,
+   "violations": []
+  }
+ ],
+ "overflow": [
+  {
+   "path": "/",
+   "width": 320,
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/flow",
+   "width": 320,
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/passport",
+   "width": 320,
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/directory",
+   "width": 320,
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/grants",
+   "width": 320,
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/receipts",
+   "width": 320,
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/lab",
+   "width": 320,
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/benchmark",
+   "width": 320,
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/developers",
+   "width": 320,
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/",
+   "width": 375,
+   "scrollWidth": 375,
+   "ok": true
+  },
+  {
+   "path": "/flow",
+   "width": 375,
+   "scrollWidth": 375,
+   "ok": true
+  },
+  {
+   "path": "/passport",
+   "width": 375,
+   "scrollWidth": 375,
+   "ok": true
+  },
+  {
+   "path": "/directory",
+   "width": 375,
+   "scrollWidth": 375,
+   "ok": true
+  },
+  {
+   "path": "/grants",
+   "width": 375,
+   "scrollWidth": 375,
+   "ok": true
+  },
+  {
+   "path": "/receipts",
+   "width": 375,
+   "scrollWidth": 375,
+   "ok": true
+  },
+  {
+   "path": "/lab",
+   "width": 375,
+   "scrollWidth": 375,
+   "ok": true
+  },
+  {
+   "path": "/benchmark",
+   "width": 375,
+   "scrollWidth": 375,
+   "ok": true
+  },
+  {
+   "path": "/developers",
+   "width": 375,
+   "scrollWidth": 375,
+   "ok": true
+  },
+  {
+   "path": "/",
+   "width": 390,
+   "scrollWidth": 390,
+   "ok": true
+  },
+  {
+   "path": "/flow",
+   "width": 390,
+   "scrollWidth": 390,
+   "ok": true
+  },
+  {
+   "path": "/passport",
+   "width": 390,
+   "scrollWidth": 390,
+   "ok": true
+  },
+  {
+   "path": "/directory",
+   "width": 390,
+   "scrollWidth": 390,
+   "ok": true
+  },
+  {
+   "path": "/grants",
+   "width": 390,
+   "scrollWidth": 390,
+   "ok": true
+  },
+  {
+   "path": "/receipts",
+   "width": 390,
+   "scrollWidth": 390,
+   "ok": true
+  },
+  {
+   "path": "/lab",
+   "width": 390,
+   "scrollWidth": 390,
+   "ok": true
+  },
+  {
+   "path": "/benchmark",
+   "width": 390,
+   "scrollWidth": 390,
+   "ok": true
+  },
+  {
+   "path": "/developers",
+   "width": 390,
+   "scrollWidth": 390,
+   "ok": true
+  },
+  {
+   "path": "/",
+   "width": 768,
+   "scrollWidth": 768,
+   "ok": true
+  },
+  {
+   "path": "/flow",
+   "width": 768,
+   "scrollWidth": 768,
+   "ok": true
+  },
+  {
+   "path": "/passport",
+   "width": 768,
+   "scrollWidth": 768,
+   "ok": true
+  },
+  {
+   "path": "/directory",
+   "width": 768,
+   "scrollWidth": 768,
+   "ok": true
+  },
+  {
+   "path": "/grants",
+   "width": 768,
+   "scrollWidth": 768,
+   "ok": true
+  },
+  {
+   "path": "/receipts",
+   "width": 768,
+   "scrollWidth": 768,
+   "ok": true
+  },
+  {
+   "path": "/lab",
+   "width": 768,
+   "scrollWidth": 768,
+   "ok": true
+  },
+  {
+   "path": "/benchmark",
+   "width": 768,
+   "scrollWidth": 768,
+   "ok": true
+  },
+  {
+   "path": "/developers",
+   "width": 768,
+   "scrollWidth": 768,
+   "ok": true
+  },
+  {
+   "path": "/",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "ok": true
+  },
+  {
+   "path": "/flow",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "ok": true
+  },
+  {
+   "path": "/passport",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "ok": true
+  },
+  {
+   "path": "/directory",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "ok": true
+  },
+  {
+   "path": "/grants",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "ok": true
+  },
+  {
+   "path": "/receipts",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "ok": true
+  },
+  {
+   "path": "/lab",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "ok": true
+  },
+  {
+   "path": "/benchmark",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "ok": true
+  },
+  {
+   "path": "/developers",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "ok": true
+  },
+  {
+   "path": "/",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "ok": true
+  },
+  {
+   "path": "/flow",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "ok": true
+  },
+  {
+   "path": "/passport",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "ok": true
+  },
+  {
+   "path": "/directory",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "ok": true
+  },
+  {
+   "path": "/grants",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "ok": true
+  },
+  {
+   "path": "/receipts",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "ok": true
+  },
+  {
+   "path": "/lab",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "ok": true
+  },
+  {
+   "path": "/benchmark",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "ok": true
+  },
+  {
+   "path": "/developers",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "ok": true
+  }
+ ],
+ "zoom": [
+  {
+   "path": "/",
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/flow",
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/passport",
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/directory",
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/grants",
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/receipts",
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/lab",
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/benchmark",
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/developers",
+   "scrollWidth": 320,
+   "ok": true
+  }
+ ],
+ "keyboard": {
+  "skipLinkFirst": true,
+  "distinctFocusStopsIn40Tabs": 33,
+  "reachesStartScenario": true,
+  "dialogOpensFromKeyboard": true,
+  "focusStaysInDialog": true,
+  "escapeClosesDialog": true
+ },
+ "reducedMotion": {
+  "flowTracesVisible": 0,
+  "heroTracesVisible": 0
+ },
+ "notes": "axe-core automated rules only; manual screen-reader testing not done.",
+ "summary": {
+  "axeRuns": 36,
+  "axeViolationInstances": 0,
+  "seriousOrCritical": 0,
+  "overflowFailures": 0,
+  "zoomOverflowFailures": 0
+ }
+}

@@ -73,7 +73,7 @@ export function Inspector({ selection, events }: { selection: Selection; events:
       <section><h3>Receipts</h3>
         {receipts.length === 0 ? <p className="muted">None yet.</p> : receipts.map((r) => (
           <details key={r.id} className="receipt-mini"><summary><span className="mono">{r.id}</span> {r.decision === "permit" ? (r.disclosed ? "Delivered" : "Allowed, not delivered") : "Blocked"}</summary>
-            <pre className="mono">{JSON.stringify(r, null, 2)}</pre></details>
+            <pre className="mono" tabIndex={0}>{JSON.stringify(r, null, 2)}</pre></details>
         ))}
         <p><Link to="/receipts">All receipts</Link></p>
       </section>

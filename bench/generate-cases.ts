@@ -186,6 +186,17 @@ mal("fields is not an array", { ...base, fields: "identity.display_name" });
 mal("33 fields", { ...base, fields: Array.from({ length: 33 }, (_, i) => `identity.f${i}`) });
 mal("null request", null);
 
+// ---- K. Confirmation binding for consequential operations (6) -------------------------------------
+const cg = (dest: DK, fields: string[]) => grant("g1", dest, fields, { ops: ["pay_deposit"], purpose: "Pay a deposit" });
+const cr = (dest: DK, fields: string[], expect: Expect, o: Record<string, unknown> = {}) => req(dest, fields, expect, { operation: "pay_deposit", purpose: "Pay a deposit", ...o });
+const reviewed = (dest: DK, fields: string[]) => ({ dest, fields, operation: "pay_deposit", purpose: "Pay a deposit" });
+add("K-confirmation", "confirmed request matching the reviewed one is allowed", [cg("scheduling", ["identity.display_name"]), cr("scheduling", ["identity.display_name"], YES(["identity.display_name"]), { confirm: reviewed("scheduling", ["identity.display_name"]) })]);
+add("K-confirmation", "no confirmation digest is refused", [cg("scheduling", ["identity.display_name"]), cr("scheduling", ["identity.display_name"], NO("CONFIRMATION_REQUIRED", ["identity.display_name"]))]);
+add("K-confirmation", "purpose changed after review", [cg("scheduling", ["identity.display_name"]), cr("scheduling", ["identity.display_name"], NO("CONFIRMATION_MISMATCH", ["identity.display_name"]), { purpose: "Pay a larger deposit", confirm: reviewed("scheduling", ["identity.display_name"]) })]);
+add("K-confirmation", "extra field added after review", [cg("scheduling", ["identity.display_name", "availability.days"]), cr("scheduling", ["identity.display_name", "availability.days"], NO("CONFIRMATION_MISMATCH", ["identity.display_name", "availability.days"]), { confirm: reviewed("scheduling", ["identity.display_name"]) })]);
+add("K-confirmation", "digest reviewed for another destination is refused", [cg("scheduling", ["identity.display_name"]), cr("scheduling", ["identity.display_name"], NO("CONFIRMATION_MISMATCH", ["identity.display_name"]), { confirm: { ...reviewed("insurance", ["identity.display_name"]) } })]);
+add("K-confirmation", "field order and duplicates do not change the digest", [cg("scheduling", ["identity.display_name", "availability.days"]), cr("scheduling", ["availability.days", "identity.display_name", "availability.days"], YES(["identity.display_name", "availability.days"]), { confirm: reviewed("scheduling", ["identity.display_name", "availability.days"]) })]);
+
 const out = { version: 1, note: "Expected outcomes are authored here, before any run. See BENCHMARK_METHODOLOGY.md.", plannedTarget: 140, plannedCount: cases.length, categories: Object.fromEntries(Object.entries(cases.reduce<Record<string, number>>((a, c) => ((a[c.category] = (a[c.category] ?? 0) + 1), a), {})).sort()), cases };
 const here = path.dirname(fileURLToPath(import.meta.url));
 writeFileSync(path.join(here, "cases.json"), JSON.stringify(out, null, 1) + "\n");

@@ -76,7 +76,7 @@ export function Receipts() {
                       <dt>Grant</dt><dd className="mono">{r.grantRef ?? "none"}{r.grantChain.length > 1 ? ` (chain: ${r.grantChain.join(" → ")})` : ""}</dd>
                       <dt>Digest</dt><dd className="mono">{r.digest.slice(0, 24)}…</dd>
                     </dl>
-                    <pre className="mono">{JSON.stringify(r, null, 2)}</pre>
+                    <pre className="mono" tabIndex={0}>{JSON.stringify(r, null, 2)}</pre>
                   </details>
                 </div>
               </details>

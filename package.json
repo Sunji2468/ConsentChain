@@ -18,9 +18,11 @@
     "bench:check-cases": "tsx bench/generate-cases.ts && git diff --exit-code bench/cases.json",
     "bench:mutation": "tsx bench/mutation-check.ts && node scripts/sync-evidence.mjs",
     "example": "tsx examples/minimal-agent/agent.ts",
-    "schemas": "tsx scripts/gen-schemas.ts"
+    "schemas": "tsx scripts/gen-schemas.ts",
+    "secret-scan": "node scripts/secret-scan.mjs"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "playwright": "^1.66.1",
     "tsx": "^4.19.0",

@@ -15,7 +15,7 @@ function Copy({ text, label = "Copy" }: { text: string; label?: string }) {
   return <button className="btn sm quiet" onClick={() => { navigator.clipboard?.writeText(text); setDone(true); setTimeout(() => setDone(false), 1500); }} aria-live="polite">{done ? "Copied" : label}</button>;
 }
 const Code = ({ children, copy = true }: { children: string; copy?: boolean }) => (
-  <div className="codebox"><pre className="mono">{children}</pre>{copy && <Copy text={children} />}</div>
+  <div className="codebox"><pre className="mono" tabIndex={0}>{children}</pre>{copy && <Copy text={children} />}</div>
 );
 
 export function Developers() {
@@ -227,7 +227,7 @@ function Api() {
   return (
     <div className="doc">
       <h2>API</h2>
-      <table className="dtable"><thead><tr><th>Call</th><th>What it does</th></tr></thead><tbody>
+      <div className="tscroll" tabIndex={0} role="region" aria-label="Scrollable table"><table className="dtable"><thead><tr><th>Call</th><th>What it does</th></tr></thead><tbody>
         <tr><th scope="row"><code>new ConsentEngine({'{'} catalog, now?, consequentialOperations?, maxRequestsPerSession? {'}'})</code></th><td>Creates the policy engine. Inject <code>now</code> in tests.</td></tr>
         <tr><th scope="row"><code>engine.issueGrant(spec)</code></th><td>Trusted code only. Returns <code>{'{ ok, value | reasons }'}</code>. Refuses credentials and unknown fields.</td></tr>
         <tr><th scope="row"><code>engine.delegate(parentId, spec)</code></th><td>Child grant narrower than its parent, or refusal with reason codes. Only the parent's holder may call it.</td></tr>
@@ -235,12 +235,12 @@ function Api() {
         <tr><th scope="row"><code>engine.evaluate(req)</code> · <code>authorize(req)</code> · <code>settle(id, outcome)</code></th><td>Pure decision; decision plus use reservation; release or keep the use after the delivery attempt.</td></tr>
         <tr><th scope="row"><code>broker.request(raw)</code></th><td>Authorize, read vault after permit, deliver to the destination's sink, record a receipt. Returns <code>{'{ evaluation, receipt, summary }'}</code>.</td></tr>
         <tr><th scope="row"><code>receipts.exportJson() · readableReport() · verifyLocalChain()</code></th><td>Receipts hold field names only. Hash links detect accidental edits, not tampering.</td></tr>
-      </tbody></table>
+      </tbody></table></div>
       <p>JSON Schemas: <a href="/schemas/grant.schema.json">grant</a>, <a href="/schemas/consent-request.schema.json">consent request</a>, <a href="/schemas/receipt.schema.json">receipt</a>, <a href="/schemas/network-identity.schema.json">network identity</a>.</p>
       <h2>Reason codes</h2>
-      <table className="dtable"><thead><tr><th>Code</th><th>Meaning</th><th>What to do</th></tr></thead><tbody>
+      <div className="tscroll" tabIndex={0} role="region" aria-label="Scrollable table"><table className="dtable"><thead><tr><th>Code</th><th>Meaning</th><th>What to do</th></tr></thead><tbody>
         {codes.map((c) => { const x = explain(c); return <tr key={c}><th scope="row"><code>{c}</code></th><td>{x.rule}</td><td>{x.help || "Fix the request or ask the user for a new grant."}</td></tr>; })}
-      </tbody></table>
+      </tbody></table></div>
     </div>
   );
 }

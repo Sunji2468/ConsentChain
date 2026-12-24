@@ -26,6 +26,8 @@ export function RuntimeMount({ defer = false }: { defer?: boolean }) {
         const opts: Record<string, unknown> = { originUrl: base, sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", base).href };
         if (DEV_PROVIDER) Object.assign(opts, { router: DEV_PROVIDER, model: "consentchain-scripted-dev", byokKey: "dev-local-not-a-secret" });
         const booted = await mod.boot("#agent-app", opts);
+        // Spec 3.1: the page confirms destination and arguments before an irreversible action. Our disclosure actions are classified that way.
+        booted.engine.onActionConfirm = (items: Array<{ action: string; arguments: never }>) => enforcement.confirmDisclosures(items);
         window.__consentchainRuntime = { engine: booted.engine };
         // Record real runtime trace events (contacted origins, model calls, agent calls) next to policy events.
         booted.engine.trace.addEventListener("event", (e: Event) => {

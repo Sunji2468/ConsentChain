@@ -33,7 +33,9 @@ export function parseNetworkUrl(raw: string): { ok: true; url: URL; base: string
 
 async function getJson(url: string): Promise<{ ok: boolean; status: number; json?: any; error?: string }> {
   try {
-    const r = await fetch(url, { credentials: "omit", redirect: "follow", cache: "no-store" });
+    // Spec section 5: a redirect to another origin is a NEW destination that needs its own consent. Inspection never follows redirects.
+    const r = await fetch(url, { credentials: "omit", redirect: "manual", cache: "no-store" });
+    if (r.type === "opaqueredirect") return { ok: false, status: 0, error: "The server answered with a redirect. Inspection does not follow redirects because the target could be another origin that you have not approved." };
     if (!r.ok) return { ok: false, status: r.status, error: `HTTP ${r.status}` };
     try { return { ok: true, status: r.status, json: await r.json() }; } catch { return { ok: false, status: r.status, error: "Response is not valid JSON." }; }
   } catch (e) {

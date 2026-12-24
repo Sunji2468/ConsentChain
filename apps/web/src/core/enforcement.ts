@@ -21,6 +21,9 @@ export type ConsentAnswer =
 
 export interface PendingConsent {
   id: string;
+  /** "consent": no grant exists, the user is asked to create one. "confirm": a grant exists, the user confirms this exact disclosure. */
+  kind: "consent" | "confirm";
+  grantId?: string;
   request: ConsentRequest;
   createdAt: number;
   defaultMode?: GrantMode;
@@ -146,7 +149,7 @@ export class Enforcement {
     return new Promise<boolean>((resolve) => {
       const id = `pc_${Math.random().toString(36).slice(2, 8)}`;
       const item: PendingConsent = {
-        id, request, createdAt: Date.now(), defaultMode: opts.defaultMode, defaultDelegable: opts.defaultDelegable,
+        id, kind: "consent", request, createdAt: Date.now(), defaultMode: opts.defaultMode, defaultDelegable: opts.defaultDelegable,
         answer: (a) => {
           this.pending.update((l) => l.filter((p) => p.id !== id));
           if (!a.approve) {
@@ -169,6 +172,40 @@ export class Enforcement {
       this.pending.update((l) => [...l, item]);
       this.flow.push({ source: "policy_engine", status: "awaiting", summary: `${request.principal.network} is asking ${request.destination.network} for ${request.fields.length} field(s); waiting for you`, from: request.principal, to: request.destination, operation: request.operation, purpose: request.purpose, fields: request.fields });
     });
+  }
+
+  /** Ask the user to confirm one exact disclosure that an existing grant already covers. */
+  confirm(request: ConsentRequest, grantId: string | null): Promise<boolean> {
+    return new Promise<boolean>((resolve) => {
+      const id = `pc_${Math.random().toString(36).slice(2, 8)}`;
+      const item: PendingConsent = {
+        id, kind: "confirm", request, grantId: grantId ?? undefined, createdAt: Date.now(),
+        answer: (a) => {
+          this.pending.update((l) => l.filter((p) => p.id !== id));
+          if (!a.approve) this.flow.push({ source: "user_action", status: "denied", summary: `You declined to send ${request.fields.length} field(s) to ${request.destination.network}. Nothing was sent.`, from: request.principal, to: request.destination, operation: request.operation, fields: request.fields });
+          resolve(a.approve);
+        },
+      };
+      this.pending.update((l) => [...l, item]);
+    });
+  }
+
+  /**
+   * The reference runtime's onActionConfirm hook (spec 3.1: show destination and arguments before a write). Called for our
+   * "irreversible" disclosure actions. Returns false to stop the action. Requests the policy engine will refuse are not shown:
+   * no write can occur, and the refusal is recorded when the action runs.
+   */
+  async confirmDisclosures(items: Array<{ action: string; arguments: { operation?: string; purpose?: string; fields?: string[] } }>): Promise<boolean> {
+    const dest: Record<string, NetworkIdentity> = { disclose_to_scheduling: this.nets.scheduling, disclose_to_insurance: this.nets.insurance, disclose_to_transport: this.nets.transport, disclose_to_transport_overreach: this.nets.transportOverreach };
+    for (const it of items) {
+      const d = dest[it.action.split("#").pop() ?? ""];
+      if (!d) return false; // unknown action: fail closed
+      const request: ConsentRequest = { requestId: `confirm_${Math.random().toString(36).slice(2, 8)}`, principal: this.nets.coordinator, destination: d, operation: String(it.arguments.operation ?? ""), purpose: String(it.arguments.purpose ?? ""), fields: [...(it.arguments.fields ?? [])], sessionId: this.sessionId.get() };
+      const ev = this.engine.evaluate(request);
+      if (ev.decision === "permit") { if (!(await this.confirm(request, ev.grantId))) return false; }
+      else if (ev.decision === "needs_consent") { if (!(await this.prompt(request))) return false; }
+    }
+    return true;
   }
 
   /** End the session: invalidate all grants and start a fresh session id. */

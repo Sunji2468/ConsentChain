@@ -1,0 +1,31 @@
+{
+ "ranAt": "2026-12-24T19:27:52.861Z",
+ "sensitiveValuesInFullHtmlByRoute": {
+  "/": [],
+  "/flow": [],
+  "/passport": [],
+  "/directory": [],
+  "/grants": [],
+  "/receipts": [],
+  "/lab": [],
+  "/benchmark": [],
+  "/developers": []
+ },
+ "sensitiveValuesInStorage": [],
+ "sensitiveValuesInConsole": [],
+ "sensitiveValuesInRequestsToOtherOrigins": [],
+ "consoleLinesScanned": 11,
+ "directActionCalls": {
+  "credentialRequest": {
+   "decision": "deny",
+   "disclosed": false,
+   "reason": "FIELD_CREDENTIAL_NEVER"
+  },
+  "wrongPurposeRequest": {
+   "decision": "deny",
+   "disclosed": false,
+   "reason": "GRANT_REVOKED"
+  }
+ },
+ "pageErrors": []
+}
