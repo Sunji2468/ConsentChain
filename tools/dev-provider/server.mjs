@@ -43,6 +43,13 @@ function plan(messages, tools) {
   const called = new Set(results.map((r) => r.name));
   const call = (name, args) => ({ tool: { name, args } });
 
+  // Interop fixture: a foreign front agent that calls partner networks by URL. It picks one partner from the visitor's words.
+  if (!names.includes("scheduling_liaison") && names.some((n) => ["consentchain_coordinator", "ghost_network", "not_published"].includes(n))) {
+    const pick = /ghost/.test(userText) ? "ghost_network" : /unpublished|not.published/.test(userText) ? "not_published" : "consentchain_coordinator";
+    if (names.includes(pick) && !called.has(pick)) return call(pick, { request: "Which grants are active right now?" });
+    return { say: `[scripted dev provider] partner result: ${results.map((r) => r.text.replace(/\s+/g, " ").slice(0, 300)).join(" | ") || "none"}` };
+  }
+
   // Coordinator: delegates to liaison agents in order.
   if (names.includes("scheduling_liaison")) {
     const wantsOver = /over-?ask|overreach|fixture/.test(userText);

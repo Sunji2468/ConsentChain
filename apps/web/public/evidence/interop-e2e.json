@@ -1,0 +1,73 @@
+{
+ "ranAt": "2026-12-24T19:03:36.072Z",
+ "foreignOrigin": "http://127.0.0.1:8110",
+ "ourOrigin": "http://localhost:5180",
+ "consentCardShownBeforeContact": true,
+ "consentCardText": "Contacting Consentchain Coordinator… | 🔗 Contact consentchain_coordinator on your behalf? | localhost:5180 · est. ~168 tokens",
+ "manifestFetchedAfterAllow": true,
+ "networkDefinitionFetched": true,
+ "noPeerOriginsContactedByForeignVisitor": true,
+ "unreachableOriginReported": true,
+ "unpublishedNetworkReported": true,
+ "declineStoppedContact": true,
+ "declineAcknowledged": true,
+ "providerMessagesScanned": 54,
+ "protectedValuesSeenByProvider": [],
+ "requestsWithAuthorizationOrCookieToPublicFiles": 0,
+ "chatExcerpts": {
+  "B": "🔗 Contact ghost_network on your behalf?\nlocalhost:5999 · est. ~168 tokens\n“Which grants are active right now?”\n✓ Allowed\n\n[scripted dev provider] partner result: Error from tool 'ghost_network': Failed to fetch",
+  "C": "🔗 Contact not_published on your behalf?\nlocalhost:5180 · est. ~168 tokens\n“Which grants are active right now?”\n✓ Allowed\n\n[scripted dev provider] partner result: Error from tool 'not_published': No published network named 'not_published' at localhost:5180; refusing to run a different network.",
+  "D": "🔗 Contact consentchain_coordinator on your behalf?\nlocalhost:5180 · est. ~168 tokens\n“Which grants are active right now?”\n✕ Declined\n\n[scripted dev provider] partner result: The user declined to contact localhost:5180. Proceed without it and note that to the user."
+ },
+ "requestTrace": [
+  {
+   "ms": 443,
+   "phase": "before-Allow",
+   "method": "GET",
+   "url": "http://localhost:5180/agent-manifest.json",
+   "hasAuth": false,
+   "hasCookie": false
+  },
+  {
+   "ms": 451,
+   "phase": "after-Allow",
+   "method": "GET",
+   "url": "http://localhost:5180/consentchain_coordinator.network.json",
+   "hasAuth": false,
+   "hasCookie": false
+  },
+  {
+   "ms": 452,
+   "phase": "after-Allow",
+   "method": "GET",
+   "url": "http://localhost:5180/links.json",
+   "hasAuth": false,
+   "hasCookie": false
+  },
+  {
+   "ms": 490,
+   "phase": "after-Allow",
+   "method": "GET",
+   "url": "http://localhost:5180/bridge/agent-manifest.json",
+   "hasAuth": false,
+   "hasCookie": false
+  },
+  {
+   "ms": 868,
+   "phase": "before-Allow",
+   "method": "GET",
+   "url": "http://localhost:5999/agent-manifest.json",
+   "hasAuth": false,
+   "hasCookie": false
+  },
+  {
+   "ms": 1302,
+   "phase": "before-Allow",
+   "method": "GET",
+   "url": "http://localhost:5180/agent-manifest.json",
+   "hasAuth": false,
+   "hasCookie": false
+  }
+ ],
+ "pageErrors": []
+}

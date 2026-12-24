@@ -1,0 +1,50 @@
+[
+ {
+  "ms": 353,
+  "phase": "before-Allow",
+  "method": "GET",
+  "url": "http://localhost:5180/agent-manifest.json",
+  "hasAuth": false,
+  "hasCookie": false
+ },
+ {
+  "ms": 364,
+  "phase": "after-Allow",
+  "method": "GET",
+  "url": "http://localhost:5180/consentchain_coordinator.network.json",
+  "hasAuth": false,
+  "hasCookie": false
+ },
+ {
+  "ms": 367,
+  "phase": "after-Allow",
+  "method": "GET",
+  "url": "http://localhost:5180/links.json",
+  "hasAuth": false,
+  "hasCookie": false
+ },
+ {
+  "ms": 399,
+  "phase": "after-Allow",
+  "method": "GET",
+  "url": "http://localhost:5180/bridge/agent-manifest.json",
+  "hasAuth": false,
+  "hasCookie": false
+ },
+ {
+  "ms": 780,
+  "phase": "before-Allow",
+  "method": "GET",
+  "url": "http://localhost:5999/agent-manifest.json",
+  "hasAuth": false,
+  "hasCookie": false
+ },
+ {
+  "ms": 1213,
+  "phase": "before-Allow",
+  "method": "GET",
+  "url": "http://localhost:5180/agent-manifest.json",
+  "hasAuth": false,
+  "hasCookie": false
+ }
+]

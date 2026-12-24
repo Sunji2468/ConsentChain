@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { HeroNetwork } from "../components/HeroNetwork";
 import { Logo } from "../components/Icons";
 import { ThemeButton } from "../components/Layout";
+import { RuntimeMount } from "../components/RuntimeMount";
 
 export function Landing() {
   return (
@@ -46,6 +47,9 @@ export function Landing() {
             <li><b>Allowed is not delivered</b><span className="muted">Receipts record the decision and the delivery outcome separately.</span></li>
           </ul>
           <p className="muted" style={{ marginTop: "1.25rem", fontSize: ".9rem" }}>Limits: it cannot recall data already delivered, purpose labels are not proof of recipient behavior, and it protects only requests that pass through its boundary. <Link to="/developers">Threat model and limitations</Link></p>
+        </section>
+        <section className="section2" id="assistant" aria-label="Agent network">
+          <RuntimeMount defer />
         </section>
       </main>
       <footer className="section2" style={{ fontSize: ".85rem", color: "var(--muted)" }}>

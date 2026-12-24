@@ -1,0 +1,18 @@
+# Netlify / Cloudflare Pages style headers. Public agent artifacts must be readable cross-origin (spec section 3.3).
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-store
+/links.json
+  Access-Control-Allow-Origin: *
+/*.network.json
+  Access-Control-Allow-Origin: *
+/*.hocon
+  Access-Control-Allow-Origin: *
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/.well-known/*
+  Access-Control-Allow-Origin: *
+/schemas/*
+  Access-Control-Allow-Origin: *
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

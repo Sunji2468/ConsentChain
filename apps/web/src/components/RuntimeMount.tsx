@@ -12,14 +12,14 @@ declare global { interface Window { __consentchainRuntime?: RuntimeHandle } }
  * Boots the unmodified Open Agentic Web reference runtime (public/runtime) in this page.
  * The runtime loads /agent-manifest.json, the resolved network JSON and /site-actions.js, then runs the agents here, in the browser.
  */
-export function RuntimeMount() {
+export function RuntimeMount({ defer = false }: { defer?: boolean }) {
   const [status, setStatus] = useState("Starting the agent runtime…");
   const started = useRef(false);
 
   useEffect(() => {
     if (started.current) return;
     started.current = true;
-    (async () => {
+    const start = () => (async () => {
       try {
         const base = new URL("/", location.origin).href;
         const mod = await import(/* @vite-ignore */ new URL("runtime/index.js", base).href);
@@ -40,7 +40,9 @@ export function RuntimeMount() {
         setStatus("The agent runtime could not start. The rest of the page still works.");
       }
     })();
-  }, []);
+    const w = window as unknown as { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => void };
+    if (defer) { if (w.requestIdleCallback) w.requestIdleCallback(start, { timeout: 1500 }); else setTimeout(start, 300); } else start();
+  }, [defer]);
 
   return (
     <section aria-labelledby="rt-h" className="paper" style={{ padding: "1rem" }}>

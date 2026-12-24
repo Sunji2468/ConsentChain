@@ -121,12 +121,14 @@ function Playground() {
   const inbox = [...rig.inboxes.entries()].flatMap(([k, ib]) => ib.store.get().map((d) => ({ to: k.split("/").pop()!, fields: Object.keys(d.fields) })));
   const reset = () => { rig.resetDemo(); lastGrant.current = null; setOut(null); setLast({}); };
 
+  // The playground accepts demo-network shorthand; generated code must show real NetworkIdentity objects.
+  const expand = (o: any): any => { if (!o || typeof o !== "object") return o; const out: any = Array.isArray(o) ? [] : {}; for (const [k, v] of Object.entries(o)) out[k] = ["principal", "destination", "delegatedBy", "delegate"].includes(k) && typeof v === "string" && nets[v] ? nets[v] : v; return out; };
   const snippet = `import { ConsentEngine, DisclosureBroker, ReceiptLog, idKey } from "consentchain-sdk";
 
 const engine = new ConsentEngine({ catalog /* your field definitions */ });
-const grant = engine.issueGrant({ ...${last.grant ? JSON.stringify(JSON.parse(last.grant), null, 2).replace(/\n/g, "\n  ") : "/* create a grant */"}, sessionId: "s1" });
+const grant = engine.issueGrant({ ...${last.grant ? JSON.stringify(expand(JSON.parse(last.grant)), null, 2).replace(/\n/g, "\n  ") : "/* create a grant */"}, sessionId: "s1" });
 const broker = new DisclosureBroker({ engine, vault, sinks, receipts: new ReceiptLog() });
-const result = await broker.request({ requestId: "r1", sessionId: "s1", ...${last.req ? JSON.stringify(last.req, null, 2).replace(/\n/g, "\n  ") : "/* your request */"} });
+const result = await broker.request({ requestId: "r1", sessionId: "s1", ...${last.req ? JSON.stringify(expand(last.req), null, 2).replace(/\n/g, "\n  ") : "/* your request */"} });
 // result.summary is safe to hand to a model. It never contains field values.`;
 
   return (
