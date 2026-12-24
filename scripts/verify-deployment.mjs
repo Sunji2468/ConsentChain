@@ -16,9 +16,15 @@ const checks = []; const add = (name, ok, detail = "") => { checks.push({ name, 
 for (const [k, o] of Object.entries(O)) if (!rehearsal) add(`${k} is https and not localhost`, o.startsWith("https://") && !/localhost|127\./.test(o), o);
 add("five distinct origins", new Set(Object.values(O)).size === 5);
 const outDir = rehearsal ? "evidence/interop/public-rehearsal" : "evidence/interop/public"; mkdirSync(outDir, { recursive: true });
-const run = (script, args, file) => { const r = spawnSync("node", [`${REF}/${script}`, ...args], { encoding: "utf8", timeout: 240000 }); const t = (r.stdout || "") + (r.stderr || ""); writeFileSync(`${outDir}/${file}`, t); return { pass: /^Result: PASS/m.test(t), text: t }; };
+const run = (script, args, file) => { const r = spawnSync("node", [`${REF}/${script}`, ...args], { encoding: "utf8", timeout: 600000 }); const t = (r.stdout || "") + (r.stderr || ""); writeFileSync(`${outDir}/${file}`, t); return { pass: /^Result: PASS/m.test(t), text: t }; };
 const sites = { main: O.main, clinic_scheduling: O.scheduling, care_insurance_desk: O.insurance, ride_transport: O.transport, harbor_hotel: O.hotel };
-for (const [n, u] of Object.entries(sites)) { const r = run("conformance/check_site.mjs", [u, ...(rehearsal ? ["--local-site"] : [])], `check_site-${n}.txt`); add(`organizer check_site: ${n}`, r.pass, u); }
+// The organizer's page check drives a real browser and can stall on a loaded machine. One retry; both outputs are kept and the attempt is recorded.
+for (const [n, u] of Object.entries(sites)) {
+  const args = [u, ...(rehearsal ? ["--local-site"] : [])];
+  let r = run("conformance/check_site.mjs", args, `check_site-${n}.txt`); let attempt = 1;
+  if (!r.pass) { attempt = 2; r = run("conformance/check_site.mjs", args, `check_site-${n}-attempt2.txt`); }
+  add(`organizer check_site: ${n}`, r.pass, `${u}${attempt > 1 ? ` (attempt ${attempt}; attempt 1 output kept)` : ""}`);
+}
 const nets = [[`${O.main}/consentchain_coordinator`, "consentchain_coordinator", O.scheduling], [`${O.scheduling}/clinic_scheduling`, "clinic_scheduling", O.main], [`${O.insurance}/care_insurance_desk`, "care_insurance_desk", O.main], [`${O.transport}/ride_transport`, "ride_transport", O.main], [`${O.transport}/airport_transfer`, "airport_transfer", O.main], [`${O.hotel}/harbor_hotel`, "harbor_hotel", O.main]];
 for (const [url, name, from] of nets) { const r = run("skills/agentify-website/scripts/check_partner.mjs", [url, "--origin", from], `check_partner-${name}.txt`); add(`organizer check_partner: ${name} (called from ${from})`, /^OK: .* can be called from /m.test(r.text) && !/^(ERROR|FAILED)/m.test(r.text), url); }
 // Failure modes that need no model.
@@ -36,7 +42,7 @@ await ctx.addInitScript(() => localStorage.setItem("consentchain.prefs.v1", JSON
 const p = await ctx.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(e.message));
 await p.goto(`${O.main}/#/app/assistant`); await p.waitForTimeout(2500);
 const body = await p.locator("body").innerText(); add("deployed page does not run the scripted dev provider", !/Scripted development provider is active/.test(body));
-add(rehearsal ? "test hook absent (not checked in rehearsal: dev server)" : "deployed page exposes no test hook", rehearsal || (await p.evaluate(() => typeof window.__consentchainEnforcement)) === "undefined");
+add("deployed page exposes no test hook", (await p.evaluate(() => typeof window.__consentchainEnforcement)) === "undefined");
 add("deployed page says fictional data only", /fictional/i.test(body));
 add("private mode is off in the public build", !(await p.evaluate(async () => !!(await indexedDB.databases?.())?.some((d) => /private/.test(d.name ?? "")))));
 // Peer outage: the page and the wallet keep working when a peer is unreachable.

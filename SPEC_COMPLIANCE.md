@@ -22,16 +22,14 @@ Status values: **Verified** means a test or organizer tool run recorded in `evid
 | Report outcomes accurately; unknown outcome not retried (3.1) | `DisclosureBroker` (timeout gives `unknown`, no retry) | Verified: SDK tests, ConsentLab scenario 10, ConsentBench H-delivery |
 | Redirect to another origin is a new destination (5) | Runtime for peers; our descriptor inspector refuses to follow redirects | Verified in code; no test for the inspector redirect path |
 | Bound execution limits (3.1) | Reference runtime limits (4 partner calls, 24 agent calls, 90 s per message) | Inherited, not independently tested here |
-| CORS on public artifacts (3.3, 3.4) | Vite plugin and `public/_headers` | Verified for the dev server (`check_site` M2, N2). Static host `_headers` file: not verified |
+| CORS on public artifacts (3.3, 3.4) | Vite plugin, `public/_headers`, generated `_headers` and `vercel.json` per deploy folder | Verified locally for the dev server and the static release build (`check_site` M2, N2). On a public static host: not verified |
 | HTTPS (3.3) | n/a locally | Not verified: organizer check S2 WARN on localhost |
 | Real model accepts the page's requests | `tests/e2e/real-model.e2e.mjs` | Not verified: skipped, no credentials |
 
-## About the three peer sites
-`clinic_scheduling`, `care_insurance_desk` and `ride_transport` (with the test fixture `ride_transport_overreach`) pass every organizer *file* criterion (no FAIL lines in `evidence/interop/check_site-*.txt`). The organizer's overall Stage 1 verdict cannot be settled for them:
-they are declarative peer networks with no page, no runtime and no grounded capability of their own, so criterion N10 and the page check do not apply. They are published so another site's runtime can load and run them. They are not standalone agentic websites and would not pass Stage 1 alone.
-
+## About the four peer sites
+`clinic_scheduling`, `care_insurance_desk`, `ride_transport` (also serving `airport_transfer` and the test fixture `ride_transport_overreach`) and `harbor_hotel` (with the test fixture `harbor_hotel_overreach`) are standalone agentic sites. Each has its own page, its own unmodified copy of the reference runtime, a registered read action shared through an action bridge, a manifest and resolved networks. All four pass the organizer's `check_site.mjs` Stage 1 including the page check, locally (`evidence/interop/check_site-peer-*-with-page-check.txt`). HTTPS (S2) is a warning because they ran on localhost.
 ## What ConsentChain adds (not required by the spec)
 Field grants bound to origin and network, expiry, use limits, constrained delegation, revocation with cascade, per-request receipts, per-disclosure confirmation. These are enforced by `consentchain-sdk` before a value is read.
 
 ## Known gaps
-No public deployment; no real-model run; baseline protections are those of the unmodified runtime and are not weakened anywhere in this repository. See LIMITATIONS.md and docs/SECURITY_AUDIT.md.
+No public deployment; no real-model run (the harness has run only against the scripted provider); no independent review; baseline protections are those of the unmodified runtime and are not weakened anywhere in this repository. See LIMITATIONS.md and docs/SECURITY_AUDIT.md.

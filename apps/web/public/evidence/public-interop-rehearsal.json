@@ -1,9 +1,9 @@
 {
  "status": "rehearsal_passed",
  "rehearsal": true,
- "ranAt": "2026-12-24T21:24:52.288Z",
+ "ranAt": "2026-12-24T23:29:30.771Z",
  "origins": {
-  "main": "http://localhost:5181",
+  "main": "http://127.0.0.1:5195",
   "scheduling": "http://localhost:8101",
   "insurance": "http://localhost:8102",
   "transport": "http://localhost:8103",
@@ -18,7 +18,7 @@
   {
    "name": "organizer check_site: main",
    "ok": true,
-   "detail": "http://localhost:5181"
+   "detail": "http://127.0.0.1:5195"
   },
   {
    "name": "organizer check_site: clinic_scheduling",
@@ -43,30 +43,30 @@
   {
    "name": "organizer check_partner: consentchain_coordinator (called from http://localhost:8101)",
    "ok": true,
-   "detail": "http://localhost:5181/consentchain_coordinator"
+   "detail": "http://127.0.0.1:5195/consentchain_coordinator"
   },
   {
-   "name": "organizer check_partner: clinic_scheduling (called from http://localhost:5181)",
+   "name": "organizer check_partner: clinic_scheduling (called from http://127.0.0.1:5195)",
    "ok": true,
    "detail": "http://localhost:8101/clinic_scheduling"
   },
   {
-   "name": "organizer check_partner: care_insurance_desk (called from http://localhost:5181)",
+   "name": "organizer check_partner: care_insurance_desk (called from http://127.0.0.1:5195)",
    "ok": true,
    "detail": "http://localhost:8102/care_insurance_desk"
   },
   {
-   "name": "organizer check_partner: ride_transport (called from http://localhost:5181)",
+   "name": "organizer check_partner: ride_transport (called from http://127.0.0.1:5195)",
    "ok": true,
    "detail": "http://localhost:8103/ride_transport"
   },
   {
-   "name": "organizer check_partner: airport_transfer (called from http://localhost:5181)",
+   "name": "organizer check_partner: airport_transfer (called from http://127.0.0.1:5195)",
    "ok": true,
    "detail": "http://localhost:8103/airport_transfer"
   },
   {
-   "name": "organizer check_partner: harbor_hotel (called from http://localhost:5181)",
+   "name": "organizer check_partner: harbor_hotel (called from http://127.0.0.1:5195)",
    "ok": true,
    "detail": "http://localhost:8104/harbor_hotel"
   },
@@ -126,7 +126,7 @@
    "detail": ""
   },
   {
-   "name": "test hook absent (not checked in rehearsal: dev server)",
+   "name": "deployed page exposes no test hook",
    "ok": true,
    "detail": ""
   },

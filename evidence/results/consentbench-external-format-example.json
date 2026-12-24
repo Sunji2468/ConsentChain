@@ -1,7 +1,7 @@
 {
  "author": "FORMAT EXAMPLE written by the project authors. It is NOT an independent case set.",
  "note": "Shows the file format for externally authored cases. Case ids must not reuse ids from bench/cases.json. Destinations available: scheduling, insurance, transport, overreach. Principals: coordinator, helper, transport_agent.",
- "generatedAt": "2026-12-24T21:30:22.050Z",
+ "generatedAt": "2026-12-24T21:39:53.924Z",
  "cases": 2,
  "passed": 2,
  "failed": [],

@@ -360,7 +360,7 @@ import { IndexedDbStateStore } from "consentchain-sdk/web-storage";
 export let enforcement = new Enforcement({ store: typeof indexedDB !== "undefined" ? new IndexedDbStateStore("consentchain-demo-v1") : undefined });
 export function setEnforcement(next: Enforcement) { enforcement = next; exposeForTests(); }
 /** Development servers only: lets end-to-end tests drive the same instance the page uses. Never present in production builds. */
-function exposeForTests() { if (env.DEV && typeof window !== "undefined") (window as unknown as { __consentchainEnforcement?: Enforcement }).__consentchainEnforcement = enforcement; }
+function exposeForTests() { if (import.meta.env.DEV && typeof window !== "undefined") (window as unknown as { __consentchainEnforcement?: Enforcement }).__consentchainEnforcement = enforcement; }
 exposeForTests();
 
 /** The runtime loads /site-actions.js, which asks for these definitions. Same-origin script access is inside the trust boundary (see THREAT_MODEL.md). */

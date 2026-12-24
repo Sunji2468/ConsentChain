@@ -1,5 +1,5 @@
 Partner network: http://localhost:8103/airport_transfer
-Caller origin: http://localhost:5181
+Caller origin: http://127.0.0.1:5195
 Read: http://localhost:8103/agent-manifest.json (200)
 Read: http://localhost:8103/airport_transfer.network.json (200)
 Read: http://localhost:8103/links.json (200)
@@ -22,4 +22,4 @@ Add to this site:
   link_labels in the .hocon: "http://localhost:8103/airport_transfer": "Fictional Ride Desk" (suggested; write your own)
   Tool name the model sees: airport_transfer
 
-OK: http://localhost:8103/airport_transfer can be called from http://localhost:5181.
+OK: http://localhost:8103/airport_transfer can be called from http://127.0.0.1:5195.

@@ -1,24 +1,41 @@
-# Demo guide (about 6 minutes)
+# Demo walkthrough (about 7 minutes)
 
-Setup: `node scripts/dev-peers.mjs`, then `PORT=5180 npm run dev -w @consentchain/web`, open http://localhost:5180. Everything is fictional.
+Everything shown is fictional. Nothing is booked, paid or reserved.
 
-1. **Landing.** Read the headline. In the hero, pick *Clinic scheduling* and *Display name*, press **1 Grant access**, **2 Agent requests it**: the peer shows Delivered. **3 Revoke**, **4 Request again**: Blocked, `GRANT_REVOKED`. Press **Ask for a field not granted**: Blocked. Every state comes from the real engine; the label says no AI model runs here.
-2. **Live flow → Start scenario.** Run steps 1 to 12. Step 1 opens the consent review: untick a field to narrow it, keep "This session" and delegation allowed. Watch the diagram: Requested, then Allowed, then Delivered are separate states. Step 3 is blocked before the vault is read. Step 4 shows the same-origin look-alike refused. Step 8 to 12 show delegation, a refused widening, and cascade revocation. Select a peer to open the inspector (lifecycle, fields asked/allowed/delivered, rule, grants, receipts).
-3. **Real agent network.** Open "Run the real agent network" and send *Arrange my check-up with scheduling, insurance and transport.* Allow each origin card, then approve each consent review. With the scripted provider the replies are scripted; the policy decisions are real. Send the request again to see per-disclosure confirmation dialogs. Ask for the over-asking fixture to see the credential request refused.
-4. **Grants.** Open the delegation tree. **Delegate…** and try an extra field or longer expiry: refused with an explanation. **Revoke + N derived**.
-5. **Receipts.** Expand one: Delivered vs Allowed-not-delivered vs Blocked; delegation receipts; export JSON.
-6. **ConsentLab → Run all scenarios.** Ten scenarios, each with setup, expected result (written before the run), actual decision, delivery and receipt. Scenario 10 shows an unknown delivery that is not retried.
-7. **ConsentBench.** Recorded results, baseline comparison, mutation checks, limits.
-8. **Developers.** Create a grant, evaluate, authorize, delegate, revoke; copy the generated code.
+## Setup
+```bash
+node scripts/dev-peers.mjs                       # four peer sites on 8101-8104 and the scripted provider on 8790
+cd apps/web && PORT=5180 npx vite                # open http://localhost:5180
+```
+The scripted provider is a fixed script, not a language model. The page says so whenever it is active. To use your own model, see docs/REAL_MODEL.md.
 
-Honest framing for judges: peers are fictional and declarative, the dev provider is a script, nothing was run on a public host, and no real model was tested.
+## 1. What the user sees (consumer workspace, `/app`), about 3 minutes
+1. **Onboarding.** Three short steps. The third says plainly what ConsentChain cannot protect: anything already delivered, how an agent uses data, agents outside ConsentChain, a compromised device.
+2. **Privacy wallet.** A fictional profile. Agents see field names, never values.
+3. **Assistant → Arrange my check-up.** Allow each origin card from the runtime. Three requests appear in turn, one per destination (clinic scheduling, insurance, ride desk). Each card shows who is asking, where the data goes, why, and for how long. Untick a field to see the request refused as a whole: a grant must cover every field asked for.
+4. **Assistant → Plan my trip.** The hotel and the airport transfer desk ask separately. Each gets only its own fields.
+5. **Assistant → Try an over-asking agent.** A test fixture asks for a credential. It gets nothing. The card never offers credentials.
+6. **Connected agents, Information activity, Permissions.** What each agent has received, in plain language. Revoke a permission. The next request is refused.
 
-## Consumer workspace
+## 2. How it works (developer workspace), about 3 minutes
+1. **Live flow → Start scenario, steps 1 to 12.** Requested, Allowed and Delivered are separate states. Step 3 is blocked before the vault is read. Step 4: a look-alike network on the same origin is refused. Steps 8 to 12: delegation to a helper, a refused widening, and revocation that removes the helper's access too.
+2. **Grants.** The delegation tree. **Delegate…** with an extra field or a longer expiry is refused with a reason.
+3. **Receipts.** Delivered, allowed but not delivered, and blocked are recorded separately. Receipts hold field names only.
+4. **ConsentLab → Run all scenarios.** Ten scenarios with expectations written before the run. Scenario 10 shows a delivery whose outcome is unknown, which is never retried.
+5. **ConsentBench.** 160 cases, the baseline comparison with its different denominators (docs/INDEPENDENT_REVIEW.md), and mutation checks.
 
-Open `/app`. After onboarding, use **Assistant** to start a task, answer the request in **Requests** (untick fields to approve part of it), then review **Agents**, **Permissions** and **Activity**. Evidence: `tests/e2e/consumer.e2e.mjs`.
+## 3. Interoperability, about 1 minute
+Each peer is its own agentic site with its own page, runtime copy, manifest, network and read action. The organizer's `check_site.mjs` passes for the main site and all four peers (Stage 1, local). Show `evidence/interop/`.
 
-## Travel scenario (fictional)
+## What to say plainly
+- The policy decisions are real code. In this demo the agent replies come from a script.
+- Real-model behavior is unverified until `tests/e2e/real-model.e2e.mjs` runs with a key.
+- Public HTTPS interoperability is unverified until the sites are deployed and `scripts/verify-deployment.mjs` passes.
+- No independent review or manual screen-reader testing has been done yet.
+- Private (encrypted) mode is compiled out of public builds. Encryption does not protect against malicious script in the same page.
 
-In the assistant choose **Plan my trip**. Two destinations ask separately: the Harbor hotel desk (display name, dates, travelers, room preference) and the Airport transfer desk (pickup area, dates, travelers). Each is its own permission. Say "Ask the over-asking hotel fixture to hold a room for my trip." to see a destination that asks for a payment reference and a credential get nothing. No booking, payment or reservation is made: peers only state what they need.
+## Evidence
+`tests/e2e/consumer.e2e.mjs`, `travel.e2e.mjs`, `delegation.e2e.mjs`, `runtime.e2e.mjs`, `browsers.e2e.mjs`, and the files in `evidence/results/`. Screenshots of the consumer pages, light and dark at 1440 and 390 px: `evidence/screenshots/consumer/`.
 
-`tests/e2e/travel.e2e.mjs` checks, on the real engine and runtime: each destination receives only its own fields, the model provider never sees a vault value, the prohibited request is refused, a trip helper can hold only a subset of one grant for one destination, and expiry, revocation and session end stop both the agent and its helper. It uses the scripted development provider, which is deterministic and is not a language model.
+## Licensing and attribution
+Original code is Apache-2.0. Third-party notices, including the vendored organizer runtime and the OFL fonts, are in `THIRD_PARTY_NOTICES.md`.

@@ -1,6 +1,6 @@
 {
  "status": "passed",
- "ranAt": "2026-12-24T21:28:54.973Z",
+ "ranAt": "2026-12-24T21:40:15.868Z",
  "node": "v22.24.0",
  "sdkVersion": "0.1.0",
  "published": false,
@@ -28,7 +28,7 @@
   {
    "name": "A. clean project installs the tarball",
    "ok": true,
-   "detail": "\nadded 2 packages in 396ms\n"
+   "detail": "\nadded 2 packages in 736ms\n"
   },
   {
    "name": "A. README-style quickstart runs in Node ESM",
@@ -48,7 +48,7 @@
   {
    "name": "C. Vite bundles the root and web-storage subpath",
    "ok": true,
-   "detail": "vite v5.4.21 building for production...\ntransforming...\n✓ 107 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.08 kB │ gzip:  0.09 kB\ndist/assets/index-DP1E55TZ.js  105.32 kB │ gzip: 31.47 kB\n✓ built in 446ms\n"
+   "detail": "vite v5.4.21 building for production...\ntransforming...\n✓ 107 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.08 kB │ gzip:  0.09 kB\ndist/assets/index-DP1E55TZ.js  105.32 kB │ gzip: 31.47 kB\n✓ built in 448ms\n"
   },
   {
    "name": "D. CommonJS require() behavior recorded (package is ESM only)",
@@ -58,7 +58,7 @@
   {
    "name": "E. publint",
    "ok": true,
-   "detail": "Running publint v0.3.25 for /var/folders/6m/cfzq9lpx6wq9p856txs8jb940000gn/T/cc-validate-RjY33G/consentchain-sdk-0.1.0.tgz...\nUnpacking tarball...\nLinting...\nAll good!"
+   "detail": "Running publint v0.3.25 for /var/folders/6m/cfzq9lpx6wq9p856txs8jb940000gn/T/cc-validate-BtCgMk/consentchain-sdk-0.1.0.tgz...\nUnpacking tarball...\nLinting...\nAll good!"
   },
   {
    "name": "E. are-the-types-wrong (esm-only profile)",

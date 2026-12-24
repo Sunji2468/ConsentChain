@@ -37,6 +37,7 @@ for (const f of walk(OUT)) { if (/\/(evidence|runtime)\//.test(f) || !/\.(json|h
   if (/:\/\/(localhost|127\.0\.0\.1)/.test(t) && !/index\.html$/.test(f)) bad.push(`${f}: localhost URL`); }
 const bundle = walk(`${OUT}/main/assets`).filter((f) => f.endsWith(".js")).map((f) => readFileSync(f, "utf8")).join("\n");
 for (const k of need.filter((x) => x !== "SITE_URL")) if (!bundle.includes(origins[k])) bad.push(`bundle lacks ${k} origin ${origins[k]}`);
+for (const s of ["consentchain-scripted-dev", "dev-local-not-a-secret", "__consentchainEnforcement"]) if (bundle.includes(s)) bad.push(`bundle contains development-only code: ${s}`);
 const m = JSON.parse(readFileSync(`${OUT}/main/agent-manifest.json`, "utf8"));
 for (const o of m.allowed_peers) if (!Object.values(origins).includes(o)) bad.push(`allowed_peers contains ${o}`);
 if (bad.length) { console.error("Deploy output check FAILED:\n" + bad.join("\n")); process.exit(1); }

@@ -3,7 +3,8 @@ import { enforcement } from "../core/enforcement";
 
 const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
 /** Set VITE_DEV_PROVIDER to a scripted OpenAI-compatible endpoint (tools/dev-provider) for key-free local runs. Never set in a hosted build. */
-export const DEV_PROVIDER = env.VITE_DEV_PROVIDER || "";
+// Production builds compile this out entirely (import.meta.env.DEV is statically false), so no hosted bundle can carry it.
+export const DEV_PROVIDER = import.meta.env.DEV ? env.VITE_DEV_PROVIDER || "" : "";
 
 export interface RuntimeHandle { engine: any }
 declare global { interface Window { __consentchainRuntime?: RuntimeHandle } }
