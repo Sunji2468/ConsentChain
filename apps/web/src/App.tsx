@@ -1,15 +1,16 @@
+import { lazy } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { Landing } from "./pages/Landing";
-import { Flow } from "./pages/Flow";
+const Flow = lazy(() => import("./pages/Flow").then((m) => ({ default: m.Flow })));
 import { Passport } from "./pages/Passport";
-import { Directory } from "./pages/Directory";
+const Directory = lazy(() => import("./pages/Directory").then((m) => ({ default: m.Directory })));
 import { Grants } from "./pages/Grants";
 import { Receipts } from "./pages/Receipts";
 import { Stub } from "./pages/Stub";
-import { Lab } from "./pages/Lab";
-import { Bench } from "./pages/Bench";
-import { Developers } from "./pages/Developers";
+const Lab = lazy(() => import("./pages/Lab").then((m) => ({ default: m.Lab })));
+const Bench = lazy(() => import("./pages/Bench").then((m) => ({ default: m.Bench })));
+const Developers = lazy(() => import("./pages/Developers").then((m) => ({ default: m.Developers })));
 import { ConsentHost } from "./components/ConsentSheet";
 
 export function App() {

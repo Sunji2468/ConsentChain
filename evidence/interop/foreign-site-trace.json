@@ -1,6 +1,6 @@
 [
  {
-  "ms": 377,
+  "ms": 891,
   "phase": "before-Allow",
   "method": "GET",
   "url": "http://localhost:5180/agent-manifest.json",
@@ -8,7 +8,7 @@
   "hasCookie": false
  },
  {
-  "ms": 389,
+  "ms": 897,
   "phase": "after-Allow",
   "method": "GET",
   "url": "http://localhost:5180/consentchain_coordinator.network.json",
@@ -16,7 +16,7 @@
   "hasCookie": false
  },
  {
-  "ms": 391,
+  "ms": 898,
   "phase": "after-Allow",
   "method": "GET",
   "url": "http://localhost:5180/links.json",
@@ -24,7 +24,7 @@
   "hasCookie": false
  },
  {
-  "ms": 418,
+  "ms": 1082,
   "phase": "after-Allow",
   "method": "GET",
   "url": "http://localhost:5180/bridge/agent-manifest.json",
@@ -32,7 +32,7 @@
   "hasCookie": false
  },
  {
-  "ms": 809,
+  "ms": 1616,
   "phase": "before-Allow",
   "method": "GET",
   "url": "http://localhost:5999/agent-manifest.json",
@@ -40,7 +40,7 @@
   "hasCookie": false
  },
  {
-  "ms": 1260,
+  "ms": 2033,
   "phase": "before-Allow",
   "method": "GET",
   "url": "http://localhost:5180/agent-manifest.json",

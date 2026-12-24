@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { NavLink, Outlet, Link } from "react-router-dom";
 import { IconCode, IconDirectory, IconKey, IconLab, IconMoon, IconPassport, IconReceipt, IconRoute, IconSun, IconMore, Logo } from "./Icons";
 import { ConsentHost } from "./ConsentSheet";
@@ -59,7 +59,7 @@ export function Layout() {
             <Link to="/" className="brand"><Logo size={26} />ConsentChain</Link>
             <div className="row"><span className="fiction-tag">Fictional</span><ThemeButton /></div>
           </header>
-          <main id="main" className="main" tabIndex={-1}><Outlet /></main>
+          <main id="main" className="main" tabIndex={-1}><Suspense fallback={<p role="status">Loading…</p>}><Outlet /></Suspense></main>
         </div>
       </div>
       <nav className="bottomnav" aria-label="Primary mobile">
