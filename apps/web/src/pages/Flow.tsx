@@ -60,7 +60,7 @@ export function Flow() {
   };
   const reset = () => { enforcement.resetDemo(); setDone(new Set()); setSelection(null); setFocus(0); setCursor(null); setFocusKey(null); };
   const startReplay = () => { if (live.length) { setPaused(false); setCursor(0); } };
-  const pickEvent = (e: FlowEvent) => { if (e.to) setSelection({ kind: "dest", key: idKey(e.to) }); };
+  const pickEvent = (e: FlowEvent) => { if (e.kind) setSelection({ kind: "node", id: "helper" }); else if (e.to) setSelection({ kind: "dest", key: idKey(e.to) }); };
 
   return (
     <>

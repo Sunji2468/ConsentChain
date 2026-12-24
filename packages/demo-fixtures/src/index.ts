@@ -17,6 +17,8 @@ export interface DemoNetworks {
   transport: NetworkIdentity;
   /** A second network on the transport origin. Same origin, different identity. */
   transportOverreach: NetworkIdentity;
+  /** A delegate of the coordinator for scheduling. Hosted on the main origin; not a published peer. */
+  helper: NetworkIdentity;
 }
 
 export function demoNetworks(origins: { main: string; scheduling: string; insurance: string; transport: string } = DEFAULT_ORIGINS): DemoNetworks {
@@ -26,6 +28,7 @@ export function demoNetworks(origins: { main: string; scheduling: string; insura
     insurance: { origin: origins.insurance, network: "care_insurance_desk" },
     transport: { origin: origins.transport, network: "ride_transport" },
     transportOverreach: { origin: origins.transport, network: "ride_transport_overreach" },
+    helper: { origin: origins.main, network: "scheduling_helper" },
   };
 }
 

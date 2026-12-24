@@ -26,6 +26,8 @@ export interface FlowEvent {
   grantId?: string | null;
   receiptId?: string;
   execution?: string;
+  /** delegation: a grant was passed on. delegation_refused: the SDK refused to create a child grant. */
+  kind?: "delegation" | "delegation_refused";
   /** True only when fields actually reached the recipient inbox. */
   crossedBoundary?: boolean;
 }

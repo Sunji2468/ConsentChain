@@ -5,9 +5,9 @@ import { Stamp } from "../components/Stamp";
 import { fieldLabel } from "../lib/fields";
 import type { ConsentReceipt } from "consentchain-sdk";
 
-type F = "all" | "delivered" | "blocked" | "not_delivered";
-const FILTERS: Array<[F, string]> = [["all", "All"], ["delivered", "Delivered"], ["not_delivered", "Allowed, not delivered"], ["blocked", "Blocked"]];
-const kind = (r: ConsentReceipt): F => (r.disclosed ? "delivered" : r.decision === "permit" ? "not_delivered" : "blocked");
+type F = "all" | "delivered" | "blocked" | "not_delivered" | "delegation";
+const FILTERS: Array<[F, string]> = [["all", "All"], ["delivered", "Delivered"], ["not_delivered", "Allowed, not delivered"], ["blocked", "Blocked"], ["delegation", "Delegations"]];
+const kind = (r: ConsentReceipt): F => (r.kind === "delegation" ? "delegation" : r.disclosed ? "delivered" : r.decision === "permit" ? "not_delivered" : "blocked");
 const who = (n: string) => n.split("/").pop()!;
 
 export function Receipts() {
@@ -51,12 +51,12 @@ export function Receipts() {
                 <summary>
                   <time className="r-time" dateTime={new Date(r.timestamp).toISOString()}>{new Date(r.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}</time>
                   <span className="r-main">
-                    <strong>{who(r.requestingNetwork)} → {r.destinationNetwork}</strong>
+                    <strong>{r.kind === "delegation" ? `Delegation of ${r.destinationNetwork} access` : `${who(r.requestingNetwork)} → ${r.destinationNetwork}`}</strong>
                     <span className="muted">{r.requestedFields.map(fieldLabel).join(", ")}</span>
                   </span>
                   <span className="r-stamps">
-                    <Stamp status={r.decision === "permit" ? "approved" : r.decision === "needs_consent" ? "awaiting" : "denied"} />
-                    {r.decision === "permit" && (r.disclosed ? <Stamp status="delivered" /> : <span className="tag">{r.execution.status === "unknown" ? "Delivery unknown" : "Not delivered"}</span>)}
+                    <Stamp status={r.decision === "permit" ? "approved" : r.decision === "needs_consent" ? "awaiting" : "denied"} label={r.kind === "delegation" ? (r.decision === "permit" ? "Delegated" : "Refused") : undefined} />
+                    {r.kind !== "delegation" && r.decision === "permit" && (r.disclosed ? <Stamp status="delivered" /> : <span className="tag">{r.execution.status === "unknown" ? "Delivery unknown" : "Not delivered"}</span>)}
                   </span>
                 </summary>
                 <div className="r-body">

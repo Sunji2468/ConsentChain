@@ -15,7 +15,7 @@ interface EdgeData extends Record<string, unknown> {
   dim: boolean;
   traceId?: string;
   onPick: () => void;
-  lane: "request" | "decision" | "release";
+  lane: "request" | "decision" | "release" | "delegation";
 }
 
 const EdgeChip = memo(function EdgeChip({ x, y, d }: { x: number; y: number; d: EdgeData }) {
@@ -31,7 +31,7 @@ const EdgeChip = memo(function EdgeChip({ x, y, d }: { x: number; y: number; d: 
 
 const LaneEdge = memo(function LaneEdge(p: EdgeProps<Edge<EdgeData>>) {
   const d = p.data!;
-  const bezier = d.lane === "decision" || d.lane === "release";
+  const bezier = d.lane !== "request";
   const [path, lx, ly] = bezier
     ? getBezierPath({ sourceX: p.sourceX, sourceY: p.sourceY, targetX: p.targetX, targetY: p.targetY, sourcePosition: p.sourcePosition, targetPosition: p.targetPosition, curvature: 0.35 })
     : getStraightPath({ sourceX: p.sourceX, sourceY: p.sourceY, targetX: p.targetX, targetY: p.targetY });
@@ -42,7 +42,7 @@ const LaneEdge = memo(function LaneEdge(p: EdgeProps<Edge<EdgeData>>) {
   const cy = p.sourceY + (p.targetY - p.sourceY) * (d.lane === "request" ? t : ease);
   void lx; void ly;
   const blocked = d.status === "denied";
-  const cls = `e e-${d.status}`;
+  const cls = `e e-${d.lane === "delegation" ? "delegated" : d.status}`;
   return (
     <>
       <BaseEdge id={p.id} path={path} className={cls} style={{ opacity: d.dim ? 0.18 : 1 }} interactionWidth={22} />
@@ -86,7 +86,7 @@ export function FlowCanvas({ events, selection, focusKey, paused, animateId, onS
     const nodes: Node<NodeData>[] = [
       { id: "coord", type: "flow", position: { x: 0, y: 190 }, draggable: false, data: { kind: "coordinator", id: "coord", title: "Coordinator", selected: sel("coord"), dim: !!focusKey, onPick: pickNode } },
       { id: "gate", type: "flow", position: { x: 370, y: 0 }, draggable: false, data: { kind: "gate", id: "gate", title: "Boundary", selected: sel("gate"), dim: false, gate: totals, onPick: pickNode } },
-      { id: "passport", type: "flow", position: { x: 0, y: 470 }, draggable: false, data: { kind: "passport", id: "passport", title: "Passport", fieldCount: Object.keys(enforcement.vault.store.get()).length, selected: sel("passport"), dim: !!focusKey, onPick: pickNode } },
+      { id: "passport", type: "flow", position: { x: 0, y: 520 }, draggable: false, data: { kind: "passport", id: "passport", title: "Passport", fieldCount: Object.keys(enforcement.vault.store.get()).length, selected: sel("passport"), dim: !!focusKey, onPick: pickNode } },
       ...states.map(({ d, st }): Node<NodeData> => ({
         id: d.id, type: "flow", position: { x: 760, y: d.y }, draggable: false,
         data: {
@@ -98,6 +98,13 @@ export function FlowCanvas({ events, selection, focusKey, paused, animateId, onS
       })),
     ];
 
+    const deleg = events.filter((e) => e.kind === "delegation");
+    const refused = events.filter((e) => e.kind === "delegation_refused");
+    const helperReqs = events.filter((e) => e.from?.network === n.helper.network && e.requestId);
+    const showHelper = deleg.length > 0 || refused.length > 0 || helperReqs.length > 0;
+    const helperGrants = enforcement.engine.listGrants().filter((g) => idKey(g.principal) === idKey(n.helper));
+    if (showHelper) nodes.push({ id: "helper", type: "flow", position: { x: 0, y: 360 }, draggable: false, data: { kind: "delegate", id: "helper", title: "Scheduling helper", sub: helperGrants.length ? `${helperGrants.length} delegated grant(s). Only what its parent passed down.` : "No delegated grant", selected: sel("helper"), dim: !!focusKey, onPick: pickNode } });
+    const helperLast = helperReqs.at(-1);
     const traceFor = (key: string, statuses: EventStatus[]) => (lastEvent && lastEvent.to && idKey(lastEvent.to) === key && statuses.includes(lastEvent.status) ? lastEvent.id : undefined);
     const edges: Edge<EdgeData>[] = [
       {
@@ -108,6 +115,10 @@ export function FlowCanvas({ events, selection, focusKey, paused, animateId, onS
         id: "e-release", source: "passport", target: "gate", targetHandle: "p", type: "lane", focusable: false,
         data: { lane: "release", status: totals.delivered ? "delivered" : "none", label: totals.delivered ? `Released ×${totals.delivered}` : undefined, dim: !!focusKey, onPick: () => onSelect({ kind: "node", id: "passport" }), traceId: lastEvent && lastEvent.status === "delivered" ? lastEvent.id : undefined },
       },
+      ...(showHelper ? [
+        { id: "e-deleg", source: "coord", sourceHandle: "d", target: "helper", type: "lane", focusable: false, data: { lane: "delegation", status: refused.length && !deleg.length ? "denied" : "approved", label: deleg.length ? `Delegated ×${deleg.length}${refused.length ? ` · ${refused.length} refused` : ""}` : `${refused.length} refused`, dim: !!focusKey, onPick: () => onSelect({ kind: "node", id: "helper" }), traceId: events.at(-1)?.kind === "delegation" ? events.at(-1)!.id : undefined } } as Edge<EdgeData>,
+        ...(helperReqs.length ? [{ id: "e-helper-gate", source: "helper", target: "gate", targetHandle: "d", type: "lane", focusable: false, data: { lane: "request", status: helperLast!.status, label: `Helper: ${STATE_WORD[helperLast!.status]}`, dim: !!focusKey, onPick: () => onSelect({ kind: "node", id: "helper" }), traceId: events.at(-1)?.id === helperLast!.id && ["requested", "approved", "delivered"].includes(helperLast!.status) ? helperLast!.id : undefined } } as Edge<EdgeData>] : []),
+      ] : []),
       ...states.map(({ d, st }): Edge<EdgeData> => ({
         id: `e-${d.id}`, source: "gate", target: d.id, type: "lane", focusable: false,
         data: {

@@ -138,3 +138,26 @@ describe("revocation cascades to descendants for subsequent requests", () => {
     expect(engine.evaluate(req({ principal: helper })).decision).toBe("deny");
   });
 });
+
+describe("delegation events and receipts", () => {
+  it("emits delegation_refused with reasons and records a delegation receipt that never claims disclosure", async () => {
+    const { ReceiptLog } = await import("../src/index.js");
+    const { engine, parent: p } = parent();
+    const events: string[] = [];
+    engine.subscribe((e) => events.push(e.type));
+    const bad = engine.delegate(p.id, { ...asHolder, fields: ["identity.name", "insurance.policy_ref"] });
+    expect(events).toContain("delegation_refused");
+    const log = new ReceiptLog();
+    const rr = log.appendDelegation({ parentGrantId: p.id, delegatedBy: coordinator, delegate: helper, destination: scheduling, sessionId: SESSION, purpose: "book", requestedFields: ["identity.name", "insurance.policy_ref"], result: bad.ok ? { ok: true, grant: bad.value } : { ok: false, reasons: bad.reasons } });
+    expect(rr.kind).toBe("delegation");
+    expect(rr.decision).toBe("deny");
+    expect(rr.disclosed).toBe(false);
+    expect(rr.policyReason.code).toBe("DELEGATION_ESCALATION_FIELDS");
+    const ok = engine.delegate(p.id, { ...asHolder, fields: ["identity.name"] });
+    if (!ok.ok) throw new Error("expected ok");
+    const r2 = log.appendDelegation({ parentGrantId: p.id, delegatedBy: coordinator, delegate: helper, destination: scheduling, sessionId: SESSION, purpose: "book", requestedFields: ["identity.name"], result: { ok: true, grant: ok.value } });
+    expect(r2.decision).toBe("permit");
+    expect(r2.grantChain).toEqual([p.id, ok.value.id]);
+    expect(log.verifyLocalChain().ok).toBe(true);
+  });
+});

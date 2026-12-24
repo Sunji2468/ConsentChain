@@ -20,6 +20,7 @@ export function ConsentReview({ item, queued }: { item: PendingConsent; queued: 
   const [picked, setPicked] = useState<Set<string>>(() => new Set(req.fields.filter((f) => label(f)?.sensitivity !== "credential" && label(f))));
   const [mode, setMode] = useState<GrantMode>(item.defaultMode ?? "one_time");
   const [minutes, setMinutes] = useState(15);
+  const [delegable, setDelegable] = useState(item.defaultDelegable ?? false);
 
   useEffect(() => {
     const d = ref.current;
@@ -28,7 +29,7 @@ export function ConsentReview({ item, queued }: { item: PendingConsent; queued: 
   }, []);
 
   const toggle = (f: string) => setPicked((s) => { const n = new Set(s); if (n.has(f)) n.delete(f); else n.add(f); return n; });
-  const approve = () => item.answer({ approve: true, fields: [...picked], mode, minutes });
+  const approve = () => item.answer({ approve: true, fields: [...picked], mode, minutes, delegable });
   const reject = () => item.answer({ approve: false });
   const unknown = req.fields.filter((f) => !label(f));
   const duration = mode === "one_time" ? "One time: the grant is used up by a single request." : mode === "session" ? "This session: ends when you end the session or reload the demo." : `For ${minutes} minutes from approval.`;
@@ -43,7 +44,7 @@ export function ConsentReview({ item, queued }: { item: PendingConsent; queued: 
           <dt>Destination</dt><dd><code>{req.destination.network}</code> at <code>{req.destination.origin}</code></dd>
           <dt>Operation</dt><dd><code>{req.operation}</code></dd>
           <dt>Purpose label</dt><dd>{req.purpose}</dd>
-          <dt>Delegation</dt><dd>None. This grant cannot be passed on to another agent.</dd>
+          <dt>Delegation</dt><dd>{delegable ? "Allowed, up to 2 hops. A helper can only receive less than this, never more." : "None. This grant cannot be passed on to another agent."}</dd>
         </dl>
         <fieldset style={{ border: 0, padding: 0, margin: "0 0 1rem" }}>
           <legend style={{ fontWeight: 700, marginBottom: ".4rem" }}>Fields requested. Untick any you do not want to share.</legend>
@@ -81,6 +82,7 @@ export function ConsentReview({ item, queued }: { item: PendingConsent; queued: 
           </div>
           <p style={{ color: "var(--muted)", fontSize: ".88rem", margin: ".6rem 0 0" }}>{duration}</p>
         </fieldset>
+        <label className="deleg-opt"><input type="checkbox" checked={delegable} onChange={(e) => setDelegable(e.target.checked)} /> <span>Let this agent delegate part of it to a helper agent</span></label>
         <hr className="perf" />
         <p style={{ fontSize: ".85rem", color: "var(--muted)", margin: 0 }}>
           Approving releases only the ticked fields, only to this destination network, only for this operation and purpose. If this agent asks for anything else later, you will be asked again. Once delivered, ConsentChain cannot make the recipient forget a value.

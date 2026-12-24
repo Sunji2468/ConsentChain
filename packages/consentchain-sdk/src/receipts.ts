@@ -1,4 +1,4 @@
-import type { ConsentRequest } from "./schemas.js";
+import type { ConsentRequest, NetworkIdentity } from "./schemas.js";
 import { REASONS, type ReasonCode } from "./reasons.js";
 import { idKey, type Evaluation } from "./engine.js";
 import { canonicalJson, sha256Hex } from "./sha256.js";
@@ -11,6 +11,8 @@ export type ExecutionStatus = "not_attempted" | "delivered" | "failed" | "unknow
 
 export interface ConsentReceipt {
   version: 1;
+  /** "disclosure" for requests for field values; "delegation" for a grant passed to another network (no data moves). */
+  kind?: "disclosure" | "delegation";
   id: string;
   timestamp: number;
   requestId: string;
@@ -91,6 +93,34 @@ export class ReceiptLog {
       execution: input.execution ? { ...input.execution } : { status: "not_attempted" as const },
       disclosed: status === "delivered",
       prevDigest: prev,
+    };
+    const receipt: ConsentReceipt = { ...body, digest: sha256Hex(canonicalJson(body)) };
+    this.items.push(receipt);
+    return receipt;
+  }
+
+  /**
+   * Record a delegation attempt. No field value moves in a delegation, so execution is always "not_attempted"
+   * and `disclosed` is always false. A refused delegation is recorded with its reason codes.
+   */
+  appendDelegation(i: { parentGrantId: string; delegatedBy: NetworkIdentity; delegate: NetworkIdentity; destination: NetworkIdentity; sessionId: string; purpose: string; requestedFields: string[]; result: { ok: true; grant: { id: string; fields: string[] } } | { ok: false; reasons: ReasonCode[] }; timestamp?: number }): ConsentReceipt {
+    const ok = i.result.ok;
+    const reasons: ReasonCode[] = i.result.ok ? [] : i.result.reasons;
+    const code: ReasonCode | "PERMITTED" = ok ? "PERMITTED" : reasons[0] ?? "MALFORMED_REQUEST";
+    const prev = this.items.at(-1)?.digest ?? null;
+    const n = ++this.counter;
+    const body = {
+      version: 1 as const, kind: "delegation" as const,
+      id: `rcpt_${n.toString().padStart(4, "0")}_${sha256Hex(`deleg|${i.parentGrantId}|${n}`).slice(0, 8)}`,
+      timestamp: i.timestamp ?? this.now(), requestId: `delegate:${i.parentGrantId}`, sessionId: i.sessionId,
+      requestingNetwork: idKey(i.delegatedBy), destinationOrigin: i.destination.origin, destinationNetwork: i.destination.network,
+      operation: "delegate_grant", purpose: i.purpose,
+      requestedFields: [...new Set(i.requestedFields)].sort(), approvedFields: i.result.ok ? [...i.result.grant.fields].sort() : [],
+      decision: (ok ? "permit" : "deny") as Evaluation["decision"],
+      policyReason: { code, text: ok ? `Delegated to ${i.delegate.network}. The new grant cannot exceed its parent.` : REASONS[code as ReasonCode] },
+      reasons, grantRef: i.result.ok ? i.result.grant.id : i.parentGrantId, grantChain: i.result.ok ? [i.parentGrantId, i.result.grant.id] : [i.parentGrantId],
+      evaluation: { completed: true as const }, execution: { status: "not_attempted" as const, detail: "Delegation moves no field values." },
+      disclosed: false, prevDigest: prev,
     };
     const receipt: ConsentReceipt = { ...body, digest: sha256Hex(canonicalJson(body)) };
     this.items.push(receipt);

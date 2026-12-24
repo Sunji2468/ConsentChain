@@ -4,7 +4,7 @@ import { STATE_WORD, type DestState } from "../../core/flowState";
 import { Stamp } from "../Stamp";
 
 export interface NodeData extends Record<string, unknown> {
-  kind: "passport" | "coordinator" | "gate" | "peer";
+  kind: "passport" | "coordinator" | "gate" | "peer" | "delegate";
   id: string;
   title: string;
   sub?: string;
@@ -35,6 +35,17 @@ export const FlowNode = memo(function FlowNode({ data: d }: NodeProps<Node<NodeD
       </button>
     );
   }
+  if (d.kind === "delegate") {
+    return (
+      <button {...common} className="fn fn-delegate">
+        <span className="fn-eyebrow">Delegate agent</span>
+        <span className="fn-title">{d.title}</span>
+        <span className="fn-meta">{d.sub}</span>
+        <H pos={Position.Top} type="target" />
+        <H pos={Position.Right} type="source" />
+      </button>
+    );
+  }
   if (d.kind === "coordinator") {
     return (
       <button {...common} className="fn fn-coord">
@@ -42,6 +53,7 @@ export const FlowNode = memo(function FlowNode({ data: d }: NodeProps<Node<NodeD
         <span className="fn-title">{d.title}</span>
         <span className="fn-meta">Proposes field ids. Never sees values.</span>
         <H pos={Position.Right} type="source" />
+        <H pos={Position.Bottom} type="source" id="d" />
       </button>
     );
   }
@@ -58,6 +70,7 @@ export const FlowNode = memo(function FlowNode({ data: d }: NodeProps<Node<NodeD
         </dl>
         <H pos={Position.Left} type="target" top="38%" />
         <H pos={Position.Left} type="target" id="p" top="86%" />
+        <H pos={Position.Left} type="target" id="d" top="62%" />
         <H pos={Position.Right} type="source" />
       </button>
     );

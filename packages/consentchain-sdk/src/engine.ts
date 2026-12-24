@@ -66,6 +66,7 @@ export interface Evaluation {
 export type EngineEvent =
   | { type: "grant_issued"; grant: Grant; at: number }
   | { type: "grant_delegated"; grant: Grant; at: number }
+  | { type: "delegation_refused"; parentGrantId: string; spec: DelegationSpec; reasons: ReasonCode[]; at: number }
   | { type: "grant_revoked"; grantId: string; cascade: string[]; at: number; by: string }
   | { type: "session_terminated"; sessionId: string; revoked: string[]; at: number }
   | { type: "decision"; request: ConsentRequest; evaluation: Evaluation; at: number }
@@ -196,6 +197,12 @@ export class ConsentEngine {
    * through model text: only trusted code that holds the engine reference can.
    */
   delegate(parentId: string, spec: DelegationSpec): Result<Grant> {
+    const res = this.tryDelegate(parentId, spec);
+    if (!res.ok) this.emit({ type: "delegation_refused", parentGrantId: parentId, spec, reasons: res.reasons, at: this.now() });
+    return res;
+  }
+
+  private tryDelegate(parentId: string, spec: DelegationSpec): Result<Grant> {
     const now = this.now();
     const parent = this.grants.get(parentId);
     if (!parent) return { ok: false, reasons: ["PARENT_MISSING"] };

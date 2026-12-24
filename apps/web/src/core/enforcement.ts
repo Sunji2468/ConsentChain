@@ -17,13 +17,14 @@ import { VaultStore } from "./vault";
 
 export type ConsentAnswer =
   | { approve: false }
-  | { approve: true; fields: string[]; mode: GrantMode; minutes?: number };
+  | { approve: true; fields: string[]; mode: GrantMode; minutes?: number; delegable?: boolean };
 
 export interface PendingConsent {
   id: string;
   request: ConsentRequest;
   createdAt: number;
   defaultMode?: GrantMode;
+  defaultDelegable?: boolean;
   answer: (a: ConsentAnswer) => void;
 }
 
@@ -63,14 +64,28 @@ export class Enforcement {
     const engine = new ConsentEngine({ catalog: FIELD_CATALOG, consequentialOperations: ["pay_deposit"], maxRequestsPerSession: 120 });
     engine.subscribe((e) => {
       this.version.update((v) => v + 1);
-      if (e.type === "grant_issued" || e.type === "grant_delegated") {
+      if (e.type === "grant_issued") {
         this.flow.push({
-          source: "user_action", status: "approved", summary: `${e.type === "grant_issued" ? "Grant issued" : "Grant delegated"}: ${e.grant.mode.replace("_", "-")} access to ${e.grant.destination.network}`,
+          source: "user_action", status: "approved", summary: `Grant issued: ${e.grant.mode.replace("_", "-")} access to ${e.grant.destination.network}`,
           from: e.grant.principal, to: e.grant.destination, operation: e.grant.operations.join(", "), purpose: e.grant.purpose, fields: e.grant.fields, grantId: e.grant.id, at: e.at,
+        });
+      } else if (e.type === "grant_delegated") {
+        const parent = e.grant.parentGrantId ? engine.getGrant(e.grant.parentGrantId) : undefined;
+        const rec = this.receipts.appendDelegation({ parentGrantId: e.grant.parentGrantId ?? "", delegatedBy: parent?.principal ?? e.grant.principal, delegate: e.grant.principal, destination: e.grant.destination, sessionId: e.grant.sessionId, purpose: e.grant.purpose, requestedFields: e.grant.fields, result: { ok: true, grant: e.grant } });
+        this.flow.push({
+          source: "user_action", status: "approved", kind: "delegation", summary: `Delegated to ${e.grant.principal.network}: ${e.grant.fields.length} of ${parent?.fields.length ?? "?"} field(s), cannot exceed the parent grant`,
+          from: parent?.principal, to: e.grant.principal, operation: e.grant.operations.join(", "), purpose: e.grant.purpose, fields: e.grant.fields, grantId: e.grant.id, receiptId: rec.id, at: e.at,
+        });
+      } else if (e.type === "delegation_refused") {
+        const parent = engine.getGrant(e.parentGrantId);
+        const rec = this.receipts.appendDelegation({ parentGrantId: e.parentGrantId, delegatedBy: e.spec.delegatedBy, delegate: e.spec.delegate, destination: e.spec.destination ?? parent?.destination ?? e.spec.delegate, sessionId: parent?.sessionId ?? this.sessionId.get(), purpose: parent?.purpose ?? "", requestedFields: e.spec.fields ?? parent?.fields ?? [], result: { ok: false, reasons: e.reasons } });
+        this.flow.push({
+          source: "policy_engine", status: "denied", kind: "delegation_refused", summary: `Delegation to ${e.spec.delegate.network} refused: ${e.reasons[0] ?? "denied"}`,
+          from: e.spec.delegatedBy, to: e.spec.delegate, fields: e.spec.fields ?? parent?.fields, reasons: e.reasons, grantId: e.parentGrantId, receiptId: rec.id, at: e.at,
         });
       } else if (e.type === "grant_revoked") {
         const g = engine.getGrant(e.grantId);
-        this.flow.push({ source: "user_action", status: "revoked", summary: `Grant revoked${e.cascade.length ? `; ${e.cascade.length} derived grant(s) invalidated` : ""}`, from: g?.principal, to: g?.destination, grantId: e.grantId, at: e.at });
+        this.flow.push({ source: "user_action", status: "revoked", summary: `Grant revoked${e.cascade.length ? `; ${e.cascade.length} derived grant(s) invalidated` : ""}`, from: g?.principal, to: g?.parentGrantId ? undefined : g?.destination, grantId: e.grantId, at: e.at });
       } else if (e.type === "session_terminated") {
         this.flow.push({ source: "user_action", status: "revoked", summary: `Session ended; ${e.revoked.length} grant(s) invalidated`, at: e.at });
       }
@@ -121,11 +136,11 @@ export class Enforcement {
   }
 
   /** Ask the user. Resolves after they approve (a grant exists), narrow, or reject. */
-  prompt(request: ConsentRequest, opts: { defaultMode?: GrantMode } = {}): Promise<boolean> {
+  prompt(request: ConsentRequest, opts: { defaultMode?: GrantMode; defaultDelegable?: boolean } = {}): Promise<boolean> {
     return new Promise<boolean>((resolve) => {
       const id = `pc_${Math.random().toString(36).slice(2, 8)}`;
       const item: PendingConsent = {
-        id, request, createdAt: Date.now(), defaultMode: opts.defaultMode,
+        id, request, createdAt: Date.now(), defaultMode: opts.defaultMode, defaultDelegable: opts.defaultDelegable,
         answer: (a) => {
           this.pending.update((l) => l.filter((p) => p.id !== id));
           if (!a.approve) {
@@ -140,6 +155,7 @@ export class Enforcement {
             principal: request.principal, destination: request.destination, operations: [request.operation], purpose: request.purpose, fields,
             mode: a.mode, sessionId: request.sessionId,
             expiresAt: a.mode === "time_limited" ? now + (a.minutes ?? 15) * 60_000 : undefined,
+            delegation: a.delegable ? { allowed: true, maxDepth: 2 } : undefined,
           });
           resolve(res.ok);
         },

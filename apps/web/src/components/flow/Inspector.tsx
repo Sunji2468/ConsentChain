@@ -11,6 +11,7 @@ import { fieldLabel } from "../../lib/fields";
 const NODE_COPY: Record<string, { title: string; text: string }> = {
   coord: { title: "Coordinator agent", text: "Your agent. It reasons about the task and proposes requests as field ids. It never receives values, and it cannot change who receives them." },
   gate: { title: "Permission enforcement boundary", text: "Deterministic code, not a model. It checks grants, destination, operation, purpose, fields, expiry and use limits before the vault is read." },
+  helper: { title: "Delegate agent", text: "A helper that received part of a grant. Its grant can only be narrower than its parent in fields, destination, expiry and delegation rights, and it ends when the parent ends." },
   passport: { title: "Your privacy passport", text: "Synthetic profile held in this browser. Values leave only through the boundary, to the exact network a grant names." },
 };
 
@@ -26,6 +27,12 @@ export function Inspector({ selection, events }: { selection: Selection; events:
         <p className="eyebrow">Inspector</p>
         <h2>{c?.title}</h2>
         <p>{c?.text}</p>
+        {selection.id === "helper" && (
+          <>
+            <ul className="plain">{enforcement.engine.listGrants().filter((g) => idKey(g.principal) === idKey(n.helper)).map((g) => <li key={g.id}><Stamp status={enforcement.engine.grantStatus(g.id) === "active" ? "approved" : "revoked"} label={enforcement.engine.grantStatus(g.id).replace("_", " ")} /> {g.fields.map(fieldLabel).join(", ")} <span className="muted">from {g.parentGrantId}</span></li>)}</ul>
+            <p><Link to="/grants">Manage delegations</Link></p>
+          </>
+        )}
         {selection.id === "passport" && <p><Link to="/passport">Open My Privacy Passport</Link></p>}
         {selection.id === "gate" && <p className="muted">Same engine, same rules for every destination. See <Link to="/grants">Grants</Link> for the current allow list.</p>}
       </div>

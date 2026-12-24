@@ -1,0 +1,11 @@
+{
+  "ranAt": "2026-12-24T18:35:09.492Z",
+  "delegatedEvent": true,
+  "helperDelivered": true,
+  "helperBlockedUnsanctionedField": true,
+  "helperWidenRefused": true,
+  "cascadeBlocked": true,
+  "delegationReceipts": 4,
+  "grantsPageShowsTree": true,
+  "pageErrors": []
+}
