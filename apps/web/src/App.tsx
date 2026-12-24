@@ -12,10 +12,34 @@ const Lab = lazy(() => import("./pages/Lab").then((m) => ({ default: m.Lab })));
 const Bench = lazy(() => import("./pages/Bench").then((m) => ({ default: m.Bench })));
 const Developers = lazy(() => import("./pages/Developers").then((m) => ({ default: m.Developers })));
 import { ConsentHost } from "./components/ConsentSheet";
+import { AppLayout } from "./consumer/AppLayout";
+import { Requests } from "./consumer/Requests";
+import { Agents } from "./consumer/Agents";
+import { Rules } from "./consumer/Rules";
+import { Activity } from "./consumer/Activity";
+import { Settings } from "./consumer/Settings";
+import { Welcome } from "./consumer/Welcome";
+import { Assistant } from "./consumer/Assistant";
+import { preferences } from "./core/preferences";
+import { useObservable } from "./hooks";
 
+function Home() { const p = useObservable(preferences); return <Navigate to={p.onboarded ? "/app/wallet" : "/app/welcome"} replace />; }
 export function App() {
   return (
     <Routes>
+      <Route path="/app/welcome" element={<Welcome />} />
+      <Route path="/app" element={<AppLayout />}>
+        <Route index element={<Home />} />
+        <Route path="wallet" element={<Passport />} />
+        <Route path="requests" element={<Requests />} />
+        <Route path="assistant" element={<Assistant />} />
+        <Route path="agents" element={<Agents />} />
+        <Route path="rules" element={<Rules />} />
+        <Route path="activity" element={<Activity />} />
+        <Route path="receipts" element={<Receipts />} />
+        <Route path="permissions" element={<Grants simple />} />
+        <Route path="settings" element={<Settings />} />
+      </Route>
       <Route path="/" element={<><Landing /><ConsentHost /></>} />
       <Route element={<Layout />}>
         <Route path="/flow" element={<Flow />} />

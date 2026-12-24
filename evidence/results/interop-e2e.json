@@ -1,7 +1,7 @@
 {
- "ranAt": "2026-12-24T20:34:18.288Z",
+ "ranAt": "2026-12-24T21:00:05.411Z",
  "foreignOrigin": "http://127.0.0.1:8110",
- "ourOrigin": "http://localhost:5180",
+ "ourOrigin": "http://localhost:5181",
  "consentCardShownBeforeContact": true,
  "consentCardText": "Contacting Consentchain Coordinator… | 🔗 Contact consentchain_coordinator on your behalf? | localhost:5180 · est. ~168 tokens",
  "manifestFetchedAfterAllow": true,
@@ -21,7 +21,7 @@
  },
  "requestTrace": [
   {
-   "ms": 350,
+   "ms": 394,
    "phase": "before-Allow",
    "method": "GET",
    "url": "http://localhost:5180/agent-manifest.json",
@@ -29,7 +29,7 @@
    "hasCookie": false
   },
   {
-   "ms": 362,
+   "ms": 405,
    "phase": "after-Allow",
    "method": "GET",
    "url": "http://localhost:5180/consentchain_coordinator.network.json",
@@ -37,7 +37,7 @@
    "hasCookie": false
   },
   {
-   "ms": 364,
+   "ms": 407,
    "phase": "after-Allow",
    "method": "GET",
    "url": "http://localhost:5180/links.json",
@@ -45,7 +45,7 @@
    "hasCookie": false
   },
   {
-   "ms": 397,
+   "ms": 444,
    "phase": "after-Allow",
    "method": "GET",
    "url": "http://localhost:5180/bridge/agent-manifest.json",
@@ -53,7 +53,7 @@
    "hasCookie": false
   },
   {
-   "ms": 781,
+   "ms": 841,
    "phase": "before-Allow",
    "method": "GET",
    "url": "http://localhost:5999/agent-manifest.json",
@@ -61,7 +61,7 @@
    "hasCookie": false
   },
   {
-   "ms": 1214,
+   "ms": 1294,
    "phase": "before-Allow",
    "method": "GET",
    "url": "http://localhost:5180/agent-manifest.json",

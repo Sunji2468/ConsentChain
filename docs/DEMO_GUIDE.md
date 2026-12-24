@@ -12,3 +12,7 @@ Setup: `node scripts/dev-peers.mjs`, then `PORT=5180 npm run dev -w @consentchai
 8. **Developers.** Create a grant, evaluate, authorize, delegate, revoke; copy the generated code.
 
 Honest framing for judges: peers are fictional and declarative, the dev provider is a script, nothing was run on a public host, and no real model was tested.
+
+## Consumer workspace
+
+Open `/app`. After onboarding, use **Assistant** to start a task, answer the request in **Requests** (untick fields to approve part of it), then review **Agents**, **Permissions** and **Activity**. Evidence: `tests/e2e/consumer.e2e.mjs`.

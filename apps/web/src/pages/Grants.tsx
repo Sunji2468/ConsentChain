@@ -13,7 +13,7 @@ const map = (s: string): { st: EventStatus; label: string } =>
   s === "active" ? { st: "approved", label: "Active" } : s === "expired" ? { st: "expired", label: "Expired" } : s === "consumed" ? { st: "expired", label: "Used up" }
   : s === "ancestor_revoked" ? { st: "revoked", label: "Parent revoked" } : s === "session_ended" ? { st: "revoked", label: "Session ended" } : { st: "revoked", label: "Revoked" };
 
-export function Grants() {
+export function Grants({ simple = false }: { simple?: boolean } = {}) {
   useEngineVersion();
   const [delegating, setDelegating] = useState<Grant | null>(null);
   const e = enforcement.engine;
@@ -21,19 +21,19 @@ export function Grants() {
   return (
     <>
       <div className="page-head">
-        <div><p className="eyebrow">Who can receive what</p><h1>Grants</h1></div>
-        <button className="btn" onClick={() => void enforcement.terminateSession()}>End demo session</button>
+        <div><p className="eyebrow">Who can receive what</p><h1>{simple ? "Permissions" : "Grants"}</h1></div>
+        <button className="btn" onClick={() => void enforcement.terminateSession()}>{simple ? "End this session" : "End demo session"}</button>
       </div>
       <p className="note-line">Revoking stops future disclosures through ConsentChain, including every grant derived from the revoked one. It cannot erase information already delivered.</p>
       {roots.length === 0 ? <p className="notice" role="status">No grants yet. Approve a request in the <a href="#/flow">live flow</a> to create one.</p> : (
-        <ul className="glist">{roots.map((g) => <GrantCard key={g.id} g={g} onDelegate={setDelegating} />)}</ul>
+        <ul className="glist">{roots.map((g) => <GrantCard key={g.id} g={g} onDelegate={setDelegating} simple={simple} />)}</ul>
       )}
       {delegating && <DelegateSheet parent={delegating} onClose={() => setDelegating(null)} />}
     </>
   );
 }
 
-function GrantCard({ g, onDelegate, parent }: { g: Grant; onDelegate: (g: Grant) => void; parent?: Grant }) {
+function GrantCard({ g, onDelegate, parent, simple }: { g: Grant; onDelegate: (g: Grant) => void; parent?: Grant; simple?: boolean }) {
   const e = enforcement.engine;
   const st = map(e.grantStatus(g.id));
   const kids = e.listGrants().filter((k) => k.parentGrantId === g.id);
@@ -76,9 +76,9 @@ function GrantCard({ g, onDelegate, parent }: { g: Grant; onDelegate: (g: Grant)
         {parent && <> · limits: fields ⊆ parent, same destination, expiry ≤ parent</>}
       </p>
       <div className="row tight">
-        {canDelegate && <button className="btn sm" onClick={() => onDelegate(g)}>Delegate…</button>}
-        {parent && active && <><button className="btn sm quiet" onClick={() => simulate(false)}>Simulate a request it may make</button><button className="btn sm quiet" onClick={() => simulate(true)}>Simulate one outside its grant</button></>}
-        <button className="btn sm quiet" aria-expanded={open} onClick={() => setOpen((o) => !o)}>{open ? "Hide details" : "Details"}</button>
+        {!simple && canDelegate && <button className="btn sm" onClick={() => onDelegate(g)}>Delegate…</button>}
+        {!simple && parent && active && <><button className="btn sm quiet" onClick={() => simulate(false)}>Simulate a request it may make</button><button className="btn sm quiet" onClick={() => simulate(true)}>Simulate one outside its grant</button></>}
+        {!simple && <button className="btn sm quiet" aria-expanded={open} onClick={() => setOpen((o) => !o)}>{open ? "Hide details" : "Details"}</button>}
       </div>
       {note && <p role="status" className="notice" style={{ marginTop: ".5rem" }}>{note}</p>}
       {open && (
@@ -88,7 +88,7 @@ function GrantCard({ g, onDelegate, parent }: { g: Grant; onDelegate: (g: Grant)
           {g.parentGrantId && <><dt>Parent</dt><dd className="mono">{g.parentGrantId}</dd></>}
         </dl>
       )}
-      {kids.length > 0 && <ul className="gtree">{kids.map((k) => <GrantCard key={k.id} g={k} parent={g} onDelegate={onDelegate} />)}</ul>}
+      {kids.length > 0 && <ul className="gtree">{kids.map((k) => <GrantCard key={k.id} g={k} parent={g} onDelegate={onDelegate} simple={simple} />)}</ul>}
     </li>
   );
 }

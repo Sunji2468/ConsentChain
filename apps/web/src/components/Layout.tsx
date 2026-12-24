@@ -53,6 +53,7 @@ export function Layout() {
           <div className="rail-foot">
             <span className="fiction-tag">{enforcement.vault.mode === "private" ? "Private mode" : "Fictional data only"}</span>
             <div className="row"><ThemeButton /><Link to="/" className="btn sm quiet">Overview</Link></div>
+            <Link className="ws-switch" to="/app">Personal workspace</Link>
             <span>{enforcement.vault.mode === "private" ? "Encrypted at rest. Agents see field names only." : "Local-only demo. Nothing real is booked, insured or paid."}</span>
           </div>
         </aside>

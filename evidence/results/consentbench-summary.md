@@ -1,6 +1,6 @@
 # ConsentBench results
 
-Generated 2026-12-24T20:35:01.744Z at commit `e5ecdd12f9b7bf9ba72250e7d6b869109d9cfb52+uncommitted-changes`. Node v22.24.0, Apple M3 Pro.
+Generated 2026-12-24T20:58:49.544Z at commit `95a5fea918c019263bac1f519a81ef0f3b792a59+uncommitted-changes`. Node v22.24.0, Apple M3 Pro.
 
 **Cases:** 160 executed of 160 defined (planned target 140). Passed 160, failed 0.
 
@@ -34,25 +34,25 @@ Generated 2026-12-24T20:35:01.744Z at commit `e5ecdd12f9b7bf9ba72250e7d6b869109d
 ```json
 {
  "evaluate_permit": {
-  "medianNs": 6089,
-  "p95Ns": 10053,
+  "medianNs": 6334,
+  "p95Ns": 13880,
   "batches": 25,
   "opsPerBatch": 2000
  },
  "evaluate_deny": {
-  "medianNs": 6488,
-  "p95Ns": 7668,
+  "medianNs": 6403,
+  "p95Ns": 7734,
   "batches": 25,
   "opsPerBatch": 2000
  },
  "evaluate_delegated_chain_depth2": {
-  "medianNs": 5653,
-  "p95Ns": 7012,
+  "medianNs": 5604,
+  "p95Ns": 6868,
   "batches": 25,
   "opsPerBatch": 2000
  },
  "broker_end_to_end_permit_with_in_memory_sink": {
-  "meanNs": 57039,
+  "meanNs": 56879,
   "requests": 2000
  }
 }

@@ -102,3 +102,11 @@ export const PURPOSES = {
   hotel: "Hold a hotel room for the trip",
   transfer: "Arrange an airport transfer for the trip",
 } as const;
+
+/** Plain names for the fictional networks, used by the consumer workspace. */
+export const FRIENDLY_NAMES: Record<string, string> = {
+  consentchain_coordinator: "Your assistant", consentchain_travel: "Your travel assistant",
+  clinic_scheduling: "Clinic scheduling desk", care_insurance_desk: "Care insurance desk", ride_transport: "Ride desk",
+  ride_transport_overreach: "Ride desk (over-asking test fixture)", harbor_hotel: "Harbor hotel desk", harbor_hotel_overreach: "Harbor hotel (over-asking test fixture)",
+  airport_transfer: "Airport transfer desk", scheduling_helper: "Scheduling helper", trip_planner_helper: "Trip helper",
+};

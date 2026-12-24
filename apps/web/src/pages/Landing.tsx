@@ -13,7 +13,7 @@ export function Landing() {
         <Link to="/" className="brand"><Logo />ConsentChain</Link>
         <nav aria-label="Site" className="row">
           <Link className="btn sm quiet" to="/flow">Live flow</Link>
-          <Link className="btn sm quiet" to="/passport">Passport</Link>
+          <Link className="btn sm quiet" to="/app">Open app</Link>
           <Link className="btn sm quiet" to="/developers">Developers</Link>
           <ThemeButton />
         </nav>
@@ -25,7 +25,7 @@ export function Landing() {
           <h1 id="h1">Your information. Your permission. Every step of the way.</h1>
           <p className="lead">Control what AI agents can access, who they can share it with, and when their permission ends.</p>
           <div className="cta">
-            <Link className="btn primary" to="/passport">Explore your privacy passport</Link>
+            <Link className="btn primary" to="/app">Explore your privacy passport</Link>
             <Link className="btn" to="/flow">Launch interactive demo</Link>
           </div>
           <HeroNetwork />

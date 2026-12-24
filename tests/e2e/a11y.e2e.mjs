@@ -3,7 +3,7 @@ import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 import { writeFileSync, mkdirSync } from "node:fs";
 const BASE = process.env.BASE || "http://localhost:5180";
-const PAGES = ["/", "/flow", "/passport", "/directory", "/grants", "/receipts", "/lab", "/benchmark", "/developers"];
+const PAGES = ["/", "/flow", "/passport", "/directory", "/grants", "/receipts", "/lab", "/benchmark", "/developers", "/app/welcome", "/app", "/app/requests", "/app/agents", "/app/permissions", "/app/rules", "/app/activity", "/app/settings", "/app/assistant", "/app/wallet", "/app/receipts"];
 const SIZES = [[320, 700], [375, 812], [390, 844], [768, 1024], [1024, 768], [1440, 900]];
 const b = await chromium.launch({ channel: "chrome", headless: true });
 const result = { ranAt: new Date().toISOString(), axe: [], overflow: [], zoom: [], keyboard: {}, reducedMotion: {}, notes: "axe-core automated rules only; manual screen-reader testing not done." };

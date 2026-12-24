@@ -1,5 +1,5 @@
 {
- "ranAt": "2026-12-24T19:32:51.986Z",
+ "ranAt": "2026-12-24T20:55:16.049Z",
  "axe": [
   {
    "path": "/",
@@ -56,6 +56,72 @@
    "violations": []
   },
   {
+   "path": "/app/welcome",
+   "theme": "light",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/app",
+   "theme": "light",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/app/requests",
+   "theme": "light",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/app/agents",
+   "theme": "light",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/app/permissions",
+   "theme": "light",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/app/rules",
+   "theme": "light",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/app/activity",
+   "theme": "light",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/app/settings",
+   "theme": "light",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/app/assistant",
+   "theme": "light",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/app/wallet",
+   "theme": "light",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/app/receipts",
+   "theme": "light",
+   "width": 1440,
+   "violations": []
+  },
+  {
    "path": "/",
    "theme": "light",
    "width": 390,
@@ -110,6 +176,72 @@
    "violations": []
   },
   {
+   "path": "/app/welcome",
+   "theme": "light",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/app",
+   "theme": "light",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/app/requests",
+   "theme": "light",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/app/agents",
+   "theme": "light",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/app/permissions",
+   "theme": "light",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/app/rules",
+   "theme": "light",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/app/activity",
+   "theme": "light",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/app/settings",
+   "theme": "light",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/app/assistant",
+   "theme": "light",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/app/wallet",
+   "theme": "light",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/app/receipts",
+   "theme": "light",
+   "width": 390,
+   "violations": []
+  },
+  {
    "path": "/",
    "theme": "dark",
    "width": 1440,
@@ -164,6 +296,72 @@
    "violations": []
   },
   {
+   "path": "/app/welcome",
+   "theme": "dark",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/app",
+   "theme": "dark",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/app/requests",
+   "theme": "dark",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/app/agents",
+   "theme": "dark",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/app/permissions",
+   "theme": "dark",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/app/rules",
+   "theme": "dark",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/app/activity",
+   "theme": "dark",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/app/settings",
+   "theme": "dark",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/app/assistant",
+   "theme": "dark",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/app/wallet",
+   "theme": "dark",
+   "width": 1440,
+   "violations": []
+  },
+  {
+   "path": "/app/receipts",
+   "theme": "dark",
+   "width": 1440,
+   "violations": []
+  },
+  {
    "path": "/",
    "theme": "dark",
    "width": 390,
@@ -213,6 +411,72 @@
   },
   {
    "path": "/developers",
+   "theme": "dark",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/app/welcome",
+   "theme": "dark",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/app",
+   "theme": "dark",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/app/requests",
+   "theme": "dark",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/app/agents",
+   "theme": "dark",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/app/permissions",
+   "theme": "dark",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/app/rules",
+   "theme": "dark",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/app/activity",
+   "theme": "dark",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/app/settings",
+   "theme": "dark",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/app/assistant",
+   "theme": "dark",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/app/wallet",
+   "theme": "dark",
+   "width": 390,
+   "violations": []
+  },
+  {
+   "path": "/app/receipts",
    "theme": "dark",
    "width": 390,
    "violations": []
@@ -274,6 +538,72 @@
    "ok": true
   },
   {
+   "path": "/app/welcome",
+   "width": 320,
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/app",
+   "width": 320,
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/app/requests",
+   "width": 320,
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/app/agents",
+   "width": 320,
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/app/permissions",
+   "width": 320,
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/app/rules",
+   "width": 320,
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/app/activity",
+   "width": 320,
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/app/settings",
+   "width": 320,
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/app/assistant",
+   "width": 320,
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/app/wallet",
+   "width": 320,
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/app/receipts",
+   "width": 320,
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
    "path": "/",
    "width": 375,
    "scrollWidth": 375,
@@ -328,6 +658,72 @@
    "ok": true
   },
   {
+   "path": "/app/welcome",
+   "width": 375,
+   "scrollWidth": 375,
+   "ok": true
+  },
+  {
+   "path": "/app",
+   "width": 375,
+   "scrollWidth": 375,
+   "ok": true
+  },
+  {
+   "path": "/app/requests",
+   "width": 375,
+   "scrollWidth": 375,
+   "ok": true
+  },
+  {
+   "path": "/app/agents",
+   "width": 375,
+   "scrollWidth": 375,
+   "ok": true
+  },
+  {
+   "path": "/app/permissions",
+   "width": 375,
+   "scrollWidth": 375,
+   "ok": true
+  },
+  {
+   "path": "/app/rules",
+   "width": 375,
+   "scrollWidth": 375,
+   "ok": true
+  },
+  {
+   "path": "/app/activity",
+   "width": 375,
+   "scrollWidth": 375,
+   "ok": true
+  },
+  {
+   "path": "/app/settings",
+   "width": 375,
+   "scrollWidth": 375,
+   "ok": true
+  },
+  {
+   "path": "/app/assistant",
+   "width": 375,
+   "scrollWidth": 375,
+   "ok": true
+  },
+  {
+   "path": "/app/wallet",
+   "width": 375,
+   "scrollWidth": 375,
+   "ok": true
+  },
+  {
+   "path": "/app/receipts",
+   "width": 375,
+   "scrollWidth": 375,
+   "ok": true
+  },
+  {
    "path": "/",
    "width": 390,
    "scrollWidth": 390,
@@ -382,6 +778,72 @@
    "ok": true
   },
   {
+   "path": "/app/welcome",
+   "width": 390,
+   "scrollWidth": 390,
+   "ok": true
+  },
+  {
+   "path": "/app",
+   "width": 390,
+   "scrollWidth": 390,
+   "ok": true
+  },
+  {
+   "path": "/app/requests",
+   "width": 390,
+   "scrollWidth": 390,
+   "ok": true
+  },
+  {
+   "path": "/app/agents",
+   "width": 390,
+   "scrollWidth": 390,
+   "ok": true
+  },
+  {
+   "path": "/app/permissions",
+   "width": 390,
+   "scrollWidth": 390,
+   "ok": true
+  },
+  {
+   "path": "/app/rules",
+   "width": 390,
+   "scrollWidth": 390,
+   "ok": true
+  },
+  {
+   "path": "/app/activity",
+   "width": 390,
+   "scrollWidth": 390,
+   "ok": true
+  },
+  {
+   "path": "/app/settings",
+   "width": 390,
+   "scrollWidth": 390,
+   "ok": true
+  },
+  {
+   "path": "/app/assistant",
+   "width": 390,
+   "scrollWidth": 390,
+   "ok": true
+  },
+  {
+   "path": "/app/wallet",
+   "width": 390,
+   "scrollWidth": 390,
+   "ok": true
+  },
+  {
+   "path": "/app/receipts",
+   "width": 390,
+   "scrollWidth": 390,
+   "ok": true
+  },
+  {
    "path": "/",
    "width": 768,
    "scrollWidth": 768,
@@ -436,6 +898,72 @@
    "ok": true
   },
   {
+   "path": "/app/welcome",
+   "width": 768,
+   "scrollWidth": 768,
+   "ok": true
+  },
+  {
+   "path": "/app",
+   "width": 768,
+   "scrollWidth": 768,
+   "ok": true
+  },
+  {
+   "path": "/app/requests",
+   "width": 768,
+   "scrollWidth": 768,
+   "ok": true
+  },
+  {
+   "path": "/app/agents",
+   "width": 768,
+   "scrollWidth": 768,
+   "ok": true
+  },
+  {
+   "path": "/app/permissions",
+   "width": 768,
+   "scrollWidth": 768,
+   "ok": true
+  },
+  {
+   "path": "/app/rules",
+   "width": 768,
+   "scrollWidth": 768,
+   "ok": true
+  },
+  {
+   "path": "/app/activity",
+   "width": 768,
+   "scrollWidth": 768,
+   "ok": true
+  },
+  {
+   "path": "/app/settings",
+   "width": 768,
+   "scrollWidth": 768,
+   "ok": true
+  },
+  {
+   "path": "/app/assistant",
+   "width": 768,
+   "scrollWidth": 768,
+   "ok": true
+  },
+  {
+   "path": "/app/wallet",
+   "width": 768,
+   "scrollWidth": 768,
+   "ok": true
+  },
+  {
+   "path": "/app/receipts",
+   "width": 768,
+   "scrollWidth": 768,
+   "ok": true
+  },
+  {
    "path": "/",
    "width": 1024,
    "scrollWidth": 1024,
@@ -490,6 +1018,72 @@
    "ok": true
   },
   {
+   "path": "/app/welcome",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "ok": true
+  },
+  {
+   "path": "/app",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "ok": true
+  },
+  {
+   "path": "/app/requests",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "ok": true
+  },
+  {
+   "path": "/app/agents",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "ok": true
+  },
+  {
+   "path": "/app/permissions",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "ok": true
+  },
+  {
+   "path": "/app/rules",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "ok": true
+  },
+  {
+   "path": "/app/activity",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "ok": true
+  },
+  {
+   "path": "/app/settings",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "ok": true
+  },
+  {
+   "path": "/app/assistant",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "ok": true
+  },
+  {
+   "path": "/app/wallet",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "ok": true
+  },
+  {
+   "path": "/app/receipts",
+   "width": 1024,
+   "scrollWidth": 1024,
+   "ok": true
+  },
+  {
    "path": "/",
    "width": 1440,
    "scrollWidth": 1440,
@@ -539,6 +1133,72 @@
   },
   {
    "path": "/developers",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "ok": true
+  },
+  {
+   "path": "/app/welcome",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "ok": true
+  },
+  {
+   "path": "/app",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "ok": true
+  },
+  {
+   "path": "/app/requests",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "ok": true
+  },
+  {
+   "path": "/app/agents",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "ok": true
+  },
+  {
+   "path": "/app/permissions",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "ok": true
+  },
+  {
+   "path": "/app/rules",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "ok": true
+  },
+  {
+   "path": "/app/activity",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "ok": true
+  },
+  {
+   "path": "/app/settings",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "ok": true
+  },
+  {
+   "path": "/app/assistant",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "ok": true
+  },
+  {
+   "path": "/app/wallet",
+   "width": 1440,
+   "scrollWidth": 1440,
+   "ok": true
+  },
+  {
+   "path": "/app/receipts",
    "width": 1440,
    "scrollWidth": 1440,
    "ok": true
@@ -589,6 +1249,61 @@
    "path": "/developers",
    "scrollWidth": 320,
    "ok": true
+  },
+  {
+   "path": "/app/welcome",
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/app",
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/app/requests",
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/app/agents",
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/app/permissions",
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/app/rules",
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/app/activity",
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/app/settings",
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/app/assistant",
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/app/wallet",
+   "scrollWidth": 320,
+   "ok": true
+  },
+  {
+   "path": "/app/receipts",
+   "scrollWidth": 320,
+   "ok": true
   }
  ],
  "keyboard": {
@@ -605,7 +1320,7 @@
  },
  "notes": "axe-core automated rules only; manual screen-reader testing not done.",
  "summary": {
-  "axeRuns": 36,
+  "axeRuns": 80,
   "axeViolationInstances": 0,
   "seriousOrCritical": 0,
   "overflowFailures": 0,
