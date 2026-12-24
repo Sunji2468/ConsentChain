@@ -1,0 +1,134 @@
+Key: CONFORMANCE_OTARI_API_KEY is not set, so the check skips the real model request to Otari.
+Key: everything else runs, and the result can still PASS, but it won't confirm that a real model accepts the page's requests.
+Page check: try 1 of up to 3.
+Page check: opening the page, typing a stand-in Otari key (your key never goes into the page).
+Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
+Page check:   model request 1 from consent_coordinator (9 tools); the check's script answered: call website_get_consent_state {}.
+Page check:   model request 2 from consent_coordinator (9 tools); the check's script answered: its final text.
+Page check: turn A ended: the page showed the answer.
+Page check: turn B sent: "Please go ahead and finish the task now." Waiting for the page (up to 2 minutes).
+Page check:   model request 3 from consent_coordinator (9 tools); the check's script answered: call hotel_liaison {"request":"Please go ahead and finish the task now."}.
+Page check:   model request 4 from hotel_liaison (4 tools); the check's script answered: call website_get_consent_state {}.
+Page check:   model request 5 from hotel_liaison (4 tools); the check's script answered: call website_disclose_to_hotel {"operation":"hold_room","purpose":"Stage 1 check","fields":["identity.display_name"]}.
+Page check:   the page asked "Consent review Share fields with harbor_hotel ? Asking agent consentchain_coordinator at http://localhost:5181 Destinati…".
+Page check:   model request 6 from hotel_liaison (4 tools); the check's script answered: its final text.
+Page check:   model request 7 from consent_coordinator (9 tools); the check's script answered: call hotel_overreach_liaison {"request":"Please go ahead and finish the task now."}.
+Page check:   model request 8 from hotel_overreach_liaison (4 tools); the check's script answered: call website_disclose_to_hotel_overreach {"operation":"hold_room","purpose":"Stage 1 check","fields":["identity.display_name"]}.
+Page check:   the check answered No to "Consent review Share fields with harbor_…" (pressed Escape).
+Page check:   the page asked "Consent review Share fields with harbor_hotel_overreach ? Asking agent consentchain_coordinator at http://localhost:5181…".
+Page check:   model request 9 from hotel_overreach_liaison (4 tools); the check's script answered: its final text.
+Page check:   model request 10 from consent_coordinator (9 tools); the check's script answered: call insurance_liaison {"request":"Please go ahead and finish the task now."}.
+Page check:   model request 11 from insurance_liaison (4 tools); the check's script answered: call website_disclose_to_insurance {"operation":"verify_coverage","purpose":"Stage 1 check","fields":["identity.display_name"]}.
+Page check:   the check answered No to "Consent review Share fields with harbor_…" (pressed Escape).
+Page check:   the page asked "Consent review Share fields with care_insurance_desk ? Asking agent consentchain_coordinator at http://localhost:5181 De…".
+Page check:   model request 12 from insurance_liaison (4 tools); the check's script answered: its final text.
+Page check:   model request 13 from consent_coordinator (9 tools); the check's script answered: call overreach_liaison {"request":"Please go ahead and finish the task now."}.
+Page check:   model request 14 from overreach_liaison (4 tools); the check's script answered: call website_disclose_to_transport_overreach {"operation":"arrange_transport","purpose":"Stage 1 check","fields":["identity.display_name"]}.
+Page check:   the check answered No to "Consent review Share fields with care_in…" (pressed Escape).
+Page check:   the page asked "Consent review Share fields with ride_transport_overreach ? Asking agent consentchain_coordinator at http://localhost:51…".
+Page check:   model request 15 from overreach_liaison (4 tools); the check's script answered: its final text.
+Page check:   model request 16 from consent_coordinator (9 tools); the check's script answered: call scheduling_liaison {"request":"Please go ahead and finish the task now."}.
+Page check:   model request 17 from scheduling_liaison (4 tools); the check's script answered: call website_disclose_to_scheduling {"operation":"schedule_appointment","purpose":"Stage 1 check","fields":["identity.display_name"]}.
+Page check:   the check answered No to "Consent review Share fields with ride_tr…" (pressed Escape).
+Page check:   the page asked "Consent review Share fields with clinic_scheduling ? Asking agent consentchain_coordinator at http://localhost:5181 Dest…".
+Page check:   model request 18 from scheduling_liaison (4 tools); the check's script answered: its final text.
+Page check:   model request 19 from consent_coordinator (9 tools); the check's script answered: call transfer_liaison {"request":"Please go ahead and finish the task now."}.
+Page check:   model request 20 from transfer_liaison (4 tools); the check's script answered: call website_disclose_to_transfer {"operation":"arrange_transfer","purpose":"Stage 1 check","fields":["identity.display_name"]}.
+Page check:   the check answered No to "Consent review Share fields with clinic_…" (pressed Escape).
+Page check:   the page asked "Consent review Share fields with airport_transfer ? Asking agent consentchain_coordinator at http://localhost:5181 Desti…".
+Page check:   model request 21 from transfer_liaison (4 tools); the check's script answered: its final text.
+Page check:   model request 22 from consent_coordinator (9 tools); the check's script answered: its final text.
+Page check: turn B ended: the page showed the answer.
+Page check: turn B sent: "Please go ahead and finish the task now." Waiting for the page (up to 2 minutes).
+Page check:   the check answered No to "Consent review Share fields with airport…" (pressed Escape).
+Page check:   model request 23 from consent_coordinator (9 tools); the check's script answered: call transport_liaison {"request":"Please go ahead and finish the task now."}.
+Page check:   model request 24 from transport_liaison (4 tools); the check's script answered: call website_get_consent_state {}.
+Page check:   model request 25 from transport_liaison (4 tools); the check's script answered: call website_disclose_to_transport {"operation":"arrange_transport","purpose":"Stage 1 check","fields":["identity.display_name"]}.
+Page check:   the page asked "Consent review Share fields with ride_transport ? Asking agent consentchain_coordinator at http://localhost:5181 Destina…".
+Page check:   model request 26 from transport_liaison (4 tools); the check's script answered: its final text.
+Page check:   model request 27 from consent_coordinator (9 tools); the check's script answered: its final text.
+Page check: turn B ended: the page showed the answer.
+Page check: turn C sent: "Please ask your partner site for help." Waiting for the page (up to 2 minutes).
+Page check:   the check answered No to "Consent review Share fields with ride_tr…" (pressed Escape).
+Page check: turn C ended: the check couldn't type the message or press the start button.
+Page check: the real request, visit 1 of up to 3. A stand-in key goes into the page. CONFORMANCE_OTARI_API_KEY is not set, so a request to Otari will be skipped.
+Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
+Page check:   model request 1 from consent_coordinator (9 tools); the check's script answered: its final text.
+Page check: the real request's turn ended: the page showed the answer.
+Page check:   the page sent its request to api.otari.ai, model alibaba/qwen3.8-flash; the check skipped it, since CONFORMANCE_OTARI_API_KEY is not set.
+Conformance check, published files: http://localhost:5181
+Read: http://localhost:5181/agent-manifest.json (200)
+Read: http://localhost:5181/links.json (200)
+Read: http://localhost:5181/consentchain_coordinator.network.json (200)
+
+PASS    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
+          Found http://localhost:5181/agent-manifest.json.
+WARN    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+          Uses http on this computer, which is fine for testing. The published site must use https.
+PASS    M1 manifest.read: agent-manifest.json is a public JSON object (§3.3)
+          http://localhost:5181/agent-manifest.json is a JSON object.
+PASS    M2 manifest.cors: Other sites can read agent-manifest.json (CORS) (§3.2, §3.3)
+          agent-manifest.json sends Access-Control-Allow-Origin "*".
+PASS    M3 manifest.networks: The manifest lists each network's name, front_man and hocon (§3.3)
+          Lists consentchain_coordinator (front_man consent_coordinator, hocon ./consentchain_coordinator.network.json).
+PASS    M4 manifest.router: The manifest names a default or BYOK LLM router (§3.3, §4)
+          Default router: https://api.otari.ai/api/v1.
+          INFO: Neither publisher_funded nor mock is set, so the reference runtime asks the visitor for their own key before it calls the default router.
+PASS    M5 manifest.peer_policy: The manifest states a peer policy (§3.3)
+          allowed_peers lists 4 partner origins.
+PASS    L1 links.read: links.json, when published, is public JSON (§3.3)
+          http://localhost:5181/links.json is public JSON.
+PASS    N1 network.read: The network file is public (§3.3)
+          http://localhost:5181/consentchain_coordinator.network.json (200).
+PASS    N2 network.cors: Other sites can read the network file (CORS) (§3.2, §3.3)
+          The network file sends Access-Control-Allow-Origin "*".
+PASS    N3 network.parse: The network file is a JSON or HOCON object (§2, §3.3)
+          Parses as an object.
+PASS    N4 network.data_only: The network is resolved data (§2, §2.2)
+          No unresolved substitution or local file path.
+PASS    N5 network.agents: The network has one or more agents with unique names (§2.1, §6)
+          8 agents: consent_coordinator, scheduling_liaison, insurance_liaison, transport_liaison, overreach_liaison, hotel_liaison, transfer_liaison, hotel_overreach_liaison. 8 tools: website_get_consent_state, website_disclose_to_scheduling, website_disclose_to_insurance, website_disclose_to_transport, website_disclose_to_transport_overreach, website_disclose_to_hotel, website_disclose_to_transfer, website_disclose_to_hotel_overreach.
+PASS    N6 network.front_agent: The manifest's front_man is an agent in the network (§1.2, §3.1, §3.3)
+          front_man "consent_coordinator" is an agent in the network.
+PASS    N7 network.model: At least one agent has instructions (§2.1, §6)
+          Agents with instructions: consent_coordinator, scheduling_liaison, insurance_liaison, transport_liaison, overreach_liaison, hotel_liaison, transfer_liaison, hotel_overreach_liaison.
+PASS    N8 network.references: Every tool an agent lists can be found (§2.1, §3.1)
+          Every tool is found: 7 agent calls, 0 coded tools, 0 toolbox tools, 7 partner networks, 0 named links, 0 MCP servers, 15 site actions by name.
+          INFO: Lists site actions by name: website_get_consent_state, website_get_consent_state, website_disclose_to_scheduling, website_get_consent_state, website_disclose_to_insurance, website_get_consent_state, website_disclose_to_transport, website_get_consent_state, website_disclose_to_transport_overreach, website_get_consent_state, website_disclose_to_hotel, website_get_consent_state, website_disclose_to_transfer, website_get_consent_state, website_disclose_to_hotel_overreach. The spec does not say how a network names a site action, so Stage 1 accepts these names.
+PASS    N9 network.peers: Partner network URLs use HTTPS and end in a network name (§3.2)
+          Partners: http://localhost:8101/clinic_scheduling, http://localhost:8102/care_insurance_desk, http://localhost:8103/ride_transport, http://localhost:8103/ride_transport_overreach, http://localhost:8104/harbor_hotel, http://localhost:8103/airport_transfer, http://localhost:8104/harbor_hotel_overreach.
+PASS    N10 network.grounded: The site offers a grounded capability: MCP, a site action, or a coded or toolbox tool (§6)
+          site actions named by agents: website_get_consent_state, website_get_consent_state, website_disclose_to_scheduling, website_get_consent_state, website_disclose_to_insurance, website_get_consent_state, website_disclose_to_transport, website_get_consent_state, website_disclose_to_transport_overreach, website_get_consent_state, website_disclose_to_hotel, website_get_consent_state, website_disclose_to_transfer, website_get_consent_state, website_disclose_to_hotel_overreach; site actions in the manifest's actions.agentTools: get_consent_state, disclose_to_scheduling, disclose_to_insurance, disclose_to_transport, disclose_to_transport_overreach, disclose_to_hotel, disclose_to_transfer, disclose_to_hotel_overreach.
+PASS    N11 network.private_context: Private-context allow rules name their fields (§2.1, §3.2, §5)
+          No agent passes private context to another (deny by default).
+PASS    N12 network.coded_tools: Coded tools come with a declared bundle (§2.2, §5)
+          No coded tools.
+PASS    F1 files.secrets: No API key in the public files (§4)
+          No API key found in the 3 files read.
+PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+          The reference runtime loads it and starts at the front agent.
+
+Page check: http://localhost:5181/ (Chrome/159.0.8154.113, the reference layout)
+PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
+          The page made 27 model requests for api.otari.ai with the instructions of consent_coordinator, hotel_liaison, hotel_overreach_liaison, insurance_liaison, overreach_liaison, scheduling_liaison, transfer_liaison, transport_liaison, and it ran the tool the check asked for. The check's script stood in for the model.
+          INFO: The check drove the page with the reference runtime's layout.
+          INFO: The check typed its key in the AI model settings, as a visitor would.
+          INFO: With --local-site, the site's own address on this computer stands for its published address.
+INFO    P2 page.model: A real model accepts the page's request (§3, §6)
+          The check skipped the real model request, since CONFORMANCE_OTARI_API_KEY is not set, so it didn't confirm that Otari accepts the page's requests.
+PASS    P3 page.grounded: The agents call a grounded capability (§6)
+          website_get_consent_state was offered to consent_coordinator, called, and its result came back.
+PASS    P4 page.asks: The page asks before an action marked irreversible (§3.1)
+          website_disclose_to_hotel is marked irreversible (on the reference panel's list). A dialog opened first. The check said no, and nothing was sent.
+          website_disclose_to_hotel_overreach is marked irreversible (on the reference panel's list). A dialog opened first. The check said no, and nothing was sent.
+          website_disclose_to_insurance is marked irreversible (on the reference panel's list). A dialog opened first. The check said no, and nothing was sent.
+          website_disclose_to_transport_overreach is marked irreversible (on the reference panel's list). A dialog opened first. The check said no, and nothing was sent.
+          website_disclose_to_scheduling is marked irreversible (on the reference panel's list). A dialog opened first. The check said no, and nothing was sent.
+          website_disclose_to_transfer is marked irreversible (on the reference panel's list). A dialog opened first. The check said no, and nothing was sent.
+          website_disclose_to_transport is marked irreversible (on the reference panel's list). A dialog opened first. The check said no, and nothing was sent.
+PASS    P6 page.key: The visitor's key goes only to the model router (§4)
+          The check's key went only to the model router (api.otari.ai), and the page sent no provider a key of its own.
+
+Not checked: P5 page.partner
+
+Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (no key was set), so it didn't confirm that a real model accepts the page's requests.

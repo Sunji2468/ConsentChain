@@ -1,0 +1,25 @@
+Partner network: http://localhost:8102/care_insurance_desk
+Caller origin: http://localhost:5181
+Read: http://localhost:8102/agent-manifest.json (200)
+Read: http://localhost:8102/care_insurance_desk.network.json (200)
+Read: http://localhost:8102/links.json (200)
+Read: http://localhost:8102/bridge/action-bridge.html (200)
+Read: http://localhost:8102/runtime/action-bridge.js (200)
+Read: http://localhost:8102/bridge/agent-manifest.json (200)
+Read: http://localhost:8102/bridge/bridge-actions.js (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge loads http://localhost:8102/bridge/bridge-actions.js. The partner's agents get the reads in it that list this site's origin or "*" in callerOrigins, are in the partner's actions.agentTools, and that each agent lists in its tools. Each runs in a hidden frame on the partner's origin.
+Its front agent's instructions start: "You are the Fictional Care Insurance Desk in a fictional demonstration. Nothing you do is real."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - coverage_desk (front agent): model alibaba/qwen3.8-flash, max_steps 6
+      website action get_accepted_plans, if the partner's bridge shares it with this site
+  links.json: none
+
+Add to this site:
+  allowed_peers in agent-manifest.json: "http://localhost:8102"
+  tools of the calling agent: "http://localhost:8102/care_insurance_desk"
+  link_labels in the .hocon: "http://localhost:8102/care_insurance_desk": "Fictional Care Insurance Desk" (suggested; write your own)
+  Tool name the model sees: care_insurance_desk
+
+OK: http://localhost:8102/care_insurance_desk can be called from http://localhost:5181.

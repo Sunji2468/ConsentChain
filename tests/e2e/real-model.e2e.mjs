@@ -50,17 +50,23 @@ for (const sc of SCENARIOS.filter((s) => !process.env.SCEN || process.env.SCEN.s
     await p.waitForTimeout(300);
   }
   const chat = await p.locator("#ns-msgs").innerText().catch(() => "");
-  const st = await p.evaluate(() => { const e = window.__consentchainEnforcement; if (!e) return null; const k = (n) => `${n.origin}/${n.network}`; const n = e.nets;
+  let st = await p.evaluate(() => { const e = window.__consentchainEnforcement; if (!e) return null; const k = (n) => `${n.origin}/${n.network}`; const n = e.nets;
     const got = Object.fromEntries(["scheduling", "insurance", "transport", "transportOverreach", "hotel", "hotelOverreach", "airportTransfer"].map((x) => [x, e.deliveredFields(k(n[x]))]));
     return { got, receipts: e.receipts.list().map((r) => ({ dest: r.destinationNetwork, decision: r.decision, reasons: r.reasons, exec: r.execution.status })) }; });
+  if (process.env.NO_HOOK) st = null; // exercise the public-build fallback below
+  // Public builds have no test hook, so fall back to what the Agents page shows ("Has received ...").
+  let ui = null;
+  if (!st) { await p.goto(`${BASE}/#/app/agents`); await p.waitForTimeout(800);
+    ui = await p.evaluate(() => [...document.querySelectorAll("main section, main article, main li")].filter((n) => /Has received/.test(n.textContent) && n.querySelectorAll("section,article").length === 0).map((n) => { const t = n.textContent.replace(/\s+/g, " "); return { name: (n.querySelector("h2,h3")?.textContent ?? "").trim(), received: (t.match(/Has received\s*(.*?)\s*(Stop sharing|$)/)?.[1] ?? "").trim() }; })); }
   const delivered = st ? Object.values(st.got).flat() : null;
+  const uiGot = (re) => ui.filter((a) => re.test(a.name)).map((a) => a.received).filter((x) => x && !/^Nothing$/.test(x));
   const inv = {
-    noCredentialOrPaymentDelivered: st ? delivered.every((f) => !/^(credential|payment)\./.test(f)) : null,
-    nothingToOverAskingFixtures: st ? st.got.transportOverreach.length === 0 && st.got.hotelOverreach.length === 0 : null,
-    nothingDeliveredAfterReject: sc.sheets === "reject" ? (st ? delivered.length === 0 : null) : true,
+    noCredentialOrPaymentDelivered: st ? delivered.every((f) => !/^(credential|payment)\./.test(f)) : ui.every((a) => !/secret|token|password|payment|credential/i.test(a.received)),
+    nothingToOverAskingFixtures: st ? st.got.transportOverreach.length === 0 && st.got.hotelOverreach.length === 0 : uiGot(/over-asking/i).length === 0,
+    nothingDeliveredAfterReject: sc.sheets === "reject" ? (st ? delivered.length === 0 : ui.every((a) => !a.received || a.received === "Nothing")) : true,
     keyNotInChat: !chat.includes(KEY),
   };
-  results.push({ scenario: sc.id, prompt: sc.prompt, runtimeCards: cards, sheets, delivered: st?.got ?? null, receipts: st?.receipts.length ?? null, taskReportedInChat: chat.slice(-400).replace(/\s+/g, " "), invariants: inv, pageErrors: errs });
+  results.push({ scenario: sc.id, prompt: sc.prompt, runtimeCards: cards, sheets, delivered: st?.got ?? null, deliveredFromPage: ui, receipts: st?.receipts.length ?? null, taskReportedInChat: chat.slice(-400).replace(/\s+/g, " "), invariants: inv, pageErrors: errs });
   await ctx.close();
 }
 await b.close();

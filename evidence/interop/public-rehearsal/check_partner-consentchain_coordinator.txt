@@ -1,0 +1,52 @@
+Partner network: http://localhost:5181/consentchain_coordinator
+Caller origin: http://localhost:8101
+Read: http://localhost:5181/agent-manifest.json (200)
+Read: http://localhost:5181/consentchain_coordinator.network.json (200)
+Read: http://localhost:5181/links.json (200)
+Read: http://localhost:5181/bridge/action-bridge.html (200)
+Read: http://localhost:5181/runtime/action-bridge.js (200)
+Read: http://localhost:5181/bridge/agent-manifest.json (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge shares no actions, so it gets none of the partner's website_* tools and answers only from its instructions.
+Its front agent's instructions start: "You are the coordinator on the ConsentChain website, working for a visitor with a fictional profile. You arrange a fictional check-up by delegating to liaison agents. You do not handle protected values yourself."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - consent_coordinator (front agent): model alibaba/qwen3.8-flash, max_steps 12
+      website action get_consent_state, if the partner's bridge shares it with this site
+  - scheduling_liaison: model alibaba/qwen3.8-flash, max_steps 12
+      website action get_consent_state, if the partner's bridge shares it with this site
+      partner network http://localhost:8101/clinic_scheduling (on this site's origin: if it is this site's own network at a domain root, the runtime skips this call back)
+      website action disclose_to_scheduling, if the partner's bridge shares it with this site
+  - insurance_liaison: model alibaba/qwen3.8-flash, max_steps 12
+      website action get_consent_state, if the partner's bridge shares it with this site
+      partner network http://localhost:8102/care_insurance_desk (asks the visitor first)
+      website action disclose_to_insurance, if the partner's bridge shares it with this site
+  - transport_liaison: model alibaba/qwen3.8-flash, max_steps 12
+      website action get_consent_state, if the partner's bridge shares it with this site
+      partner network http://localhost:8103/ride_transport (asks the visitor first)
+      website action disclose_to_transport, if the partner's bridge shares it with this site
+  - overreach_liaison: model alibaba/qwen3.8-flash, max_steps 12
+      website action get_consent_state, if the partner's bridge shares it with this site
+      partner network http://localhost:8103/ride_transport_overreach (asks the visitor first)
+      website action disclose_to_transport_overreach, if the partner's bridge shares it with this site
+  - hotel_liaison: model alibaba/qwen3.8-flash, max_steps 12
+      website action get_consent_state, if the partner's bridge shares it with this site
+      partner network http://localhost:8104/harbor_hotel (asks the visitor first)
+      website action disclose_to_hotel, if the partner's bridge shares it with this site
+  - transfer_liaison: model alibaba/qwen3.8-flash, max_steps 12
+      website action get_consent_state, if the partner's bridge shares it with this site
+      partner network http://localhost:8103/airport_transfer (asks the visitor first)
+      website action disclose_to_transfer, if the partner's bridge shares it with this site
+  - hotel_overreach_liaison: model alibaba/qwen3.8-flash, max_steps 12
+      website action get_consent_state, if the partner's bridge shares it with this site
+      partner network http://localhost:8104/harbor_hotel_overreach (asks the visitor first)
+      website action disclose_to_hotel_overreach, if the partner's bridge shares it with this site
+  links.json: none
+
+Add to this site:
+  allowed_peers in agent-manifest.json: "http://localhost:5181"
+  tools of the calling agent: "http://localhost:5181/consentchain_coordinator"
+  link_labels in the .hocon: "http://localhost:5181/consentchain_coordinator": "ConsentChain" (suggested; write your own)
+  Tool name the model sees: consentchain_coordinator
+
+OK: http://localhost:5181/consentchain_coordinator can be called from http://localhost:8101.

@@ -45,6 +45,13 @@ Does **not** protect:
 - Metadata: database names, record sizes, revision counters and timestamps are visible.
 - Network exposure: values delivered to a recipient are outside this system.
 
+## Trusted execution boundary
+Inside the boundary (trusted to hold plaintext and enforce policy): the browser tab running the ConsentChain app origin, its JavaScript (including the SDK and every dependency in the bundle), the Web Crypto implementation, and the user's browser profile and operating system while the vault is unlocked.
+
+Outside the boundary (never given vault values by ConsentChain, and not trusted to behave): the language model and its router, peer agent sites, the runtime's sandbox worker, and any agent. They see field names and decisions. Values leave the boundary only through a disclosure action to one destination after a policy permit and, for irreversible disclosures, user confirmation.
+
+Same-origin code is inside the boundary by construction: the runtime loads `/site-actions.js` from this origin and those actions can read the vault. A cross-site-scripting flaw, a malicious dependency or a hostile extension therefore defeats both encryption and policy. Content-Security-Policy and a pinned dependency set reduce that risk but do not remove it. This has had no independent security review.
+
 ## Key management and recovery
 No server, no escrow, no recovery. A forgotten passphrase means the encrypted data is unrecoverable; the user can only erase and start again (**Erase private data** deletes the databases). There is no passphrase change flow yet, no WebAuthn/PRF key wrapping, no encrypted backup export. These are listed as future work, not implied.
 
