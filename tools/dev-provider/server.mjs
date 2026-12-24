@@ -112,6 +112,7 @@ const server = http.createServer(async (req, res) => {
   };
   if (req.method === "OPTIONS") { res.writeHead(204, cors).end(); return; }
   const url = new URL(req.url, "http://x");
+  if (req.method === "GET" && /\/models$/.test(url.pathname)) { res.writeHead(200, { ...cors, "Content-Type": "application/json" }).end(JSON.stringify({ object: "list", data: [{ id: "scripted", object: "model" }, { id: "consentchain-scripted-dev", object: "model" }] })); return; }
   if (req.method === "GET" && url.pathname === "/__seen") { res.writeHead(200, { ...cors, "Content-Type": "application/json" }).end(JSON.stringify(seen)); return; }
   if (req.method === "POST" && url.pathname === "/__reset") { seen.length = 0; res.writeHead(204, cors).end(); return; }
   if (req.method === "GET" && url.pathname.endsWith("/models")) { res.writeHead(200, { ...cors, "Content-Type": "application/json" }).end(JSON.stringify({ data: [{ id: MODEL }] })); return; }
