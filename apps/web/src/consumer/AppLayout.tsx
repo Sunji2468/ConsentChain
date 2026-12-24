@@ -34,7 +34,7 @@ export function AppLayout() {
           <div className="rail-foot">
             <span className="fiction-tag">{priv ? "Private mode" : "Fictional data only"}</span>
             <div className="row"><ThemeButton /></div>
-            <Link className="ws-switch" to="/flow"><IconCode className="" /> Developer workspace</Link>
+            <Link className="ws-switch" to="/flow"><IconCode /> Developer workspace</Link>
           </div>
         </aside>
         <div>

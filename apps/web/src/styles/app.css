@@ -605,7 +605,7 @@ select { min-width: 0; max-width: 100%; }
 .empty { border: 1px dashed var(--line-strong); border-radius: 14px; padding: 1.5rem; text-align: center; background: var(--surface); }
 .act li { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .5rem 0; border-bottom: 1px solid var(--line); }
 .navbadge { display: inline-flex; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: var(--cobalt); color: #fff; font-size: .75rem; font-weight: 700; align-items: center; justify-content: center; margin-left: auto; }
-.ws-switch { font-size: .82rem; color: var(--muted); }
+.ws-switch { display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem; color: var(--muted); }
 .h-sm { font-size: 1.1rem; margin: 1.75rem 0 .5rem; }
 .rules-list { margin: 0; padding-left: 1.2rem; display: grid; gap: .6rem; } .rules-list li button { margin-left: .6rem; }
 .alist { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .75rem; } .acard { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 1rem 1.15rem; display: grid; gap: .5rem; } .acard h2 { font-size: 1.05rem; margin: 0; }
@@ -622,3 +622,4 @@ fieldset { min-width: 0; }
 @media (max-width: 480px) { .boot-card { padding: 1rem; } .boot, .welcome { padding: .5rem; } }
 .plain { grid-template-columns: minmax(0, 1fr); }
 .act li, .act li > span { min-width: 0; overflow-wrap: anywhere; }
+.ws-switch svg { width: 18px; height: 18px; flex: none; }
