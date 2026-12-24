@@ -7,6 +7,7 @@ import { Directory } from "./pages/Directory";
 import { Grants } from "./pages/Grants";
 import { Receipts } from "./pages/Receipts";
 import { Stub } from "./pages/Stub";
+import { Lab } from "./pages/Lab";
 import { ConsentHost } from "./components/ConsentSheet";
 
 export function App() {
@@ -19,7 +20,7 @@ export function App() {
         <Route path="/directory" element={<Directory />} />
         <Route path="/grants" element={<Grants />} />
         <Route path="/receipts" element={<Receipts />} />
-        <Route path="/lab" element={<Stub title="ConsentLab">ConsentLab is built in a later phase (scenario runner with scripted, deterministic and model-driven runs). The policy engine it will drive already exists and is tested in <code>packages/consentchain-sdk</code>.</Stub>} />
+        <Route path="/lab" element={<Lab />} />
         <Route path="/developers" element={<Stub title="Developers">The developer playground ships in a later phase. The reusable policy package is in <code>packages/consentchain-sdk</code>; the published manifest is at <a href="/agent-manifest.json">/agent-manifest.json</a>.</Stub>} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

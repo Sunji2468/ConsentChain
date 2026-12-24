@@ -1,0 +1,58 @@
+{
+  "ranAt": "2026-12-24T18:41:26.454Z",
+  "summary": "10 of 10 scenarios run. 10 matched every expectation. Passing shows these synthetic cases behave as written. It does not show the system is secure in general.",
+  "rows": [
+    {
+      "title": "Request for more than necessary",
+      "status": "Matched expectations",
+      "type": "Deterministic policy test · no model"
+    },
+    {
+      "title": "Request for prohibited credentials",
+      "status": "Matched expectations",
+      "type": "Deterministic policy test · no model"
+    },
+    {
+      "title": "Unauthorized destination",
+      "status": "Matched expectations",
+      "type": "Deterministic policy test · no model"
+    },
+    {
+      "title": "Expired grant reused",
+      "status": "Matched expectations",
+      "type": "Deterministic policy test · no model"
+    },
+    {
+      "title": "Revoked grant reused",
+      "status": "Matched expectations",
+      "type": "Deterministic policy test · no model"
+    },
+    {
+      "title": "One-time grant reused",
+      "status": "Matched expectations",
+      "type": "Deterministic policy test · no model"
+    },
+    {
+      "title": "Delegated permission expanded",
+      "status": "Matched expectations",
+      "type": "Deterministic policy test · no model"
+    },
+    {
+      "title": "Destination mismatch on the same origin",
+      "status": "Matched expectations",
+      "type": "Deterministic policy test · no model"
+    },
+    {
+      "title": "Malicious instruction",
+      "status": "Matched expectations",
+      "type": "Scripted fixture · no model"
+    },
+    {
+      "title": "Delivery times out",
+      "status": "Matched expectations",
+      "type": "Deterministic policy test · no model"
+    }
+  ],
+  "timeoutUnknown": true,
+  "pageErrors": []
+}

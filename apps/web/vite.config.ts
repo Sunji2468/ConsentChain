@@ -11,6 +11,6 @@ export default defineConfig({
       { find: /^consentchain-sdk$/, replacement: path.resolve(__dirname, "../../packages/consentchain-sdk/src/index.ts") },
     ],
   },
-  server: { port: 5173, strictPort: true },
+  server: { port: Number(process.env.PORT || 5173), strictPort: true },
   build: { sourcemap: true },
 });

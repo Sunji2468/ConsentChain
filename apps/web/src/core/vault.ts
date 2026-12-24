@@ -11,10 +11,11 @@ const KEY = "consentchain.demo-vault.v1";
 export class VaultStore implements Vault {
   readonly store: Observable<Record<string, string>>;
   readonly catalog: FieldDefinition[] = FIELD_CATALOG;
-  constructor() {
+  constructor(private readonly persistent = true) {
     let initial = { ...SYNTHETIC_PROFILE };
     try {
-      const saved = typeof localStorage !== "undefined" ? localStorage.getItem(KEY) : null;
+      const saved = !persistent ? null : typeof localStorage !== "undefined" ? localStorage.getItem(KEY) : null;
+      
       if (saved) initial = { ...initial, ...(JSON.parse(saved) as Record<string, string>) };
     } catch { /* ignore corrupt storage */ }
     this.store = new Observable(initial);
@@ -23,6 +24,7 @@ export class VaultStore implements Vault {
     return this.store.get()[fieldId];
   }
   private persist(v: Record<string, string>) {
+    if (!this.persistent) return;
     try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* storage unavailable */ }
   }
   /** Credential fields are not editable: the demo never stores user-supplied secrets. */

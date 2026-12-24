@@ -9,7 +9,7 @@
     "apps/*"
   ],
   "scripts": {
-    "test": "npm run test -w consentchain-sdk",
+    "test": "npm run test -w consentchain-sdk && npm run test -w @consentchain/web",
     "build:sdk": "npm run build -w consentchain-sdk",
     "dev": "npm run dev -w @consentchain/web",
     "typecheck": "npm run typecheck --workspaces --if-present"

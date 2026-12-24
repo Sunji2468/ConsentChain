@@ -39,9 +39,9 @@ export const ORIGINS = {
 /** The trusted enforcement boundary of the web app. Policy decisions and vault reads happen only here. */
 export class Enforcement {
   readonly nets: DemoNetworks = demoNetworks(ORIGINS);
-  readonly vault = new VaultStore();
+  readonly vault: VaultStore;
   readonly flow = new FlowLog();
-  readonly receipts = new ReceiptLog();
+  readonly receipts: ReceiptLog;
   readonly sessionId = new Observable<string>(newSession());
   readonly pending = new Observable<readonly PendingConsent[]>([]);
   readonly inboxes = new Map<string, RecipientInbox>();
@@ -52,7 +52,13 @@ export class Enforcement {
   /** Label applied to events created next. ConsentLab sets this so fixtures are labelled. */
   eventSource: EventSource = "agent_runtime";
 
-  constructor() {
+  private readonly opts: { isolated?: boolean; now?: () => number; timeoutMs?: number };
+
+  /** isolated: synthetic default vault, no localStorage. now: injectable clock (ConsentLab expiry tests). timeoutMs: delivery timeout. */
+  constructor(opts: { isolated?: boolean; now?: () => number; timeoutMs?: number } = {}) {
+    this.opts = opts;
+    this.vault = new VaultStore(!opts.isolated);
+    this.receipts = new ReceiptLog(opts.now);
     for (const n of [this.nets.scheduling, this.nets.insurance, this.nets.transport, this.nets.transportOverreach]) {
       this.inboxes.set(idKey(n), new RecipientInbox(n));
     }
@@ -61,7 +67,7 @@ export class Enforcement {
   }
 
   private makeEngine(): ConsentEngine {
-    const engine = new ConsentEngine({ catalog: FIELD_CATALOG, consequentialOperations: ["pay_deposit"], maxRequestsPerSession: 120 });
+    const engine = new ConsentEngine({ catalog: FIELD_CATALOG, consequentialOperations: ["pay_deposit"], maxRequestsPerSession: 120, now: this.opts.now });
     engine.subscribe((e) => {
       this.version.update((v) => v + 1);
       if (e.type === "grant_issued") {
@@ -94,7 +100,7 @@ export class Enforcement {
   }
 
   private makeBroker(): DisclosureBroker {
-    return new DisclosureBroker({ engine: this.engine, vault: this.vault, sinks: this.inboxes, receipts: this.receipts, timeoutMs: 5000 });
+    return new DisclosureBroker({ engine: this.engine, vault: this.vault, sinks: this.inboxes, receipts: this.receipts, timeoutMs: this.opts.timeoutMs ?? 5000 });
   }
 
   /**
@@ -176,8 +182,8 @@ export class Enforcement {
     this.engine = this.makeEngine();
     this.broker = this.makeBroker();
     this.receipts.list(); // receipts log is replaced below
-    (this as { receipts: ReceiptLog }).receipts = new ReceiptLog();
-    this.broker = new DisclosureBroker({ engine: this.engine, vault: this.vault, sinks: this.inboxes, receipts: this.receipts, timeoutMs: 5000 });
+    (this as { receipts: ReceiptLog }).receipts = new ReceiptLog(this.opts.now);
+    this.broker = new DisclosureBroker({ engine: this.engine, vault: this.vault, sinks: this.inboxes, receipts: this.receipts, timeoutMs: this.opts.timeoutMs ?? 5000 });
     for (const i of this.inboxes.values()) i.clear();
     this.flow.clear();
     this.sessionId.set(newSession());
