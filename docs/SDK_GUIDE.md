@@ -30,5 +30,8 @@ Publishing needs your approval and an npm login. Run `npm run prepublishOnly -w 
 ## Minimal example
 `examples/minimal-agent/agent.ts` (`npm run example`), covered by `packages/consentchain-sdk/test/example.test.ts`.
 
+## Persistence
+See the Persistence section of `packages/consentchain-sdk/README.md` and docs/STORAGE_ARCHITECTURE.md. Use `ConsentPersistence.request` instead of `broker.request` once you store state, so a use is reserved and saved before a value is read.
+
 ## Limits
 In-memory state, no persistence, no trusted clock, no network transport for sinks, no protection for code outside the boundary you build. See the package README.

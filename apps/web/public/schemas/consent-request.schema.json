@@ -1,86 +1,82 @@
 {
-  "$ref": "#/definitions/consent-request",
-  "definitions": {
-    "consent-request": {
+  "title": "consent-request",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "principal": {
       "type": "object",
       "properties": {
-        "requestId": {
-          "type": "string",
-          "minLength": 1
-        },
-        "principal": {
-          "type": "object",
-          "properties": {
-            "origin": {
-              "type": "string"
-            },
-            "network": {
-              "type": "string",
-              "pattern": "^[A-Za-z0-9_.-]{1,80}$"
-            }
-          },
-          "required": [
-            "origin",
-            "network"
-          ],
-          "additionalProperties": false
-        },
-        "destination": {
-          "type": "object",
-          "properties": {
-            "origin": {
-              "type": "string"
-            },
-            "network": {
-              "type": "string",
-              "pattern": "^[A-Za-z0-9_.-]{1,80}$"
-            }
-          },
-          "required": [
-            "origin",
-            "network"
-          ],
-          "additionalProperties": false
-        },
-        "operation": {
-          "type": "string",
-          "pattern": "^[a-z][a-z0-9_]{0,63}$"
-        },
-        "purpose": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 120
-        },
-        "fields": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "minItems": 1,
-          "maxItems": 32
-        },
-        "grantId": {
+        "origin": {
           "type": "string"
         },
-        "sessionId": {
+        "network": {
           "type": "string",
-          "minLength": 1
-        },
-        "confirmationDigest": {
-          "type": "string"
+          "pattern": "^[A-Za-z0-9_.-]{1,80}$"
         }
       },
       "required": [
-        "requestId",
-        "principal",
-        "destination",
-        "operation",
-        "purpose",
-        "fields",
-        "sessionId"
+        "origin",
+        "network"
       ],
       "additionalProperties": false
+    },
+    "destination": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "type": "string"
+        },
+        "network": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]{1,80}$"
+        }
+      },
+      "required": [
+        "origin",
+        "network"
+      ],
+      "additionalProperties": false
+    },
+    "operation": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "fields": {
+      "minItems": 1,
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "grantId": {
+      "type": "string"
+    },
+    "sessionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "confirmationDigest": {
+      "type": "string"
     }
   },
-  "$schema": "http://json-schema.org/draft-07/schema#"
+  "required": [
+    "requestId",
+    "principal",
+    "destination",
+    "operation",
+    "purpose",
+    "fields",
+    "sessionId"
+  ],
+  "additionalProperties": false
 }

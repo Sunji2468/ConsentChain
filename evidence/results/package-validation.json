@@ -1,0 +1,74 @@
+{
+ "status": "passed",
+ "ranAt": "2026-12-24T21:28:54.973Z",
+ "node": "v22.24.0",
+ "sdkVersion": "0.1.0",
+ "published": false,
+ "checks": [
+  {
+   "name": "tarball has only dist, README, LICENSE, CHANGELOG, package.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tarball has no tests, sources, maps or env files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "one runtime dependency (zod)",
+   "ok": true,
+   "detail": "{\"zod\":\"^4.6.7\"}"
+  },
+  {
+   "name": "no install scripts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A. clean project installs the tarball",
+   "ok": true,
+   "detail": "\nadded 2 packages in 396ms\n"
+  },
+  {
+   "name": "A. README-style quickstart runs in Node ESM",
+   "ok": true,
+   "detail": "ok permit deny deny deny\n"
+  },
+  {
+   "name": "B. strict TypeScript compiles (NodeNext, skipLibCheck off), subpaths resolve",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B. strict TypeScript compiles (Bundler, skipLibCheck off), subpaths resolve",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C. Vite bundles the root and web-storage subpath",
+   "ok": true,
+   "detail": "vite v5.4.21 building for production...\ntransforming...\n✓ 107 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.08 kB │ gzip:  0.09 kB\ndist/assets/index-DP1E55TZ.js  105.32 kB │ gzip: 31.47 kB\n✓ built in 446ms\n"
+  },
+  {
+   "name": "D. CommonJS require() behavior recorded (package is ESM only)",
+   "ok": true,
+   "detail": "require failed: ERR_PACKAGE_PATH_NOT_EXPORTED"
+  },
+  {
+   "name": "E. publint",
+   "ok": true,
+   "detail": "Running publint v0.3.25 for /var/folders/6m/cfzq9lpx6wq9p856txs8jb940000gn/T/cc-validate-RjY33G/consentchain-sdk-0.1.0.tgz...\nUnpacking tarball...\nLinting...\nAll good!"
+  },
+  {
+   "name": "E. are-the-types-wrong (esm-only profile)",
+   "ok": true,
+   "detail": "ion.md\n\n\n\"consentchain-sdk\"\n\nnode16 (from ESM): 🟢 (ESM)\nbundler: 🟢 \nnode10: (ignored) 🟢 \nnode16 (from CJS): (ignored) ⚠️ ESM (dynamic import only)\n\n***********************************\n\n\"consentchain-sdk/nsdeploy\"\n\nnode16 (from ESM): 🟢 (ESM)\nbundler: 🟢 \nnode10: (ignored) 💀 Resolution failed\nnode16 (from CJS): (ignored) ⚠️ ESM (dynamic import only)\n\n***********************************\n\n\"consentchain-sdk/web-storage\"\n\nnode16 (from ESM): 🟢 (ESM)\nbundler: 🟢 \nnode10: (ignored) 💀 Resolution failed\nnode16 (from CJS): (ignored) ⚠️ ESM (dynamic import only)\n\n***********************************\n"
+  },
+  {
+   "name": "F. npm audit (production deps of an installed copy)",
+   "ok": true,
+   "detail": "found 0 vulnerabilities\n"
+  }
+ ]
+}

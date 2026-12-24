@@ -1,174 +1,172 @@
 {
-  "$ref": "#/definitions/receipt",
-  "definitions": {
-    "receipt": {
+  "title": "receipt",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "disclosure",
+        "delegation"
+      ]
+    },
+    "id": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "requestId": {
+      "type": "string"
+    },
+    "sessionId": {
+      "type": "string"
+    },
+    "requestingNetwork": {
+      "type": "string"
+    },
+    "destinationOrigin": {
+      "type": "string"
+    },
+    "destinationNetwork": {
+      "type": "string"
+    },
+    "operation": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "requestedFields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "approvedFields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "permit",
+        "deny",
+        "needs_consent"
+      ]
+    },
+    "policyReason": {
       "type": "object",
       "properties": {
-        "version": {
-          "type": "number",
-          "const": 1
-        },
-        "kind": {
-          "type": "string",
-          "enum": [
-            "disclosure",
-            "delegation"
-          ]
-        },
-        "id": {
+        "code": {
           "type": "string"
         },
-        "timestamp": {
-          "type": "integer"
-        },
-        "requestId": {
-          "type": "string"
-        },
-        "sessionId": {
-          "type": "string"
-        },
-        "requestingNetwork": {
-          "type": "string"
-        },
-        "destinationOrigin": {
-          "type": "string"
-        },
-        "destinationNetwork": {
-          "type": "string"
-        },
-        "operation": {
-          "type": "string"
-        },
-        "purpose": {
-          "type": "string"
-        },
-        "requestedFields": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "approvedFields": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "decision": {
-          "type": "string",
-          "enum": [
-            "permit",
-            "deny",
-            "needs_consent"
-          ]
-        },
-        "policyReason": {
-          "type": "object",
-          "properties": {
-            "code": {
-              "type": "string"
-            },
-            "text": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "code",
-            "text"
-          ],
-          "additionalProperties": false
-        },
-        "reasons": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "grantRef": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "grantChain": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "evaluation": {
-          "type": "object",
-          "properties": {
-            "completed": {
-              "type": "boolean",
-              "const": true
-            }
-          },
-          "required": [
-            "completed"
-          ],
-          "additionalProperties": false
-        },
-        "execution": {
-          "type": "object",
-          "properties": {
-            "status": {
-              "type": "string",
-              "enum": [
-                "not_attempted",
-                "delivered",
-                "failed",
-                "unknown"
-              ]
-            },
-            "detail": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "status"
-          ],
-          "additionalProperties": false
-        },
-        "disclosed": {
-          "type": "boolean"
-        },
-        "prevDigest": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "digest": {
+        "text": {
           "type": "string"
         }
       },
       "required": [
-        "version",
-        "id",
-        "timestamp",
-        "requestId",
-        "sessionId",
-        "requestingNetwork",
-        "destinationOrigin",
-        "destinationNetwork",
-        "operation",
-        "purpose",
-        "requestedFields",
-        "approvedFields",
-        "decision",
-        "policyReason",
-        "reasons",
-        "grantRef",
-        "grantChain",
-        "evaluation",
-        "execution",
-        "disclosed",
-        "prevDigest",
-        "digest"
+        "code",
+        "text"
       ],
       "additionalProperties": false
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "grantRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "grantChain": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "properties": {
+        "completed": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "completed"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_attempted",
+            "delivered",
+            "failed",
+            "unknown"
+          ]
+        },
+        "detail": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "disclosed": {
+      "type": "boolean"
+    },
+    "prevDigest": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "digest": {
+      "type": "string"
     }
   },
-  "$schema": "http://json-schema.org/draft-07/schema#"
+  "required": [
+    "version",
+    "id",
+    "timestamp",
+    "requestId",
+    "sessionId",
+    "requestingNetwork",
+    "destinationOrigin",
+    "destinationNetwork",
+    "operation",
+    "purpose",
+    "requestedFields",
+    "approvedFields",
+    "decision",
+    "policyReason",
+    "reasons",
+    "grantRef",
+    "grantChain",
+    "evaluation",
+    "execution",
+    "disclosed",
+    "prevDigest",
+    "digest"
+  ],
+  "additionalProperties": false
 }

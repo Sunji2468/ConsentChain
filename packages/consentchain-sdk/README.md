@@ -3,7 +3,7 @@
 Deterministic, field-level consent for AI agent networks. A model proposes a request; this code decides; the user owns the grants.
 It extends the Open Agentic Web reference runtime's consent, private-context and origin protections. It does not replace them and defines no new wire protocol.
 
-Status: **0.1.0, not published to npm.** Install from a checkout:
+Status: **0.1.0, not published to npm.** Versioning follows semver; while below 1.0 a minor version may change the API. Install from a checkout:
 
 ```bash
 npm run build:sdk && npm pack -w consentchain-sdk   # produces consentchain-sdk-0.1.0.tgz
@@ -30,6 +30,17 @@ const r = await broker.request({ requestId: "r1", principal: me, destination: de
 // r.summary is safe to show a model: decision, field names, reason, receipt id. It never contains values.
 ```
 
+## Install and compatibility
+ESM only, Node 18+ and modern browsers. `require("consentchain-sdk")` fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`; use `import` or dynamic `import()`. TypeScript needs `moduleResolution` of `node16`, `nodenext` or `bundler` to resolve the subpath exports (`consentchain-sdk/nsdeploy`, `consentchain-sdk/web-storage`). One runtime dependency: `zod` 4.
+## Persistence
+`ConsentPersistence` wraps the engine and broker so that grants, revocations, ended sessions, use counts and receipts survive a restart. A used one-time grant, a revoked grant and an expired grant do not come back after a reload. Rules it enforces: a use is reserved before a value is released, duplicate request ids return the first result without delivering again, a failed save denies the request with `PERSISTENCE_FAILURE` and nothing is delivered, a request interrupted by a crash is recorded as `unknown` and is not retried, and time never moves backwards across restarts.
+```ts
+const persistence = new ConsentPersistence({ store, engine, receipts });  // store: MemoryStateStore, or IndexedDbStateStore from "consentchain-sdk/web-storage"
+await persistence.open();
+await persistence.mutate((e) => e.issueGrant({ /* ... */ }));              // saved before it returns
+const result = await persistence.request(broker, rawRequest);              // reserve, deliver, settle, save
+```
+`consentchain-sdk/web-storage` also has `EncryptedIndexedDbStateStore` (AES-GCM, passphrase-derived key). Read docs/STORAGE_ARCHITECTURE.md for what it does and does not protect. Encryption does not defend against malicious script in the same page.
 ## API
 
 | Export | Purpose |
@@ -52,4 +63,4 @@ Decisions: `permit`, `deny`, `needs_consent`. Only `permit` releases anything, a
 - It cannot recall data already delivered. Purpose labels are checked constraints, not proof of recipient behavior.
 - It protects only requests that pass through the enforcement boundary you build with it. Same-origin malicious script, a compromised browser or agents outside the boundary are out of scope.
 - Local receipt hash links expose accidental edits only. They are not an independent audit record.
-- State is in memory. Persistence, multi-tab coordination and a trusted clock are the integrator's job.
+- The engine keeps state in memory. `ConsentPersistence` saves it through a `StateStore` you choose (see Persistence). A trusted clock and who may open the vault are still the integrator's job.
