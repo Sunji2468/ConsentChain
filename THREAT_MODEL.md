@@ -1,6 +1,6 @@
 # Threat model
 
-Status: design phase. Everything here describes the enforcement boundary that exists in this repository today.
+Status: updated after the phase 7 audit. It describes the enforcement boundary that exists in this repository today. Evidence is listed per threat; "not tested" means exactly that.
 
 ## Principle
 A model proposes. Deterministic code (`consentchain-sdk` `ConsentEngine`) decides. The user owns grants. A model never receives a protected value, so it cannot be argued into revealing one.
@@ -30,7 +30,12 @@ Vault values (synthetic in this project), grants, receipts, the visitor's infere
 | T8 | Protected values in prompts, URLs, telemetry, receipts | Values only flow vault -> broker -> sink. Receipts hold names only | `runtime.e2e.mjs` scans 86 provider messages and the receipts page for 11 synthetic values |
 | T9 | Timeout after a write begins | Outcome `unknown`, never retried, one-time use stays consumed | `broker.test.ts` |
 | T10 | Reviewed request is altered after approval | Consequential operations require a digest of the exact reviewed request | `engine.test.ts` |
-| T11 | Runaway requests | Per-session request budget; runtime enforces its own agent/remote limits | `engine.test.ts` |
+| T11 | Runaway requests | Per-session request budget; runtime enforces its own agent/remote limits | `engine.test.ts`, ConsentBench I-limits |
+| T13 | UI bypass: script calls actions directly | Decisions are made in `ConsentEngine`, not in UI state | `privacy-audit.e2e.mjs` |
+| T14 | Disclosure without the visitor seeing destination and arguments | Actions are `irreversible`; page confirms via `onActionConfirm` | `confirm.e2e.mjs` |
+| T15 | Descriptor inspection contacts an unapproved origin through a redirect | Redirects are not followed | code review; no test |
+| T16 | Look-alike network on the same origin | Grants bind to origin and network name | ConsentLab 8, ConsentBench F-isolation |
+| T17 | Foreign site runs our network and reaches private context | Our site shares no actions through its bridge; the foreign visitor gets no values | `interop.e2e.mjs` |
 | T12 | User key leaks to a peer | Not handled by ConsentChain. Reference runtime sends the key only to the selected router | Reference runtime spec section 4 |
 
 ## Out of scope / not claimed
@@ -50,4 +55,5 @@ Vault values (synthetic in this project), grants, receipts, the visitor's infere
 4. After revoke, the next request using the grant (or any descendant) is denied.
 5. A child grant never exceeds its parent on any dimension.
 6. Unknown outcomes are reported as unknown and not retried.
-7. Baseline runtime protections stay enabled (runtime files byte-identical to the upstream commit).
+7. Baseline runtime protections stay enabled (runtime files byte-identical to the upstream commit: `diff -r`).
+8. Every disclosure the policy allows is confirmed by the visitor with destination and exact fields shown.

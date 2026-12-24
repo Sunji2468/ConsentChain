@@ -1,20 +1,40 @@
 # ConsentChain
-Field-level consent, delegation limits, revocation and inspectable receipts for AI agents on the Open Agentic Web. All data is fictional.
 
-Status: design-phase checkpoint. See LIMITATIONS.md.
+Field-level consent, delegation limits, revocation and inspectable receipts for AI agents on the Open Agentic Web. All demonstration data is fictional.
 
-## Run locally
+A model proposes a request. Deterministic code decides. The user owns the grants.
+ConsentChain extends the reference runtime's consent, private-context and origin protections. It defines no new wire protocol.
+
+**Status:** working prototype for the Open Agentic Web Challenge. Not independently audited. No public deployment yet. Real-model behavior is unverified (see LIMITATIONS.md).
+
+## What is here
+| Path | What |
+|---|---|
+| `packages/consentchain-sdk` | Reusable policy engine, broker, receipts, runtime adapter (61 tests). Not published to npm |
+| `apps/web` | React site. It is also an agentic site: manifest, resolved network, site actions, unmodified reference runtime |
+| `peers/` | Three separately published fictional peer sites (four networks, one with a controlled over-asking test fixture) |
+| `bench/` | ConsentBench: 160 cases, baseline comparison, mutation checks |
+| `tests/e2e`, `tests/interop` | Chrome tests against the real runtime and real peer origins |
+| `evidence/` | Recorded results, organizer conformance output, screenshots |
+| `docs/` | ARCHITECTURE, SDK_GUIDE, INTEROPERABILITY_GUIDE, DEMO_GUIDE, BENCHMARK_METHODOLOGY, SECURITY_AUDIT, DEPLOYMENT |
+
+Root documents: THREAT_MODEL.md, SPEC_COMPLIANCE.md, LIMITATIONS.md, SECURITY.md.
+
+## Run it
 ```bash
 npm install
-node scripts/dev-peers.mjs        # 3 peer origins (8101-8103) + scripted dev provider (8790, not an LLM)
-npm run dev                        # http://localhost:5173
-npm test                           # SDK unit tests
-node tests/e2e/runtime.e2e.mjs     # real runtime, real peers, leak scan (needs system Chrome)
-scripts/build-networks.sh --check  # organizer build script check; REF=/path/to/agentic-web
+node scripts/dev-peers.mjs        # peer origins 8101-8103 and the scripted dev provider on 8790 (NOT a language model)
+npm run dev                        # http://localhost:5173 (set PORT=5180 if 5173 is taken)
 ```
-For a real model, remove `apps/web/.env.development`, open "AI model settings" in the runtime panel and enter your own provider and key.
+Open the site, choose **Launch interactive demo**, then **Start scenario** and press **Run this step**. To run the real agent network without a key, use the scripted dev provider (enabled by `apps/web/.env.development`). For a real model, run with `VITE_DEV_PROVIDER=` empty and enter your own provider and key in the runtime's *AI model settings*.
 
-## Layout
-`packages/consentchain-sdk` policy engine, broker, receipts, runtime adapter. `packages/demo-fixtures` synthetic data. `apps/web` React site and agent-site files. `peers/` separately published networks. `tools/` dev provider and vendored organizer server. `evidence/` screenshots and results. Docs: THREAT_MODEL.md, SPEC_COMPLIANCE.md, LIMITATIONS.md.
+## Verify it
+```bash
+npm test                                   # SDK (61) + ConsentLab harness incl. mutation tests (3)
+npm run bench && npm run bench:mutation    # 160 cases; 8 deliberately broken engines must be caught
+npm run secret-scan
+BASE=http://localhost:5180 node tests/e2e/runtime.e2e.mjs     # also: delegation lab playground interop confirm privacy-audit a11y
+scripts/build-networks.sh --check          # organizer build script; REF=/path/to/agentic-web clone
+```
 
-License: Apache-2.0 (matches the reference runtime). The `consentchain-sdk` package name was unclaimed on npm when checked.
+License: Apache-2.0 (matches the reference runtime, which keeps its own LICENSE). The reference runtime in `apps/web/public/runtime` is copied unchanged from `cognizant-ai-labs/agentic-web` commit `287d599`.
