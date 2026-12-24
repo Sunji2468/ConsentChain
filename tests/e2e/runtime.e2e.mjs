@@ -28,7 +28,7 @@ await turn("Arrange my check-up with scheduling, insurance and transport.", (d) 
 // The over-asking fixture asks for a credential. Policy denies outright (no consent prompt can grant a credential).
 await turn("Ask the over-asking ride fixture what it needs and request it.", (d) => d.locator("button", { hasText: /^Reject/ }).click());
 await p.goto(`${BASE}/#/receipts`); await p.waitForTimeout(500);
-result.receiptsText = await p.locator("main").innerText();
+result.receiptsText = await p.locator("main").textContent(); // includes collapsed details, so hidden DOM is scanned too
 const seen = await (await fetch(`${PROVIDER}/__seen`)).json();
 const blob = seen.map((m) => m.text).join("\n");
 result.providerMessages = seen.length;

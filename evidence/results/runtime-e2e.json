@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-24T18:24:51.395Z",
+  "ranAt": "2026-12-24T18:25:34.468Z",
   "provider": "consentchain-scripted-dev (NOT an LLM)",
   "origins": [],
   "consentSheets": 3,
@@ -7,6 +7,6 @@
   "providerMessages": 86,
   "leaks": [],
   "receiptLeaks": [],
-  "receiptCount": 0,
-  "credentialDenied": false
+  "receiptCount": 14,
+  "credentialDenied": true
 }
