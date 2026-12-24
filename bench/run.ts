@@ -173,6 +173,23 @@ async function overhead() {
   return out;
 }
 
+// ---- External cases -----------------------------------------------------------------------------------------------------------------
+// BENCH_EXTERNAL=path/to/cases.json runs externally authored cases (same format as cases.json, see docs/INDEPENDENT_REVIEW.md) against the
+// SDK only and writes evidence/results/consentbench-external-<name>.json. It never reads or writes bench/cases.json or the 160-case results.
+if (process.env.BENCH_EXTERNAL) {
+  const ext = JSON.parse(readFileSync(path.resolve(process.env.BENCH_EXTERNAL), "utf8")) as { author?: string; note?: string; cases: Case[] };
+  const own = new Set(file.cases.map((c) => c.id));
+  const clash = ext.cases.filter((c) => own.has(c.id)).map((c) => c.id);
+  if (clash.length) { console.error(`External case ids must not reuse original ids: ${clash.join(", ")}`); process.exit(2); }
+  const extResults: CaseResult[] = [];
+  for (const c of ext.cases) extResults.push(await runCase(c));
+  const bad = extResults.filter((r) => !r.passed);
+  const name = path.basename(process.env.BENCH_EXTERNAL).replace(/\.json$/, "");
+  const outDir = process.env.BENCH_OUT ?? path.join(root, "evidence/results"); mkdirSync(outDir, { recursive: true });
+  writeFileSync(path.join(outDir, `consentbench-external-${name}.json`), JSON.stringify({ author: ext.author ?? "unknown", note: ext.note ?? "", generatedAt: new Date().toISOString(), cases: extResults.length, passed: extResults.length - bad.length, failed: bad.map((r) => ({ id: r.id, title: r.title, mismatches: r.steps.filter((s) => !s.matched).map((s) => s.mismatch) })), results: extResults }, null, 1));
+  console.log(`external cases: ${extResults.length - bad.length}/${extResults.length} passed${bad.length ? ". Failures: " + bad.map((b) => b.id).join(", ") : ""}`);
+  process.exit(bad.length ? 1 : 0);
+}
 // ---- Run ----------------------------------------------------------------------------------------------------------------------------
 const results: CaseResult[] = [];
 for (const c of file.cases) results.push(await runCase(c));

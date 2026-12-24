@@ -1,0 +1,33 @@
+{
+ "ranAt": "2026-12-24T21:34:45.540Z",
+ "base": "http://127.0.0.1:5183",
+ "browsers": {
+  "chromium": {
+   "version": "161.0.8219.4",
+   "flowScenario": true,
+   "runtimeTrip": true,
+   "agentsPageShowsDeliveries": true,
+   "pageErrors": [],
+   "notes": [],
+   "passed": true
+  },
+  "firefox": {
+   "version": "162.0.1",
+   "flowScenario": true,
+   "runtimeTrip": true,
+   "agentsPageShowsDeliveries": true,
+   "pageErrors": [],
+   "notes": [],
+   "passed": true
+  },
+  "webkit": {
+   "version": "27.2",
+   "flowScenario": true,
+   "runtimeTrip": true,
+   "agentsPageShowsDeliveries": true,
+   "pageErrors": [],
+   "notes": [],
+   "passed": true
+  }
+ }
+}

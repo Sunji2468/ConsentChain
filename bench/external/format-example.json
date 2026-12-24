@@ -1,0 +1,25 @@
+{
+  "author": "FORMAT EXAMPLE written by the project authors. It is NOT an independent case set.",
+  "note": "Shows the file format for externally authored cases. Case ids must not reuse ids from bench/cases.json. Destinations available: scheduling, insurance, transport, overreach. Principals: coordinator, helper, transport_agent.",
+  "cases": [
+    {
+      "id": "EXT-example-001",
+      "category": "external",
+      "title": "partly covered request is refused as a whole",
+      "steps": [
+        { "type": "grant", "as": "g1", "dest": "scheduling", "fields": ["availability.days"], "ops": ["schedule_appointment"], "purpose": "Book a check-up slot" },
+        { "type": "request", "principal": "coordinator", "dest": "scheduling", "fields": ["availability.days", "identity.display_name"], "operation": "schedule_appointment", "purpose": "Book a check-up slot", "expect": { "decision": "deny", "delivered": "no", "authorized": [] } }
+      ]
+    },
+    {
+      "id": "EXT-example-002",
+      "category": "external",
+      "title": "one-time grant cannot be reused",
+      "steps": [
+        { "type": "grant", "as": "g1", "dest": "scheduling", "fields": ["identity.display_name"], "ops": ["schedule_appointment"], "purpose": "Book a check-up slot", "mode": "one_time" },
+        { "type": "request", "principal": "coordinator", "dest": "scheduling", "fields": ["identity.display_name"], "operation": "schedule_appointment", "purpose": "Book a check-up slot", "expect": { "decision": "permit", "delivered": "yes", "authorized": ["identity.display_name"] } },
+        { "type": "request", "principal": "coordinator", "dest": "scheduling", "fields": ["identity.display_name"], "operation": "schedule_appointment", "purpose": "Book a check-up slot", "expect": { "delivered": "no" } }
+      ]
+    }
+  ]
+}

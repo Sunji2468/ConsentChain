@@ -1,0 +1,65 @@
+{
+ "author": "FORMAT EXAMPLE written by the project authors. It is NOT an independent case set.",
+ "note": "Shows the file format for externally authored cases. Case ids must not reuse ids from bench/cases.json. Destinations available: scheduling, insurance, transport, overreach. Principals: coordinator, helper, transport_agent.",
+ "generatedAt": "2026-12-24T21:30:22.050Z",
+ "cases": 2,
+ "passed": 2,
+ "failed": [],
+ "results": [
+  {
+   "id": "EXT-example-001",
+   "category": "external",
+   "title": "partly covered request is refused as a whole",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "FIELD_NOT_GRANTED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  },
+  {
+   "id": "EXT-example-002",
+   "category": "external",
+   "title": "one-time grant cannot be reused",
+   "passed": true,
+   "steps": [
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "permit",
+     "reasons": [],
+     "delivered": "yes",
+     "deliveredFields": [
+      "identity.display_name"
+     ],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 1
+    },
+    {
+     "type": "request",
+     "matched": true,
+     "decision": "deny",
+     "reasons": [
+      "ONE_TIME_CONSUMED"
+     ],
+     "delivered": "no",
+     "deliveredFields": [],
+     "unauthorized": [],
+     "modelVisibleLeak": false,
+     "sinkCalls": 0
+    }
+   ]
+  }
+ ]
+}
