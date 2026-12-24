@@ -1,0 +1,14 @@
+import { chromium } from "playwright";
+const b = await chromium.launch({ channel: "chrome", headless: true });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+p.on("console", (m) => { if (["error","warning"].includes(m.type())) console.log("CONSOLE", m.type(), m.text().slice(0,300)); });
+p.on("pageerror", (e) => console.log("PAGEERROR", e.message.slice(0,300)));
+await p.goto("http://localhost:5173/#/flow");
+await p.waitForTimeout(1500);
+await p.locator("summary", { hasText: "Run the real agent network" }).click();
+await p.waitForTimeout(3000);
+console.log("STATUS:", await p.locator("#assistant-status").textContent());
+const html = await p.locator("#agent-app").innerHTML();
+console.log(html.length, html.slice(0, 1500));
+await p.screenshot({ path: "evidence/screens/explore-flow.png", fullPage: true });
+await b.close();

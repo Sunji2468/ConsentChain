@@ -1,0 +1,27 @@
+{
+  "protocol": "consentchain-link/v1",
+  "exports": [
+    {
+      "network": "ride_transport",
+      "front_man": "ride_desk",
+      "aliases": [
+        "ride_transport",
+        "ride_desk"
+      ],
+      "url": "ride_transport"
+    },
+    {
+      "network": "ride_transport_overreach",
+      "front_man": "overreach_ride_desk",
+      "aliases": [
+        "ride_transport_overreach",
+        "overreach_ride_desk"
+      ],
+      "url": "ride_transport_overreach"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

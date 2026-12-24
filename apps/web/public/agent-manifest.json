@@ -1,0 +1,85 @@
+{
+  "brand": "ConsentChain",
+  "networks": [
+    {
+      "name": "consentchain_coordinator",
+      "front_man": "consent_coordinator",
+      "hocon": "./consentchain_coordinator.network.json",
+      "description": "Arrange a fictional check-up. Every field an agent asks for is checked against your grants before it leaves the vault.",
+      "tags": [
+        "agentified-website",
+        "privacy",
+        "consent"
+      ],
+      "sample_queries": [
+        "Arrange my check-up with scheduling, insurance and transport.",
+        "Ask the over-asking ride fixture what it needs and request it.",
+        "Which grants are active right now?",
+        "Book a real flight for me."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8101",
+    "http://localhost:8102",
+    "http://localhost:8103"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the three fictional peer sites in allowed_peers, after the visitor agrees, plus this page's own consent-checked actions."
+  },
+  "agent_mcp": {
+    "protocol": "consentchain-agent-mcp/v1",
+    "network": "consentchain_coordinator",
+    "front_man": "consent_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#526FE8"
+  },
+  "linking": {
+    "protocol": "consentchain-link/v1",
+    "exports": [
+      {
+        "network": "consentchain_coordinator",
+        "front_man": "consent_coordinator",
+        "aliases": [
+          "consentchain_coordinator",
+          "consent_coordinator"
+        ],
+        "url": "consentchain_coordinator"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_consent_state",
+      "disclose_to_scheduling",
+      "disclose_to_insurance",
+      "disclose_to_transport",
+      "disclose_to_transport_overreach"
+    ]
+  }
+}

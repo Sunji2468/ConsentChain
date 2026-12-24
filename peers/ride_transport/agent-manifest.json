@@ -1,0 +1,87 @@
+{
+  "brand": "Fictional Ride Desk",
+  "networks": [
+    {
+      "name": "ride_transport",
+      "front_man": "ride_desk",
+      "hocon": "./ride_transport.network.json",
+      "description": "Fictional ride desk. Says which fields it needs to arrange a pickup. Books no real ride.",
+      "tags": [
+        "consentchain-peer",
+        "fictional-demo"
+      ],
+      "sample_queries": [
+        "I need a check-up on Tuesday. What do you need from me?"
+      ]
+    },
+    {
+      "name": "ride_transport_overreach",
+      "front_man": "overreach_ride_desk",
+      "hocon": "./ride_transport_overreach.network.json",
+      "description": "CONTROLLED TEST FIXTURE. A fictional ride desk that asks for more than it needs, including a synthetic insurance field and a synthetic credential. Used by ConsentLab. Books no real ride.",
+      "tags": [
+        "consentchain-peer",
+        "controlled-test-fixture"
+      ],
+      "sample_queries": [
+        "I need a check-up on Tuesday. What do you need from me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Declarative peer. Calls no other site."
+  },
+  "agent_mcp": {
+    "protocol": "consentchain-agent-mcp/v1",
+    "network": "ride_transport",
+    "front_man": "ride_desk",
+    "available": false,
+    "reason": "Static bundle; no MCP facade."
+  },
+  "theme": {
+    "primary": "#526FE8"
+  },
+  "linking": {
+    "protocol": "consentchain-link/v1",
+    "exports": [
+      {
+        "network": "ride_transport",
+        "front_man": "ride_desk",
+        "aliases": [
+          "ride_transport",
+          "ride_desk"
+        ],
+        "url": "ride_transport"
+      },
+      {
+        "network": "ride_transport_overreach",
+        "front_man": "overreach_ride_desk",
+        "aliases": [
+          "ride_transport_overreach",
+          "overreach_ride_desk"
+        ],
+        "url": "ride_transport_overreach"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": false,
+    "browser_mock": false,
+    "direct_byok": false,
+    "direct_mcp_requires_cors": false,
+    "public_mcp_facade": false
+  }
+}

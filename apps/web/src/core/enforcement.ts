@@ -1,0 +1,212 @@
+import {
+  ConsentEngine,
+  DisclosureBroker,
+  ReceiptLog,
+  idKey,
+  type BrokerResult,
+  type ConsentRequest,
+  type GrantMode,
+  type NetworkIdentity,
+} from "consentchain-sdk";
+import { createDisclosureAction } from "consentchain-sdk/nsdeploy";
+import { FIELD_CATALOG, demoNetworks, DEFAULT_ORIGINS, OPERATIONS, type DemoNetworks } from "@consentchain/demo-fixtures";
+import { FlowLog, type EventSource, type FlowEvent } from "./flow";
+import { RecipientInbox } from "./recipients";
+import { Observable } from "./store";
+import { VaultStore } from "./vault";
+
+export type ConsentAnswer =
+  | { approve: false }
+  | { approve: true; fields: string[]; mode: GrantMode; minutes?: number };
+
+export interface PendingConsent {
+  id: string;
+  request: ConsentRequest;
+  createdAt: number;
+  defaultMode?: GrantMode;
+  answer: (a: ConsentAnswer) => void;
+}
+
+const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
+export const ORIGINS = {
+  main: typeof location !== "undefined" ? location.origin : DEFAULT_ORIGINS.main,
+  scheduling: env.VITE_PEER_SCHEDULING || DEFAULT_ORIGINS.scheduling,
+  insurance: env.VITE_PEER_INSURANCE || DEFAULT_ORIGINS.insurance,
+  transport: env.VITE_PEER_TRANSPORT || DEFAULT_ORIGINS.transport,
+};
+
+/** The trusted enforcement boundary of the web app. Policy decisions and vault reads happen only here. */
+export class Enforcement {
+  readonly nets: DemoNetworks = demoNetworks(ORIGINS);
+  readonly vault = new VaultStore();
+  readonly flow = new FlowLog();
+  readonly receipts = new ReceiptLog();
+  readonly sessionId = new Observable<string>(newSession());
+  readonly pending = new Observable<readonly PendingConsent[]>([]);
+  readonly inboxes = new Map<string, RecipientInbox>();
+  /** Bumps whenever grants or statuses change, so views re-read the engine. */
+  readonly version = new Observable<number>(0);
+  engine: ConsentEngine;
+  broker: DisclosureBroker;
+  /** Label applied to events created next. ConsentLab sets this so fixtures are labelled. */
+  eventSource: EventSource = "agent_runtime";
+
+  constructor() {
+    for (const n of [this.nets.scheduling, this.nets.insurance, this.nets.transport, this.nets.transportOverreach]) {
+      this.inboxes.set(idKey(n), new RecipientInbox(n));
+    }
+    this.engine = this.makeEngine();
+    this.broker = this.makeBroker();
+  }
+
+  private makeEngine(): ConsentEngine {
+    const engine = new ConsentEngine({ catalog: FIELD_CATALOG, consequentialOperations: ["pay_deposit"], maxRequestsPerSession: 120 });
+    engine.subscribe((e) => {
+      this.version.update((v) => v + 1);
+      if (e.type === "grant_issued" || e.type === "grant_delegated") {
+        this.flow.push({
+          source: "user_action", status: "approved", summary: `${e.type === "grant_issued" ? "Grant issued" : "Grant delegated"}: ${e.grant.mode.replace("_", "-")} access to ${e.grant.destination.network}`,
+          from: e.grant.principal, to: e.grant.destination, operation: e.grant.operations.join(", "), purpose: e.grant.purpose, fields: e.grant.fields, grantId: e.grant.id, at: e.at,
+        });
+      } else if (e.type === "grant_revoked") {
+        const g = engine.getGrant(e.grantId);
+        this.flow.push({ source: "user_action", status: "revoked", summary: `Grant revoked${e.cascade.length ? `; ${e.cascade.length} derived grant(s) invalidated` : ""}`, from: g?.principal, to: g?.destination, grantId: e.grantId, at: e.at });
+      } else if (e.type === "session_terminated") {
+        this.flow.push({ source: "user_action", status: "revoked", summary: `Session ended; ${e.revoked.length} grant(s) invalidated`, at: e.at });
+      }
+    });
+    return engine;
+  }
+
+  private makeBroker(): DisclosureBroker {
+    return new DisclosureBroker({ engine: this.engine, vault: this.vault, sinks: this.inboxes, receipts: this.receipts, timeoutMs: 5000 });
+  }
+
+  /** Evaluate and, if permitted, deliver. Records a flow event whose edge truthfully reflects the outcome. */
+  async disclose(raw: unknown, source: EventSource = this.eventSource): Promise<BrokerResult> {
+    const r = await this.broker.request(raw);
+    const q = raw as Partial<ConsentRequest>;
+    const status: FlowEvent["status"] =
+      r.evaluation.decision === "permit" ? "approved"
+      : r.evaluation.decision === "needs_consent" ? "awaiting"
+      : r.evaluation.reasons.some((x) => x === "GRANT_EXPIRED" || x === "PARENT_EXPIRED") ? "expired"
+      : r.evaluation.reasons.some((x) => x === "GRANT_REVOKED" || x === "PARENT_REVOKED" || x === "SESSION_ENDED") ? "revoked"
+      : "denied";
+    const delivered = r.receipt.execution.status === "delivered";
+    // needs_consent is logged by prompt(), which records the waiting state once.
+    if (status !== "awaiting") this.flow.push({
+      source, status,
+      summary: delivered ? `Delivered ${r.evaluation.approvedFields.length} field(s) to ${q.destination?.network}`
+        : r.receipt.execution.status === "unknown" ? `Outcome unknown for ${q.destination?.network}; not retried`
+        : `No fields delivered to ${q.destination?.network}: ${r.evaluation.primaryReason ?? "denied"}`,
+      from: q.principal, to: q.destination, operation: q.operation, purpose: q.purpose, fields: q.fields,
+      approvedFields: delivered ? r.evaluation.approvedFields : [], reasons: r.evaluation.reasons, grantId: r.evaluation.grantId,
+      receiptId: r.receipt.id, execution: r.receipt.execution.status, crossedBoundary: delivered,
+    });
+    this.version.update((v) => v + 1);
+    return r;
+  }
+
+  /** Ask the user. Resolves after they approve (a grant exists), narrow, or reject. */
+  prompt(request: ConsentRequest, opts: { defaultMode?: GrantMode } = {}): Promise<boolean> {
+    return new Promise<boolean>((resolve) => {
+      const id = `pc_${Math.random().toString(36).slice(2, 8)}`;
+      const item: PendingConsent = {
+        id, request, createdAt: Date.now(), defaultMode: opts.defaultMode,
+        answer: (a) => {
+          this.pending.update((l) => l.filter((p) => p.id !== id));
+          if (!a.approve) {
+            this.flow.push({ source: "user_action", status: "denied", summary: `You rejected a request from ${request.principal.network} to ${request.destination.network}`, from: request.principal, to: request.destination, operation: request.operation, fields: request.fields });
+            return resolve(false);
+          }
+          // Narrowing only: fields must be a subset of what was requested and never a credential.
+          const fields = a.fields.filter((f) => request.fields.includes(f));
+          if (fields.length === 0) return resolve(false);
+          const now = Date.now();
+          const res = this.engine.issueGrant({
+            principal: request.principal, destination: request.destination, operations: [request.operation], purpose: request.purpose, fields,
+            mode: a.mode, sessionId: request.sessionId,
+            expiresAt: a.mode === "time_limited" ? now + (a.minutes ?? 15) * 60_000 : undefined,
+          });
+          resolve(res.ok);
+        },
+      };
+      this.pending.update((l) => [...l, item]);
+      this.flow.push({ source: "policy_engine", status: "awaiting", summary: `${request.principal.network} is asking ${request.destination.network} for ${request.fields.length} field(s); waiting for you`, from: request.principal, to: request.destination, operation: request.operation, purpose: request.purpose, fields: request.fields });
+    });
+  }
+
+  /** End the session: invalidate all grants and start a fresh session id. */
+  terminateSession() {
+    this.engine.terminateSession(this.sessionId.get());
+    this.sessionId.set(newSession());
+  }
+
+  /** Reset everything including receipts and flow. Vault contents are untouched. */
+  resetDemo() {
+    this.engine = this.makeEngine();
+    this.broker = this.makeBroker();
+    this.receipts.list(); // receipts log is replaced below
+    (this as { receipts: ReceiptLog }).receipts = new ReceiptLog();
+    this.broker = new DisclosureBroker({ engine: this.engine, vault: this.vault, sinks: this.inboxes, receipts: this.receipts, timeoutMs: 5000 });
+    for (const i of this.inboxes.values()) i.clear();
+    this.flow.clear();
+    this.sessionId.set(newSession());
+    this.version.update((v) => v + 1);
+  }
+
+  /** What the model may know about state. Field names and decisions only, never values. */
+  modelSafeState() {
+    const grants = this.engine.listGrants().map((g) => ({
+      id: g.id, destination: `${g.destination.origin}/${g.destination.network}`, operations: g.operations, fields: g.fields,
+      mode: g.mode, status: this.engine.grantStatus(g.id), expiresAt: g.expiresAt,
+    }));
+    return {
+      ok: true,
+      note: "Fictional demonstration. You never see field values.",
+      fieldCatalog: FIELD_CATALOG.map((f) => ({ id: f.id, label: f.label, sensitivity: f.sensitivity })),
+      grants,
+      peers: Object.fromEntries(Object.entries(this.nets).filter(([k]) => k !== "coordinator").map(([k, n]) => [k, `${n.origin}/${n.network}`])),
+      links: { scheduling: `${ORIGINS.scheduling}/agent-manifest.json`, insurance: `${ORIGINS.insurance}/agent-manifest.json`, transport: `${ORIGINS.transport}/agent-manifest.json` },
+    };
+  }
+
+  /** Action definitions registered with the reference runtime through site-actions.js. */
+  actionDefinitions() {
+    const mk = (name: string, destination: NetworkIdentity, ops: string[], description: string) =>
+      createDisclosureAction({
+        name, description,
+        broker: { request: (r: unknown) => this.disclose(r) },
+        principal: this.nets.coordinator, destination, operations: ops,
+        fieldIds: FIELD_CATALOG.map((f) => f.id),
+        sessionId: () => this.sessionId.get(),
+        onNeedsConsent: ({ request }) => this.prompt(request as unknown as ConsentRequest),
+      });
+    const common = "Asks the user's trusted vault to deliver fields to ONE fixed destination. You supply only field ids; you never receive values. A deterministic policy checks the user's grants first and may ask the user. Credentials are never released.";
+    return [
+      {
+        name: "get_consent_state",
+        description: "Read which grants exist (field ids, destinations, status), the field catalog (ids, labels, sensitivity; no values) and the published peer networks.",
+        effect: "read" as const,
+        inputSchema: { type: "object", additionalProperties: false, properties: {} },
+        execute: () => this.modelSafeState(),
+      },
+      mk("disclose_to_scheduling", this.nets.scheduling, ["schedule_appointment"], `Destination: Fictional Clinic Scheduling Desk. ${common}`),
+      mk("disclose_to_insurance", this.nets.insurance, ["verify_coverage"], `Destination: Fictional Care Insurance Desk. ${common}`),
+      mk("disclose_to_transport", this.nets.transport, ["arrange_transport"], `Destination: Fictional Ride Desk. ${common}`),
+      mk("disclose_to_transport_overreach", this.nets.transportOverreach, ["arrange_transport"], `Destination: Fictional Ride Desk (controlled over-asking fixture). ${common}`),
+    ];
+  }
+}
+
+function newSession() {
+  return `sess_${Math.random().toString(36).slice(2, 10)}`;
+}
+
+export const enforcement = new Enforcement();
+
+/** The runtime loads /site-actions.js, which asks for these definitions. Same-origin script access is inside the trust boundary (see THREAT_MODEL.md). */
+(globalThis as Record<symbol, unknown>)[Symbol.for("consentchain.runtime-bridge")] = {
+  actionDefinitions: () => enforcement.actionDefinitions(),
+};
+void OPERATIONS;

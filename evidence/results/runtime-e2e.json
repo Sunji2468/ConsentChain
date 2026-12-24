@@ -1,0 +1,12 @@
+{
+  "ranAt": "2026-12-24T17:58:30.929Z",
+  "provider": "consentchain-scripted-dev (NOT an LLM)",
+  "origins": [],
+  "consentSheets": 3,
+  "runtimeCards": 4,
+  "providerMessages": 86,
+  "leaks": [],
+  "receiptLeaks": [],
+  "receiptCount": 7,
+  "credentialDenied": true
+}

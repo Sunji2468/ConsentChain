@@ -1,0 +1,21 @@
+{
+  "name": "consentchain-sdk",
+  "version": "0.1.0",
+  "description": "Deterministic field-level consent, delegation, revocation and receipts for agent networks. Extends the Open Agentic Web private-context rules; not a replacement.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./nsdeploy": { "types": "./dist/nsdeploy.d.ts", "import": "./dist/nsdeploy.js" }
+  },
+  "files": ["dist", "README.md"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": { "zod": "^3.23.8" }
+}

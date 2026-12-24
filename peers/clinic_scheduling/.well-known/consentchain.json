@@ -1,0 +1,18 @@
+{
+  "protocol": "consentchain-link/v1",
+  "exports": [
+    {
+      "network": "clinic_scheduling",
+      "front_man": "scheduling_desk",
+      "aliases": [
+        "clinic_scheduling",
+        "scheduling_desk"
+      ],
+      "url": "clinic_scheduling"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

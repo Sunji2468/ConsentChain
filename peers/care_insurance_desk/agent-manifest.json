@@ -1,0 +1,65 @@
+{
+  "brand": "Fictional Care Insurance Desk",
+  "networks": [
+    {
+      "name": "care_insurance_desk",
+      "front_man": "coverage_desk",
+      "hocon": "./care_insurance_desk.network.json",
+      "description": "Fictional insurance desk. Says which fields it needs to verify coverage for a check-up. Verifies nothing real.",
+      "tags": [
+        "consentchain-peer",
+        "fictional-demo"
+      ],
+      "sample_queries": [
+        "I need a check-up on Tuesday. What do you need from me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Declarative peer. Calls no other site."
+  },
+  "agent_mcp": {
+    "protocol": "consentchain-agent-mcp/v1",
+    "network": "care_insurance_desk",
+    "front_man": "coverage_desk",
+    "available": false,
+    "reason": "Static bundle; no MCP facade."
+  },
+  "theme": {
+    "primary": "#526FE8"
+  },
+  "linking": {
+    "protocol": "consentchain-link/v1",
+    "exports": [
+      {
+        "network": "care_insurance_desk",
+        "front_man": "coverage_desk",
+        "aliases": [
+          "care_insurance_desk",
+          "coverage_desk"
+        ],
+        "url": "care_insurance_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": false,
+    "browser_mock": false,
+    "direct_byok": false,
+    "direct_mcp_requires_cors": false,
+    "public_mcp_facade": false
+  }
+}

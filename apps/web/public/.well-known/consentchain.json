@@ -1,0 +1,18 @@
+{
+  "protocol": "consentchain-link/v1",
+  "exports": [
+    {
+      "network": "consentchain_coordinator",
+      "front_man": "consent_coordinator",
+      "aliases": [
+        "consentchain_coordinator",
+        "consent_coordinator"
+      ],
+      "url": "consentchain_coordinator"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

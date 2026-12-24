@@ -1,0 +1,65 @@
+{
+  "brand": "Fictional Clinic Scheduling Desk",
+  "networks": [
+    {
+      "name": "clinic_scheduling",
+      "front_man": "scheduling_desk",
+      "hocon": "./clinic_scheduling.network.json",
+      "description": "Fictional clinic scheduling desk. Says which fields it needs to book a check-up slot. Books nothing real.",
+      "tags": [
+        "consentchain-peer",
+        "fictional-demo"
+      ],
+      "sample_queries": [
+        "I need a check-up on Tuesday. What do you need from me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Declarative peer. Calls no other site."
+  },
+  "agent_mcp": {
+    "protocol": "consentchain-agent-mcp/v1",
+    "network": "clinic_scheduling",
+    "front_man": "scheduling_desk",
+    "available": false,
+    "reason": "Static bundle; no MCP facade."
+  },
+  "theme": {
+    "primary": "#526FE8"
+  },
+  "linking": {
+    "protocol": "consentchain-link/v1",
+    "exports": [
+      {
+        "network": "clinic_scheduling",
+        "front_man": "scheduling_desk",
+        "aliases": [
+          "clinic_scheduling",
+          "scheduling_desk"
+        ],
+        "url": "clinic_scheduling"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": false,
+    "browser_mock": false,
+    "direct_byok": false,
+    "direct_mcp_requires_cors": false,
+    "public_mcp_facade": false
+  }
+}

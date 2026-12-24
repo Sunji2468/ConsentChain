@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx", "noEmit": true, "types": ["vite/client"],
+    "baseUrl": ".",
+    "paths": {
+      "consentchain-sdk": ["../../packages/consentchain-sdk/src/index.ts"],
+      "consentchain-sdk/nsdeploy": ["../../packages/consentchain-sdk/src/nsdeploy.ts"]
+    }
+  },
+  "include": ["src"]
+}

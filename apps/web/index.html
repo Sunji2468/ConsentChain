@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Content Security Policy. connect-src is broad on purpose: bring-your-own-key inference may target any HTTPS router
+         or a local one, and visitor-approved peer networks are fetched cross-origin. No third-party scripts or fonts are loaded. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:* ws://localhost:*; worker-src 'self' blob:; frame-src 'self' https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'none'; form-action 'self'" />
+    <title>ConsentChain: your information, your permission, every agent</title>
+    <meta name="description" content="A privacy control center for AI agents: field-level consent, delegation limits, revocation and inspectable receipts. Fictional demo data." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script src="/theme-init.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
