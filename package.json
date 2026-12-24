@@ -16,13 +16,16 @@
     "bench:generate": "tsx bench/generate-cases.ts",
     "bench": "tsx bench/run.ts && node scripts/sync-evidence.mjs",
     "bench:check-cases": "tsx bench/generate-cases.ts && git diff --exit-code bench/cases.json",
-    "bench:mutation": "tsx bench/mutation-check.ts && node scripts/sync-evidence.mjs"
+    "bench:mutation": "tsx bench/mutation-check.ts && node scripts/sync-evidence.mjs",
+    "example": "tsx examples/minimal-agent/agent.ts",
+    "schemas": "tsx scripts/gen-schemas.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
     "playwright": "^1.66.1",
     "tsx": "^4.19.0",
     "typescript": "^5.6.0",
-    "vitest": "^2.1.0"
+    "vitest": "^2.1.0",
+    "zod-to-json-schema": "^3.25.2"
   }
 }

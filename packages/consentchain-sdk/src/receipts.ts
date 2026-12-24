@@ -1,3 +1,5 @@
+import { z } from "zod";
+import { NetworkIdentity as NetworkIdentitySchema } from "./schemas.js";
 import type { ConsentRequest, NetworkIdentity } from "./schemas.js";
 import { REASONS, type ReasonCode } from "./reasons.js";
 import { idKey, type Evaluation } from "./engine.js";
@@ -153,3 +155,20 @@ export class ReceiptLog {
   }
 }
 type ReceiptConsentCode = ReasonCode | "PERMITTED";
+
+/** Runtime schema for receipts, for consumers that import exported receipt JSON. Field values are never part of a receipt. */
+export const ConsentReceiptSchema = z.object({
+  version: z.literal(1),
+  kind: z.enum(["disclosure", "delegation"]).optional(),
+  id: z.string(), timestamp: z.number().int(), requestId: z.string(), sessionId: z.string(),
+  requestingNetwork: z.string(), destinationOrigin: z.string(), destinationNetwork: z.string(),
+  operation: z.string(), purpose: z.string(),
+  requestedFields: z.array(z.string()), approvedFields: z.array(z.string()),
+  decision: z.enum(["permit", "deny", "needs_consent"]),
+  policyReason: z.object({ code: z.string(), text: z.string() }), reasons: z.array(z.string()),
+  grantRef: z.string().nullable(), grantChain: z.array(z.string()),
+  evaluation: z.object({ completed: z.literal(true) }),
+  execution: z.object({ status: z.enum(["not_attempted", "delivered", "failed", "unknown"]), detail: z.string().optional() }),
+  disclosed: z.boolean(), prevDigest: z.string().nullable(), digest: z.string(),
+});
+void NetworkIdentitySchema;

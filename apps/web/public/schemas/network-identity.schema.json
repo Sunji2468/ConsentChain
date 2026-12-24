@@ -1,0 +1,23 @@
+{
+  "$ref": "#/definitions/network-identity",
+  "definitions": {
+    "network-identity": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "type": "string"
+        },
+        "network": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]{1,80}$"
+        }
+      },
+      "required": [
+        "origin",
+        "network"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

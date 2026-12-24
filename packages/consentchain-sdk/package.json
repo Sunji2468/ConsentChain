@@ -1,21 +1,61 @@
 {
   "name": "consentchain-sdk",
   "version": "0.1.0",
-  "description": "Deterministic field-level consent, delegation, revocation and receipts for agent networks. Extends the Open Agentic Web private-context rules; not a replacement.",
+  "description": "Deterministic field-level consent, delegation, revocation and receipts for AI agent networks. Extends the Open Agentic Web reference runtime's private-context rules; not a replacement.",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
-    "./nsdeploy": { "types": "./dist/nsdeploy.d.ts", "import": "./dist/nsdeploy.js" }
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./nsdeploy": {
+      "types": "./dist/nsdeploy.d.ts",
+      "import": "./dist/nsdeploy.js"
+    }
   },
-  "files": ["dist", "README.md"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
   "sideEffects": false,
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "clean": "rm -rf dist"
   },
-  "dependencies": { "zod": "^3.23.8" }
+  "dependencies": {
+    "zod": "^3.23.8"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sunji2468/ConsentChain.git",
+    "directory": "packages/consentchain-sdk"
+  },
+  "homepage": "https://github.com/Sunji2468/ConsentChain#readme",
+  "bugs": {
+    "url": "https://github.com/Sunji2468/ConsentChain/issues"
+  },
+  "keywords": [
+    "consent",
+    "privacy",
+    "agents",
+    "authorization",
+    "delegation",
+    "revocation",
+    "receipts",
+    "agentic-web"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

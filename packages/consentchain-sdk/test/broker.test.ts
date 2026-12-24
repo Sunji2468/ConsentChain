@@ -164,3 +164,14 @@ describe("runtime adapter", () => {
   });
 });
 void ConsentEngine;
+
+describe("receipt schema", () => {
+  it("validates real receipts, including delegation receipts", async () => {
+    const { ConsentReceiptSchema } = await import("../src/index.js");
+    const r = rig();
+    r.engine.issueGrant(baseSpec());
+    await r.broker.request(req());
+    await r.broker.request(req({ fields: ["insurance.policy_ref"] }));
+    for (const x of r.broker.receipts.list()) expect(ConsentReceiptSchema.safeParse(x).success).toBe(true);
+  });
+});

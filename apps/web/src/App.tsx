@@ -9,6 +9,7 @@ import { Receipts } from "./pages/Receipts";
 import { Stub } from "./pages/Stub";
 import { Lab } from "./pages/Lab";
 import { Bench } from "./pages/Bench";
+import { Developers } from "./pages/Developers";
 import { ConsentHost } from "./components/ConsentSheet";
 
 export function App() {
@@ -23,7 +24,7 @@ export function App() {
         <Route path="/receipts" element={<Receipts />} />
         <Route path="/lab" element={<Lab />} />
         <Route path="/benchmark" element={<Bench />} />
-        <Route path="/developers" element={<Stub title="Developers">The developer playground ships in a later phase. The reusable policy package is in <code>packages/consentchain-sdk</code>; the published manifest is at <a href="/agent-manifest.json">/agent-manifest.json</a>.</Stub>} />
+        <Route path="/developers" element={<Developers />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
