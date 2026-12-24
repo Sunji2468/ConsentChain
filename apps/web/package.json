@@ -13,6 +13,9 @@
   },
   "dependencies": {
     "@consentchain/demo-fixtures": "*",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
     "@xyflow/react": "^12.3.0",
     "consentchain-sdk": "*",
     "react": "^18.3.1",

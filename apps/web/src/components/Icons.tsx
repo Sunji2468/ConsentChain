@@ -19,6 +19,8 @@ export const IconMoon = mk(<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z" />)
 export const IconPause = mk(<path d="M9 5v14M15 5v14" />);
 export const IconPlay = mk(<path d="M8 5l11 7-11 7z" />);
 export const IconMore = mk(<><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></>);
+export const IconSend = mk(<path d="M4 12h13M12 6l6 6-6 6" />);
+export const IconArrowIn = mk(<path d="M4 12h12M12 7l5 5-5 5M20 5v14" />);
 export const IconLock = mk(<><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 018 0v3" /></>);
 
 export function Logo({ size = 30 }: { size?: number }) {

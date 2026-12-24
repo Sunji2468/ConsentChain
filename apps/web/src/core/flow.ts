@@ -3,7 +3,8 @@ import { Observable } from "./store";
 
 /** Where a recorded event came from. The UI shows this so fixtures are never mistaken for model behaviour. */
 export type EventSource = "policy_engine" | "agent_runtime" | "scripted_fixture" | "user_action" | "runtime_trace";
-export type EventStatus = "approved" | "denied" | "awaiting" | "expired" | "revoked" | "info";
+/** requested: asked. approved: policy allowed (a decision, not a transfer). delivered: the recipient confirmed receipt. */
+export type EventStatus = "requested" | "approved" | "delivered" | "denied" | "awaiting" | "expired" | "revoked" | "info";
 
 export interface FlowEvent {
   id: string;
@@ -12,6 +13,8 @@ export interface FlowEvent {
   status: EventStatus;
   /** Short human text. Never contains field values. */
   summary: string;
+  /** Request id shared by the requested, decision and delivered events of one request. */
+  requestId?: string;
   from?: NetworkIdentity;
   to?: NetworkIdentity;
   operation?: string;

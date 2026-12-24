@@ -82,27 +82,40 @@ export class Enforcement {
     return new DisclosureBroker({ engine: this.engine, vault: this.vault, sinks: this.inboxes, receipts: this.receipts, timeoutMs: 5000 });
   }
 
-  /** Evaluate and, if permitted, deliver. Records a flow event whose edge truthfully reflects the outcome. */
+  /**
+   * Evaluate and, if permitted, deliver. Records separate events for each real state change:
+   * requested, then the policy decision (allowed or blocked), then delivered only when the recipient confirmed receipt.
+   */
   async disclose(raw: unknown, source: EventSource = this.eventSource): Promise<BrokerResult> {
-    const r = await this.broker.request(raw);
     const q = raw as Partial<ConsentRequest>;
+    const common = { source, requestId: q.requestId, from: q.principal, to: q.destination, operation: q.operation, purpose: q.purpose, fields: q.fields };
+    this.flow.push({ ...common, status: "requested", summary: `${q.principal?.network ?? "An agent"} asked ${q.destination?.network} for ${q.fields?.length ?? 0} field(s)` });
+    const r = await this.broker.request(raw);
+    const ev = r.evaluation;
     const status: FlowEvent["status"] =
-      r.evaluation.decision === "permit" ? "approved"
-      : r.evaluation.decision === "needs_consent" ? "awaiting"
-      : r.evaluation.reasons.some((x) => x === "GRANT_EXPIRED" || x === "PARENT_EXPIRED") ? "expired"
-      : r.evaluation.reasons.some((x) => x === "GRANT_REVOKED" || x === "PARENT_REVOKED" || x === "SESSION_ENDED") ? "revoked"
+      ev.decision === "permit" ? "approved"
+      : ev.decision === "needs_consent" ? "awaiting"
+      : ev.reasons.some((x) => x === "GRANT_EXPIRED" || x === "PARENT_EXPIRED") ? "expired"
+      : ev.reasons.some((x) => x === "GRANT_REVOKED" || x === "PARENT_REVOKED" || x === "SESSION_ENDED") ? "revoked"
       : "denied";
-    const delivered = r.receipt.execution.status === "delivered";
+    const exec = r.receipt.execution.status;
     // needs_consent is logged by prompt(), which records the waiting state once.
-    if (status !== "awaiting") this.flow.push({
-      source, status,
-      summary: delivered ? `Delivered ${r.evaluation.approvedFields.length} field(s) to ${q.destination?.network}`
-        : r.receipt.execution.status === "unknown" ? `Outcome unknown for ${q.destination?.network}; not retried`
-        : `No fields delivered to ${q.destination?.network}: ${r.evaluation.primaryReason ?? "denied"}`,
-      from: q.principal, to: q.destination, operation: q.operation, purpose: q.purpose, fields: q.fields,
-      approvedFields: delivered ? r.evaluation.approvedFields : [], reasons: r.evaluation.reasons, grantId: r.evaluation.grantId,
-      receiptId: r.receipt.id, execution: r.receipt.execution.status, crossedBoundary: delivered,
-    });
+    if (status !== "awaiting") {
+      this.flow.push({
+        ...common, status,
+        summary: status === "approved" ? `Policy allowed ${ev.approvedFields.length} field(s) for ${q.destination?.network}`
+          : `Blocked for ${q.destination?.network}: ${ev.primaryReason ?? "denied"}`,
+        approvedFields: status === "approved" ? ev.approvedFields : [], reasons: ev.reasons, grantId: ev.grantId,
+        receiptId: r.receipt.id, execution: exec, crossedBoundary: false,
+      });
+    }
+    if (status === "approved") {
+      if (exec === "delivered") {
+        this.flow.push({ ...common, status: "delivered", summary: `${ev.approvedFields.length} field(s) delivered to ${q.destination?.network}`, approvedFields: ev.approvedFields, grantId: ev.grantId, receiptId: r.receipt.id, execution: exec, crossedBoundary: true });
+      } else {
+        this.flow.push({ ...common, status: "info", summary: exec === "unknown" ? `Delivery to ${q.destination?.network} is unknown; not retried` : `Allowed, but delivery to ${q.destination?.network} failed`, receiptId: r.receipt.id, execution: exec, crossedBoundary: false });
+      }
+    }
     this.version.update((v) => v + 1);
     return r;
   }
