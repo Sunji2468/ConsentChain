@@ -38,3 +38,6 @@ scripts/build-networks.sh --check          # organizer build script; REF=/path/t
 ```
 
 License: Apache-2.0 (matches the reference runtime, which keeps its own LICENSE). The reference runtime in `apps/web/public/runtime` is copied unchanged from `cognizant-ai-labs/agentic-web` commit `287d599`.
+
+## Licensing and attribution
+ConsentChain's original code is Apache-2.0 (approved by the project owner). Third-party material keeps its own license and attribution: the vendored reference runtime (Apache-2.0, `apps/web/public/runtime/LICENSE.txt`), fonts (SIL OFL 1.1), and npm dependencies. See `THIRD_PARTY_NOTICES.md` (regenerate with `node scripts/gen-notices.mjs`).
